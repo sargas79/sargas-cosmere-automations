@@ -66,7 +66,10 @@
         "practiced-kata": "Practiced Kata: stances out of combat, Vigilant Stance at scene start",
         "flamestance": "Flamestance: Intimidation advantage",
         "ironstance": "Ironstance: Insight advantage, Reactive Strike when missed or grazed",
-        "vinestance": "Vinestance: Physical and Cognitive defense +1, Athletics response"
+        "vinestance": "Vinestance: Physical and Cognitive defense +1, Athletics response",
+        "stonestance": "Stonestance: deflect +1",
+        "windstance": "Windstance: Agility advantage",
+        "bloodstance": "Bloodstance: wider Opportunity range, all defenses -2"
       }
     },
     "Relay": {
@@ -249,6 +252,18 @@
         "EffectName": "Vinestance: Physical and Cognitive defense +1",
         "Title": "Vinestance: {name} against {attacker}",
         "Summary": "A melee attack hit or grazed. Answer with an Athletics test against the attacker's Cognitive defense? (Spends the reaction; the pushing is up to you.)"
+      },
+      "Stonestance": {
+        "EffectName": "Stonestance: deflect +1",
+        "Reminder": "Enemies within reach of your melee weapon pay an extra cost to attack allies who are not in Stonestance. The module does not track that cost, so remind the GM (Handbook p. 120)."
+      },
+      "Windstance": {
+        "RollLabel": "Windstance",
+        "Reminder": "While two or more enemies are within reach, Windstance can give a bonus die for Disengage or an attack on those enemies. The module does not measure this, so check the positions yourself (Handbook p. 120)."
+      },
+      "Bloodstance": {
+        "RollLabel": "Bloodstance",
+        "EffectName": "Bloodstance: all defenses -2"
       }
     }
   }

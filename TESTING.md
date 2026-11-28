@@ -532,3 +532,18 @@ const walk = () => pc.system.movement.walk.rate.value;
 **Expect:** each stance's bonuses and prompts appear only while that stance is active.
 **Known limits:** the attack's defense is assumed to be Physical (the system stores no defense for an attack); distance to the attacker is not measured, a melee attack counts as within reach; a bare `rollAttack` without an action card has no targets and is not reported.
 **Result:** [ ] pass  [ ] fail
+
+## #25 Shardbearer stances (Stonestance, Windstance, Bloodstance)
+
+**Needs:** GM account, a player-owned character `pc` with Vigilant Stance, Stonestance, Windstance and Bloodstance, a started combat.
+**Steps:**
+1. **Stonestance.** Note the sheet's deflect, enter Stonestance: it rises by 1 and the effects tab shows one "Stonestance: deflect +1" effect. A card "Stonestance: remember" reminds about the extra cost to attack allies. Leave the stance (End Stance or another stance): deflect goes back.
+2. **Windstance.** Enter Windstance and roll an Agility test: advantage and the note "Modified by: Windstance (advantage)"; an Athletics test has none. A reminder card appears (nothing is measured).
+3. **Bloodstance, defenses.** Note Physical, Cognitive and Spiritual defense, enter Bloodstance: each drops by 2 and the effects tab shows one "Bloodstance: all defenses -2" effect. Leave it: they come back.
+4. **Bloodstance, Opportunity.** Roll an attack with the dialog: the note says "Opportunity range +2" and an Opportunity happens on a d20 of 18 or more (check the Opportunity threshold in the dialog or roll with a forced 18: `CONFIG.Dice.randomUniform`-style tricks are not needed, a few rolls show it). Roll a Strength or Speed based Athletics or Agility test: the same. Roll an Intellect, Willpower, Awareness or Presence test: no change. Leave the stance: no change on any of them.
+5. **Switching.** Go from Bloodstance to Stonestance in one step: the three defense penalties disappear and the deflect bonus appears; no leftovers.
+6. If the Handbook items ship effects of their own for these stances, check each bonus counts once (see #22 step 6).
+
+**Expect:** Bloodstance changes the Opportunity range on attacks (through roll modifiers) and lowers all three defenses while active.
+**Known limits:** the reminders cover the position-based bonuses; they are not measured or enforced.
+**Result:** [ ] pass  [ ] fail
