@@ -307,7 +307,8 @@
       "ResetActor": "Reset {items} per-scene use(s) on {name}."
     },
     "Dialogs": {
-      "Ok": "OK"
+      "Ok": "OK",
+      "UpTo": "up to {max}"
     },
     "PlotDie": {
       "Face": {
@@ -379,6 +380,16 @@
       "Surefooted": {
         "EffectName": "Surefooted: movement +10 feet"
       }
+    },
+    "AllyTests": {
+      "Failed": "That action failed. See the console for details."
+    },
+    "Outfit": {
+      "Button": "Outfit",
+      "Title": "Outfit: {name}",
+      "Hint": "Presentable armor is detected on its own. Tick what the character wears when no armor says it.",
+      "Fashionable": "Wearing fashionable clothing",
+      "Appropriate": "Wearing clothing that suits their station"
     }
   }
 }

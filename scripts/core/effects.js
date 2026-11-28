@@ -266,6 +266,10 @@ export function initEffects() {
     sweepExpired([payload.actor], { type: 'turnEnd', round: payload.round }).catch((err) => warn('Could not remove expired effects', err));
   });
 
+  Hooks.on(MODULE_HOOKS.sceneEnd, (/** @type {any} */ payload) => {
+    sweepExpired(payload?.actors ?? [], { type: 'sceneEnd' }).catch((err) => warn('Could not remove expired effects', err));
+  });
+
   Hooks.on(MODULE_HOOKS.modeChanged, (/** @type {string} */ featureId, /** @type {string} */ to) => {
     if (to !== MODES.OFF || !isActiveGM()) return;
     removeFeatureEffects(featureId).catch((err) => warn(`Could not remove the effects of "${featureId}"`, err));

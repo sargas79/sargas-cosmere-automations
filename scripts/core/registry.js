@@ -45,6 +45,13 @@ function combatActors(combat) {
   return actors;
 }
 
+/** @param {any} roll @param {any} source Actor (skill rolls) or item (item rolls). @param {any} config */
+function rolledSubjects(roll, source, config) {
+  const isActor = source?.documentName === 'Actor';
+  const actor = isActor ? source : (config?.actor ?? source?.actor ?? null);
+  return actor ? [{ actor, roll, item: isActor ? null : source, config }] : [];
+}
+
 /** @type {Record<string, HookAdapter>} */
 export const HOOK_ADAPTERS = {
   // Item use: (item, options)
@@ -132,6 +139,18 @@ export const HOOK_ADAPTERS = {
     pre: false,
     subjects: ([payload]) => (payload?.attacker ? [{ ...payload, actor: payload.attacker }] : []),
   },
+  // A d20 test card was drawn for a character who might help the roller (core/ally-tests.js): the subject actor is the
+  // would-be helper, `roller` the one who rolled.
+  allyTest: { event: MODULE_HOOKS.allyTest, pre: false, subjects: ([payload]) => (payload?.actor ? [payload] : []) },
+  // An ally used Determined: one subject per other ally on the scene (`actor`), `user` is who used it.
+  determinedUsed: {
+    event: MODULE_HOOKS.determinedUsed,
+    pre: false,
+    subjects: ([payload]) => (payload?.candidates ?? []).map((/** @type {any} */ actor) => ({ ...payload, actor })),
+  },
+  // A skill or item d20 roll was evaluated: (roll, source, config). The subject is the roller.
+  skillRolled: { event: SYSTEM_HOOKS.skillRoll, pre: false, subjects: ([roll, source, config]) => rolledSubjects(roll, source, config) },
+  itemRolled: { event: SYSTEM_HOOKS.itemRoll, pre: false, subjects: ([roll, source, config]) => rolledSubjects(roll, source, config) },
   // This module's timing hooks (fired on the active GM client): (payload)
   turnStart: { event: MODULE_HOOKS.turnStart, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   turnEnd: { event: MODULE_HOOKS.turnEnd, pre: false, subjects: ([payload]) => payloadSubjects(payload) },

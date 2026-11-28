@@ -19,6 +19,8 @@ import { initSceneUses } from './core/scene-uses.js';
 import { initUses } from './core/uses.js';
 import { initMarkers } from './core/markers.js';
 import { initPlotDie } from './core/plot-die.js';
+import { initAllyTests } from './core/ally-tests.js';
+import { initOutfit } from './core/outfit.js';
 import { initChatNotes } from './core/chat-notes.js';
 import { initStatusSync } from './core/status-sync.js';
 import { initConditionDialog } from './apps/condition-dialog.js';
@@ -41,6 +43,8 @@ Hooks.once('init', () => {
   initUses();
   initMarkers();
   initPlotDie();
+  initAllyTests();
+  initOutfit();
   initConditionCards();
   initConditionDialog();
   const mod = game.modules.get(MODULE_ID);

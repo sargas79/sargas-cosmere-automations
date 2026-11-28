@@ -55,3 +55,12 @@ test('no expiry never expires', () => {
 test('an expiry without a kind is a phase expiry', () => {
   assert.equal(hasExpired({ round: 2, phase: 'fastPC' }, phaseStart(2, 'fastPC')), true);
 });
+
+test('a scene expiry ends only with the scene', async () => {
+  const { expiryAtSceneEnd, hasExpired } = await import('../scripts/rules/duration.js');
+  const expiry = expiryAtSceneEnd();
+  assert.deepEqual(expiry, { kind: 'scene' });
+  assert.equal(hasExpired(expiry, { type: 'sceneEnd' }), true);
+  assert.equal(hasExpired(expiry, { type: 'turnEnd', round: 9 }), false);
+  assert.equal(hasExpired(expiry, { type: 'phaseStart', round: 9, phase: 'slowNPC' }), false);
+});

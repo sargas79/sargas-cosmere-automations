@@ -29,3 +29,41 @@ export async function askConfirm({ title, text }) {
   const answer = await DialogV2.confirm({ window: { title }, content: `<p>${escapeHtml(text)}</p>`, rejectClose: false });
   return answer === true;
 }
+
+/**
+ * Asks to pick one of a few options.
+ * @param {{ title: string, label: string, options: Array<{ value: string, label: string }> }} input
+ * @returns {Promise<string | null>} The chosen value, or null when the dialog was closed.
+ */
+export async function askChoice({ title, label, options }) {
+  const { DialogV2 } = foundry.applications.api;
+  const list = options.map((o, i) => `<option value="${escapeHtml(o.value)}"${i === 0 ? ' selected' : ''}>${escapeHtml(o.label)}</option>`).join('');
+  const result = await DialogV2.prompt({
+    window: { title },
+    content: `<div class="form-group"><label>${escapeHtml(label)}</label><select name="choice">${list}</select></div>`,
+    rejectClose: false,
+    ok: { label: game.i18n.localize('SARGAS_CA.Dialogs.Ok'), callback: (/** @type {any} */ _event, /** @type {any} */ button) => button.form.elements.choice.value },
+  });
+  return typeof result === 'string' && options.some((o) => o.value === result) ? result : null;
+}
+
+/**
+ * Asks to tick some of a list, at most `max`.
+ * @param {{ title: string, label: string, options: Array<{ value: string, label: string }>, max: number }} input
+ * @returns {Promise<string[] | null>} The ticked values (cut to `max`), or null when the dialog was closed.
+ */
+export async function askPick({ title, label, options, max }) {
+  const { DialogV2 } = foundry.applications.api;
+  const boxes = options.map((o) => `<label class="checkbox"><input type="checkbox" name="pick" value="${escapeHtml(o.value)}"> ${escapeHtml(o.label)}</label>`).join('');
+  const result = await DialogV2.prompt({
+    window: { title },
+    content: `<p>${escapeHtml(label)} (${escapeHtml(game.i18n.format('SARGAS_CA.Dialogs.UpTo', { max }))})</p><div class="sargas-ca-pick">${boxes}</div>`,
+    rejectClose: false,
+    ok: {
+      label: game.i18n.localize('SARGAS_CA.Dialogs.Ok'),
+      callback: (/** @type {any} */ _event, /** @type {any} */ button) => Array.from(button.form.querySelectorAll('input[name="pick"]:checked'), (/** @type {any} */ box) => String(box.value)),
+    },
+  });
+  if (!Array.isArray(result)) return null;
+  return result.filter((value) => options.some((o) => o.value === value)).slice(0, Math.max(0, max));
+}

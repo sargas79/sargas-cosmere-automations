@@ -8,7 +8,7 @@
  * when its attributes, movement or level change (a halved movement rate depends on the current base, Hardy on the level), when its active mode
  * (stance) changes, when an item is added or removed, when a feature is switched on, and once at startup.
  */
-import { MODES, MODULE_HOOKS, SYSTEM_ID } from '../constants.js';
+import { MODES, MODULE_HOOKS, MODULE_ID, SYSTEM_ID } from '../constants.js';
 import { registry } from './registry.js';
 import { allActors, applyEffect, findEffects, removeEffects } from './effects.js';
 import { isActiveGM } from './env.js';
@@ -71,12 +71,18 @@ export function initStatusSync() {
     Hooks.on(hook, (/** @type {any} */ effect) => scheduleReconcile(actorOf(effect)));
   }
   Hooks.on('updateActor', (/** @type {any} */ actor, /** @type {any} */ changes) => {
-    if (changes?.system?.attributes || changes?.system?.movement || changes?.system?.level !== undefined || changesMode(changes)) scheduleReconcile(actor);
+    if (changes?.system?.attributes || changes?.system?.movement || changes?.system?.level !== undefined || changes?.flags?.[MODULE_ID]?.outfit !== undefined || changesMode(changes)) scheduleReconcile(actor);
   });
   // An item came or went (a stance talent learned or removed): features matching it start or stop applying.
   for (const hook of ['createItem', 'deleteItem']) {
     Hooks.on(hook, (/** @type {any} */ item) => scheduleReconcile(item?.parent?.documentName === 'Actor' ? item.parent : null));
   }
+  // Worn armor changed (equipped, or a trait switched): features that read the outfit start or stop applying.
+  Hooks.on('updateItem', (/** @type {any} */ item, /** @type {any} */ changes) => {
+    if (item?.type === 'armor' && (changes?.system?.equipped !== undefined || changes?.system?.traits || changes?.system?.expertise !== undefined)) {
+      scheduleReconcile(item.parent?.documentName === 'Actor' ? item.parent : null);
+    }
+  });
   Hooks.on(MODULE_HOOKS.modeChanged, (/** @type {string} */ _id, /** @type {string} */ to) => {
     if (to !== MODES.OFF) reconcileAll();
   });

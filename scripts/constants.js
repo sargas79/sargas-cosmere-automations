@@ -44,6 +44,14 @@ export const MODULE_HOOKS = Object.freeze({
   attackResolved: `${MODULE_ID}.attackResolved`,
   /** `{ attacker, target, outcome: 'hit' | 'miss', item, message, attributeId }`, once per target of any d20 test that has targets. */
   testResolved: `${MODULE_ID}.testResolved`,
+  /**
+   * `{ actor, roller, message, outcome: 'failure' | 'success' | 'unknown', total, complications, skillId, attributeId, isAttack, addButton }`, fired for
+   * every d20 test card and each character the viewing user could help with (`actor`), on that user's client. `addButton({ id, label, icon?, run })`
+   * puts a button on the card (core/ally-tests.js).
+   */
+  allyTest: `${MODULE_ID}.allyTest`,
+  /** `{ user, message, candidates }`: an ally used Determined (the card button of the Determined condition); `candidates` are the other allies on the scene. */
+  determinedUsed: `${MODULE_ID}.determinedUsed`,
   /** `(featureId, newMode, oldMode)`, fired on every client when the mode map changes. */
   modeChanged: `${MODULE_ID}.modeChanged`,
 });

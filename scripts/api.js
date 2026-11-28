@@ -28,6 +28,9 @@ import { refundUse, spendUse, usesLeft } from './core/uses.js';
 import { clearMarker, hasMarker, markedTargets, setMarker } from './core/markers.js';
 import { distanceBetween, isAllyWithin, plotRolls } from './core/plot-die.js';
 import { addDamageRider, hasRider } from './core/damage-riders.js';
+import { alliesOf, isAlly } from './core/allies.js';
+import { giveFocus, registerFocusBonus } from './core/focus.js';
+import { isAppropriatelyDressed, isFashionable } from './core/outfit.js';
 
 export const api = {
   /** The feature registry: `register(descriptor)`, `list()`, `get(id)`, `isActive(feature)`... */
@@ -87,6 +90,15 @@ export const api = {
   plotDie: { rolls: plotRolls, distanceBetween, isAllyWithin },
   /** Damage riders: `damageRiders.add(message, { id, label, amount })` adds extra damage to a damage card once. */
   damageRiders: { add: addDamageRider, has: hasRider },
+  /**
+   * Allies on the scene: `allies.of(actor, { within, of })`, `allies.is(a, b)`. The hook `sargas-cosmere-automations.allyTest` fires for
+   * every d20 card and each character that could help the roller; features use `hooks.allyTest(ctx)` and `ctx.addButton(...)`.
+   */
+  allies: { of: alliesOf, is: isAlly },
+  /** Focus recovered because of another character: `focus.give(target, amount, { source })`; `focus.registerBonus(fn)` adds to it (Applied Motivation). */
+  focus: { give: giveFocus, registerBonus: registerFocusBonus },
+  /** What a character wears (Presentable armor or the sheet's outfit toggles). */
+  outfit: { isFashionable, isAppropriatelyDressed },
   /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
   handbookIds: HANDBOOK_IDS,
   matchFor,
