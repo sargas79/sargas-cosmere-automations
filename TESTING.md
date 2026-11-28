@@ -1,0 +1,272 @@
+# Manual testing in Foundry
+
+Run these in a **Cosmere RPG 3.1.2** world on Foundry v13 with this module enabled. Unit tests (`npm test`) cover the
+pure logic; this file covers what only Foundry can show.
+
+## Setup
+
+1. Link or copy this repo into `Data/modules/sargas-cosmere-automations`, restart Foundry, open a world, enable the module.
+2. Open the browser console (F12). Snippets below run there.
+3. Handy references:
+   ```js
+   const mod = game.modules.get('sargas-cosmere-automations');
+   const api = mod.api;          // module API, grows with each issue
+   const actor = game.actors.getName('Your Test Actor'); // or: canvas.tokens.controlled[0].actor
+   ```
+4. Useful test actors: one player-owned character, one adversary with no player owner, one adversary with the `Boss` role.
+   Log in a second browser as a player for the checks that say "as a player".
+
+## Section template
+
+Copy this for each issue.
+
+```
+## #N Title
+**Needs:** what must exist (users online, items on the actor, ...)
+**Steps:**
+1. ...
+**Expect:** ...
+**Result:** [ ] pass  [ ] fail  (notes)
+```
+
+## #1 Scaffold
+
+**Needs:** the module linked into `Data/modules/`.
+**Steps:**
+1. Enable the module in a cosmere-rpg 3.1.2 world and reload.
+2. Open the console and filter by `sargas-cosmere-automations`.
+
+**Expect:** exactly one line starting `sargas-cosmere-automations | ready (0.1.0)` and no red errors.
+**Result:** [ ] pass  [ ] fail
+
+## #2 CI and release workflow
+
+**Needs:** push access to the repo; a throwaway tag name such as `v0.0.1-test.1`.
+**Steps:**
+1. Open a pull request. In the *Checks* tab, `CI / check` should run `npm ci`, `npm run lint` and `npm test`.
+2. Push a tag: `git tag v0.0.1-test.1 && git push origin v0.0.1-test.1`. Watch *Actions > Release*.
+3. On the new GitHub release, confirm exactly two assets: `module.json` and `module.zip`.
+4. Unzip `module.zip`: it should hold `module.json`, `scripts/`, `templates/`, `styles/`, `lang/`, `assets/`, `README.md`, `LICENSE` and nothing else.
+5. In Foundry, *Add-on Modules > Install Module*, paste
+   `https://github.com/sargas79/sargas-cosmere-automations/releases/latest/download/module.json` and install.
+   (`latest` skips pre-releases, so for a `-test` tag mark the release as a normal one or paste
+   `https://github.com/sargas79/sargas-cosmere-automations/releases/download/v0.0.1-test.1/module.json`.)
+6. Delete the test release and tag afterwards: `git push origin :refs/tags/v0.0.1-test.1`.
+
+**Expect:** the release `module.json` shows `"version": "0.0.1-test.1"` and the matching `download` URL; Foundry installs it.
+**Result:** [ ] pass  [ ] fail
+
+## #3 Settings and the Automation settings menu
+
+**Needs:** GM account. The module has no features yet, so register three throwaway ones in the console first:
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+api.addFeature({ id: 'dev.sample-a', group: 'conditions', defaultMode: 'prompt' });
+api.addFeature({ id: 'dev.sample-b', group: 'stances', defaultMode: 'auto', skipIf: ['sargas-cosmere-infusion'] });
+```
+**Steps:**
+1. *Game Settings > Configure Settings > Sargas Cosmere Automations*. There is a *Send all prompts to the GM* switch (off by default) and an *Automation settings* button.
+2. Click *Automation settings*. Rows appear grouped under *Conditions* and *Stances*, each with an Auto / Prompt / Off selector and a "default" tag.
+3. Change `dev.sample-a` to *Off*, press *Save*, then run `api.getMode('dev.sample-a')`.
+4. Reopen the menu: the row shows *Off* and a "default: Prompt" tag. Press *Reset to defaults*: the row goes back to *Prompt*.
+5. Register a third feature while the menu is closed, `api.addFeature({ id: 'dev.sample-c', group: 'conditions' })`, and reopen: it appears without a reload.
+6. Listen for changes: `Hooks.on('sargas-cosmere-automations.modeChanged', (id, to, from) => console.log(id, from, '->', to))`, then change a mode in the menu.
+7. If you have `sargas-cosmere-infusion` enabled, the `dev.sample-b` row shows "handled by" with that module's title.
+8. Log in as a player: the *Automation settings* button must not be visible.
+
+**Expect:** step 3 prints `off`; the choice survives a page reload; step 6 logs `dev.sample-a prompt -> off` on every connected client; no console errors.
+**Result:** [ ] pass  [ ] fail
+
+## #4 Feature registry and item matcher
+
+**Needs:** a test actor you own (GM is fine). In *Game Settings > Configure Settings > Sargas Cosmere Automations*, tick
+*Enable developer sample features* and reload. Then create two **action** items on the actor, one whose `system.id` is
+`sargas-dev-sample` and one with another id. (Only action items fire the system's `useItem` hook; talents do not.)
+```js
+const actor = canvas.tokens.controlled[0].actor;
+await actor.createEmbeddedDocuments('Item', [
+  { name: 'Sample (matches)', type: 'action', system: { id: 'sargas-dev-sample' } },
+  { name: 'Other action', type: 'action', system: { id: 'some-other-action' } },
+]);
+const registry = game.modules.get('sargas-cosmere-automations').api.registry;
+```
+**Steps:**
+1. Check the registry: `game.modules.get('sargas-cosmere-automations').api.registry.list().map(f => f.id)` includes `dev.sample`, and the *Automation settings* menu lists it under *Developer samples*.
+2. Use the other action: `await actor.useItem(actor.items.getName('Other action'))`. It posts a chat card as usual.
+3. Use the sample action: `await actor.useItem(actor.items.getName('Sample (matches)'))`.
+4. Rename the sample action to something unrelated (for example "Renamed") and use it again.
+5. Set `dev.sample` to *Off* in the menu and use the sample action again.
+6. Test the isolation: `registry.register({ id: 'dev.boom', group: 'dev', hooks: { useItem() { throw new Error('boom'); } } })`, then use the sample action.
+7. Test the name rule: `registry.register({ id: 'dev.by-name', group: 'dev', match: { name: 'Hardy' } })`.
+
+**Expect:** step 2 shows nothing from the module. Step 3 shows a notification and console line "Dev sample reacted to useItem ..." exactly once. Step 4 still reacts, because matching uses `system.id`, not the name. Step 5 shows nothing. Step 6 logs a red error naming `dev.boom`, the sample still reacts and the item use completes normally. Step 7 throws an error saying items are matched by type, id, power and modality only.
+**Result:** [ ] pass  [ ] fail
+
+## #5 Prompt card: Prompt, then apply
+
+**Needs:** developer sample features on (*Game Settings > Sargas Cosmere Automations*, then reload) and the two
+test actions from section #4 (`Sample (matches)` has `system.id` `sargas-dev-sample`). Two browsers: GM and a player.
+Make one **player-owned character** with the sample action, and one **adversary** (no player owner) with it.
+The sample feature `dev.sample` defaults to *Prompt*; its card says "Dev sample" and Apply/Skip/Undo only show a notification.
+**Steps:**
+1. *Player clicks.* As the player, use the sample action on the player-owned character: `await actor.useItem(actor.items.getName('Sample (matches)'))`.
+2. A whispered card "Dev sample" appears for the player only (the GM does not see it). Press **Apply**. The card changes to "Applied by <player>" and shows **Undo**; a notification confirms.
+3. Press **Undo**: the card says "Undone by <player>" and a notification names the original apply time.
+4. Use the action again and press **Skip**: "Skipped by <player>", no buttons.
+5. *GM clicks.* As the GM, use the sample action on the adversary. The card goes to the GM. Press **Apply**.
+6. *Reload.* Reload the page (F5) on a pending, an applied and a skipped card (make one of each). Each card must show the same state and buttons after the reload.
+7. *Visibility.* While a card for the player is pending, check the GM's chat log: the card is not there (it is whispered to the recipient only). With a second player account, that player must not see it either. (The rule that only the recipient or a GM may claim a card is covered by `npm test`.)
+8. *Send all prompts to the GM.* Turn that setting on, use the sample as the player: the card goes to the GM, and the GM's Apply works (it uses a registered handler, so it runs in the GM browser).
+9. *Auto.* Set `dev.sample` to *Auto* in the Automation settings menu and use the sample again: no question is asked, the effect happens at once, and a short card "Applied automatically" appears with an **Undo** button.
+10. *Off.* Set it to *Off*: using the item produces no card and no notification.
+11. Double click **Apply** very fast on a fresh card.
+
+12. *GM-created prompt for a player-owned actor.* With the player online, as the **GM** use the sample action on the player-owned character (an actor with the sample item that the player owns; use the GM client's sheet or `actor.useItem`). The card is whispered to the player. As the player press **Apply**: it works and the notification appears in the **GM's** browser (the closure runs on the GM client). Press **Undo**: also works. Then create another card the same way, reload the GM browser, and press Apply as the player: the card shows "Could not apply: The browser that created this prompt is no longer available." and the warning appears.
+
+**Expect:** each step behaves as described; state survives the reload; step 7 shows the card only to its recipient; step 11 applies exactly once (one notification).
+**Result:** [ ] pass  [ ] fail
+
+## #6 GM relay via Foundry v13 queries
+
+**Needs:** two browsers: a GM and a player. In the player's browser, an adversary token that the player does **not** own
+must exist on the scene. Copy its actor uuid in the GM console: `canvas.tokens.placeables.find(t => t.name === 'Your Adversary').actor.uuid`.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const enemy = 'PASTE-ACTOR-UUID-HERE';
+```
+**Steps (in the player's console unless noted):**
+1. Apply a status through the relay: `await api.relay.run('toggleStatus', { actorUuid: enemy, statusId: 'prone', active: true })`.
+2. Check the result in the GM's browser: the adversary token shows the Prone icon. The player's call returns `{ ok: true, via: 'gm', ... }`.
+3. Remove it again: `await api.relay.run('toggleStatus', { actorUuid: enemy, statusId: 'prone', active: false })`.
+4. Apply damage: `await api.relay.run('applyDamage', { actorUuid: enemy, instances: [{ amount: 3, type: 'keen' }] })`. The adversary loses health and a damage card is posted.
+5. Try forbidden things; each must come back `{ ok: false }` and change nothing:
+   - `await api.relay.run('deleteActor', { actorUuid: enemy })` (not a whitelisted operation)
+   - `await api.relay.run('updateActor', { actorUuid: enemy, changes: { name: 'Hacked' } })` (field not allowed)
+   - `await api.relay.run('setFlag', { uuid: enemy, scope: 'cosmere-rpg', key: 'mode.stance', value: 'x' })` (wrong flag scope)
+   - `await api.relay.run('toggleStatus', { actorUuid: enemy, statusId: 'notastatus' })`
+6. Local path: run step 1 against an actor the player owns. The result says `via: 'local'` and the GM's browser sees nothing.
+7. Close or log out the GM browser, then repeat step 1 as the player.
+8. As the GM, run `api.relay.operations()`.
+
+**Expect:** steps 1 to 4 succeed with `via: 'gm'`. Step 5 refuses everything (the third and fourth with an `invalid` or error message) and the adversary is untouched. Step 6 reports `via: 'local'`. Step 7 shows the warning "No GM is online..." and returns `{ ok: false, error: 'no-gm' }`. Step 8 lists exactly: updateActor, createEffect, updateEffect, deleteEffect, toggleStatus, applyDamage, setFlag (plus any a later issue adds).
+**If step 1 times out:** the GM client did not answer the query. Check the GM console for `sargas-cosmere-automations |` warnings and report them.
+**Result:** [ ] pass  [ ] fail
+
+## #7 Managed active effects helper
+
+**Needs:** GM account, a test character (`actor` below) and, for step 8, a player account and an adversary the player does not own.
+The effect is attached to the feature id `dev.sample`, so enable *developer sample features* (see #4) so that switching that
+feature off in the menu triggers the clean-up.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const fx = api.effects;
+const actor = canvas.tokens.controlled[0].actor;
+const spec = { feature: 'dev.sample', origin: 'manual-test', key: 'demo', name: 'Managed demo',
+               changes: [fx.changes.add('system.attributes.str.bonus', 2)] };
+```
+**Steps:**
+1. `await fx.apply(actor, spec)`: it returns `{ action: 'created', ... }`. Open the actor's effects tab: one effect "Managed demo" appears and Strength shows +2 in the tests (roll Strength-based skill and read the formula).
+2. Run `await fx.apply(actor, spec)` again: `{ action: 'unchanged' }` and still one effect. Also try `await Promise.all([fx.apply(actor, spec), fx.apply(actor, spec)])`: still one effect.
+3. Change it: `await fx.apply(actor, { ...spec, changes: [fx.changes.add('system.attributes.str.bonus', 3)] })`: `{ action: 'updated' }`, still one effect, now +3.
+4. Look at the data: `fx.find(actor, { feature: 'dev.sample' })[0].flags['sargas-cosmere-automations'].effect` shows `{ feature, origin, key, ... }`.
+5. Stacks on a managed effect: `const st = { feature: 'dev.sample', origin: 'manual-test', key: 'stacky', name: 'Stacky', changes: [fx.changes.add('system.deflect.bonus', 1)] }`, then `await fx.adjustStacks(actor, st, 1)`, `await fx.adjustStacks(actor, st, 2)`. The effect's `system.stacks` is 3 and Deflect is +3 (the system multiplies the change by the stacks). `await fx.adjustStacks(actor, st, -3)` removes it.
+6. Stacks on a system status: `await fx.adjustStatusStacks(actor, 'exhausted', 2)` gives Exhausted with 2 stacks (the token icon shows it); `await fx.adjustStatusStacks(actor, 'exhausted', -2)` removes it. `await fx.adjustStatusStacks(actor, 'prone', 2)` fails with `error: 'not-stackable'`.
+7. Off switch: make sure the demo effect from step 3 exists, then in *Automation settings* set `dev.sample` to *Off* and save: within a moment the demo effect (and the Stacky one, if left) disappears from the actor; effects without the module's marker (for example a normal status) stay.
+8. As a player, on an adversary you do not own: `await game.modules.get('sargas-cosmere-automations').api.effects.apply(game.actors.getName('Adversary'), { feature: 'dev.sample', origin: 'player-test', name: 'From player', changes: [] })`. The effect appears on the adversary (created on the GM client through the relay).
+
+**Expect:** exactly as described; no console errors; `npm test` covers the change-building and stacking maths.
+**Result:** [ ] pass  [ ] fail
+
+## #8 Turn, phase and scene timing
+
+**Needs:** GM account. A scene with a combat that has: one or two player characters (one set to Fast, one to Slow), one
+ordinary adversary (Fast) and one adversary with the **Boss** role. (Boss rows show two activation buttons in the tracker.)
+Paste this in the GM console to log every signal; it prints one line per hook:
+```js
+const log = [];
+for (const h of ['turnStart', 'turnEnd', 'phaseStart', 'roundStart', 'sceneEnd']) {
+  Hooks.on(`sargas-cosmere-automations.${h}`, (p) => {
+    const line = `${h} r${p.round} ${p.phase ?? ''} ${p.actor?.name ?? ''}${p.late ? ' (late)' : ''}`.trim();
+    log.push(line); console.log(line);
+  });
+}
+```
+**Steps:**
+1. Start the combat (*Begin Combat*). Expect `roundStart r1` once.
+2. In the tracker activate, in this order: the fast PC, the fast adversary, the boss's **fast** turn, the slow PC, the boss's **slow** turn.
+3. Press *Next Round*.
+4. In round 2 activate only the slow adversary (the boss's slow turn) first, then the fast PC.
+5. Delete the combat (*End Combat*).
+6. Without a combat: open a scene with tokens, press the new **End scene** button in the Token scene controls (flag icon, GM only).
+7. Two GMs: with a second GM logged in, repeat step 2 from the *non-active* GM's browser (the active GM is the GM who connected first). Open both consoles.
+8. Reload the GM browser in the middle of a round (after step 2's second activation), then activate the next combatant.
+
+**Expect:** step 2 logs, in order: `phaseStart r1 fastPC`, `turnStart r1 fastPC <PC>`, `turnEnd` for it, `phaseStart r1 fastNPC`, `turnStart r1 fastNPC <adversary>`, `turnEnd`, `turnStart r1 fastNPC <Boss>`, `turnEnd`, `phaseStart r1 slowPC`, `turnStart ... slowPC`, `turnEnd`, `phaseStart r1 slowNPC`, `turnStart ... slowNPC <Boss>`. Step 3 logs `turnEnd` for the boss, then `roundStart r2`. Step 4 logs the earlier phases as `(late)` before the first turn. Step 5 logs `turnEnd` for the open turn, then `sceneEnd`. Step 6 logs one `sceneEnd`. Step 7: lines appear in the **active** GM's console only, each exactly once. Step 8: the tracker carries on without repeating `phaseStart` or `roundStart`, because the state is mirrored to a flag on the combat (check `game.combat.getFlag('sargas-cosmere-automations', 'timing')`).
+**Also check:** the boss produces two `turnStart` lines and two `turnEnd` lines per round.
+**Result:** [ ] pass  [ ] fail
+
+### Timed effects (optional, uses #7)
+With the sample feature on, put an effect on a token that ends at the start of the same phase next round:
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const actor = canvas.tokens.controlled[0].actor;
+await api.effects.apply(actor, { feature: 'dev.sample', origin: 'timing-test', name: 'Timed', changes: [],
+  expires: api.timing.expiryAfter({ round: game.combat.round, phase: 'fastPC' }, 1) });
+```
+Advance to the next round and activate someone in the fast PC phase: the effect disappears at that `phaseStart`.
+
+## #9 Roll modifier pipeline (spike R1)
+
+Background and the exact source references are in `docs/spike-roll-hooks.md`; its "Verify in Foundry" list is the longer
+version of this section. Please report any step that does not match.
+
+**Needs:** developer sample features on (see #4). A test character that owns the sample action
+(`system.id` = `sargas-dev-sample`, see #4), with at least one weapon, and a second token (any adversary).
+Create a test action for a test without damage:
+```js
+const actor = canvas.tokens.controlled[0].actor;
+await actor.createEmbeddedDocuments('Item', [
+  { name: 'Dev test (no damage)', type: 'action', system: { id: 'sargas-dev-test', activation: { type: 'skill_test' }, skillTest: { skill: 'ath' } } },
+]);
+```
+The sample feature changes rolls like this (so you can see it by eye):
+
+| Test | What the sample does |
+|---|---|
+| Skill test (sheet skill) | +2 |
+| Test from an item without damage | +1 and advantage |
+| Attack | advantage and Opportunity on 19 and 20 |
+| Attack against a token whose actor also owns the sample | attacker -1 (note "Dev sample (target)") |
+
+**Steps (do each with the roll dialog, then again holding the skip-dialog key, Shift by default):**
+1. Skill test: click Athletics on the sheet. Dialog: formula bar unchanged, a note "Modified by: Developer sample (+2)" at the bottom. After rolling: chat card has the note and the formula shows `+ 2`.
+2. Item test without damage: use `Dev test (no damage)`. Dialog opens with the advantage die already highlighted; after rolling the card shows two d20 (keep highest) and `+ 1`, plus the note. In the dialog, click the die to remove the advantage and roll: it must roll one d20 (your choice wins).
+3. Attack: target the second token, attack with the weapon. Attack dialog opens with advantage on, and the formula shows the extra part. The card shows advantage and a note. A natural 19 counts as an Opportunity.
+4. Attack where the target has the sample: give the second token's actor the sample action, attack it. The note adds "Dev sample (target)" and the total is 1 lower.
+5. Cancel test: make a second feature give disadvantage, `game.modules.get('sargas-cosmere-automations').api.addFeature({ id: 'dev.dis', group: 'dev', defaultMode: 'auto', match: { id: 'sargas-dev-sample' }, rollMods: () => ({ disadvantage: true }) })`, then do step 2 again: advantage and disadvantage cancel, one d20, and the note names both features.
+6. Set `dev.sample` to *Off*: no rolls change, no notes.
+7. Reload the page: notes on earlier chat cards are still there.
+
+**Expect:** as described; no console errors; modifiers never apply twice (in particular the attack dialog path shows one note and one bonus).
+**Result:** [ ] pass  [ ] fail
+
+## #10 Compatibility checks and data spike (R2, R3)
+
+The data answers (and what to check in Foundry) are in `docs/spike-findings.md`, section "Verify in Foundry". This section
+covers the compatibility check itself.
+
+**Needs:** GM account in a cosmere-rpg 3.1.2 world.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+```
+**Steps:**
+1. Reload and read the console: a line `sargas-cosmere-automations | compat: foundry 13.x, cosmere-rpg 3.1.2 (supported), handbook ..., sargas-cosmere-infusion ...` appears once.
+2. `api.compat.report()` returns the same facts as an object (system status `supported`, Handbook and infusion flags).
+3. If the Stormlight Handbook module is installed and active: no warning. Disable it in *Manage Modules*, reload: one warning appears for the GM ("The Stormlight Handbook module is not installed or not enabled..."). Reload again: no second warning. Re-enable it and reload: no warning.
+4. Enable `sargas-cosmere-infusion` (if you have it) and reload: the console line says it is active and the Automation settings menu shows "handled by" on features that list it in `skipIf` (see #3).
+5. Reset the "already warned" memory to see the warning again: `await game.settings.set('sargas-cosmere-automations', 'compatAck', '')`, reload with the Handbook disabled.
+6. As a player: no warnings are shown, only the console line.
+7. System version line (cannot be done on 3.1.2; read-only check): `api.compat.report().system.status` is `supported` for every 3.1.x. If you ever run another version, expect `older` or `newer` and a warning naming the version.
+
+**Expect:** as described; no console errors.
+**Result:** [ ] pass  [ ] fail

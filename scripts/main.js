@@ -1,0 +1,51 @@
+// @ts-check
+/**
+ * Entry point. Wires the Foundry lifecycle hooks; features and services plug in from here.
+ */
+import { MODULE_ID, SETTINGS } from './constants.js';
+import { registerSettings } from './settings.js';
+import { api } from './api.js';
+import { snapshotModes } from './core/modes.js';
+import { registry } from './core/registry.js';
+import { initRelay } from './core/relay.js';
+import { initPrompt, prompt } from './core/prompt.js';
+import { initEffects } from './core/effects.js';
+import { initTiming } from './core/timing.js';
+import { initRollMods } from './core/roll-mods.js';
+import { checkCompat } from './core/compat.js';
+import { DEV_FEATURES, FEATURES } from './features/index.js';
+import { error, log } from './core/log.js';
+
+Hooks.once('init', () => {
+  registerSettings();
+  initRelay();
+  initPrompt();
+  initEffects();
+  initTiming();
+  initRollMods();
+  const mod = game.modules.get(MODULE_ID);
+  if (mod) mod.api = api;
+});
+
+Hooks.once('setup', () => {
+  // Every feature handler gets `ctx.prompt(...)` already bound to its feature and actor.
+  registry.setContextBinder((ctx) => {
+    ctx.prompt = (/** @type {object} */ options) => prompt({ ...options, featureId: ctx.feature.id, actor: ctx.actor });
+  });
+
+  const descriptors = [...FEATURES];
+  if (game.settings.get(MODULE_ID, SETTINGS.devFeatures)) descriptors.push(...DEV_FEATURES);
+  for (const descriptor of descriptors) {
+    try {
+      registry.register(descriptor);
+    } catch (err) {
+      error(`Could not register feature "${descriptor?.id}"`, err);
+    }
+  }
+});
+
+Hooks.once('ready', () => {
+  snapshotModes();
+  checkCompat();
+  log(`ready (${game.modules.get(MODULE_ID)?.version ?? 'dev'}), ${registry.list().length} feature(s)`);
+});

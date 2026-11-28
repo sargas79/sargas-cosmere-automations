@@ -1,0 +1,36 @@
+name: Release
+
+# Push a tag such as v0.1.0 to publish an installable release.
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+      # Writes version, manifest and download URLs into module.json and copies the runtime files into dist/.
+      - name: Prepare release files
+        run: node tools/package.mjs --tag "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY"
+
+      - name: Zip runtime files
+        run: cd dist && zip -r ../module.zip .
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            module.json
+            module.zip
+          generate_release_notes: true

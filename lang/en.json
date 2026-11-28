@@ -1,0 +1,85 @@
+{
+  "SARGAS_CA": {
+    "Title": "Sargas Cosmere Automations",
+    "Mode": {
+      "auto": "Auto",
+      "prompt": "Prompt",
+      "off": "Off"
+    },
+    "Groups": {
+      "conditions": "Conditions",
+      "stances": "Stances",
+      "recover": "Recover",
+      "talents": "Talents",
+      "surges": "Surges",
+      "dev": "Developer samples"
+    },
+    "Settings": {
+      "PromptsToGM": {
+        "Name": "Send all prompts to the GM",
+        "Hint": "Prompt cards normally go to the player who owns the character. Turn this on to send every prompt to the GM instead."
+      },
+      "DevFeatures": {
+        "Name": "Enable developer sample features",
+        "Hint": "Registers harmless sample automations for testing the module itself. Needs a reload."
+      },
+      "Menu": {
+        "Name": "Automation settings",
+        "Label": "Automation settings",
+        "Hint": "Choose Auto, Prompt or Off for every automation.",
+        "Title": "Automation settings",
+        "Intro": "Auto applies an automation at once. Prompt asks first with a chat card. Off turns it off. Changes apply without a reload.",
+        "Empty": "No automations are installed yet.",
+        "Default": "default",
+        "DefaultWas": "default:",
+        "SkippedBy": "handled by",
+        "SkippedHint": "Another module already does this, so the automation is skipped while that module is active.",
+        "Reset": "Reset to defaults",
+        "Save": "Save",
+        "Saved": "Automation settings saved.",
+        "WasReset": "Automation settings reset to their defaults."
+      }
+    },
+    "Features": {
+      "dev": {
+        "sample": "Developer sample"
+      }
+    },
+    "Relay": {
+      "NoGM": "No GM is online, so this change cannot be made right now.",
+      "GMDidNotAnswer": "The GM did not answer in time. Try again."
+    },
+    "Prompt": {
+      "Apply": "Apply",
+      "Skip": "Skip",
+      "Undo": "Undo",
+      "AppliedBy": "Applied by {name}",
+      "AppliedAuto": "Applied automatically",
+      "SkippedBy": "Skipped by {name}",
+      "UndoneBy": "Undone by {name}",
+      "Failed": "Could not apply: {error}",
+      "WaitingFor": "Waiting for {name}",
+      "NoRecipient": "Nobody is online to answer this prompt.",
+      "CannotRunHere": "This prompt was created in another browser session that is no longer available. Run the action again.",
+      "ActionFailed": "The automation failed. See the console for details.",
+      "OriginGone": "The browser that created this prompt is no longer available."
+    },
+    "Timing": {
+      "EndScene": "End scene",
+      "SceneEnded": "Scene ended: end-of-scene effects were signalled.",
+      "GMOnly": "Only a GM can end the scene."
+    },
+    "RollMods": {
+      "AppliedBy": "Modified by:",
+      "Advantage": "advantage",
+      "Disadvantage": "disadvantage",
+      "Opportunity": "Opportunity range +{value}"
+    },
+    "Compat": {
+      "SystemOlder": "Sargas Cosmere Automations is written for Cosmere RPG {supported}. This world runs {version}, which is older, so some automations may not work.",
+      "SystemNewer": "Sargas Cosmere Automations is written for Cosmere RPG {supported}. This world runs {version}, which is newer and has not been checked, so some automations may not work.",
+      "SystemUnknown": "Sargas Cosmere Automations could not read the Cosmere RPG version. It is written for {supported}.",
+      "NoHandbook": "The Stormlight Handbook module is not installed or not enabled. Automations for its talents, surges and paths have nothing to match until it is."
+    }
+  }
+}
