@@ -102,6 +102,28 @@ const registry = game.modules.get('sargas-cosmere-automations').api.registry;
 **Expect:** step 2 shows nothing from the module. Step 3 shows a notification and console line "Dev sample reacted to useItem ..." exactly once. Step 4 still reacts, because matching uses `system.id`, not the name. Step 5 shows nothing. Step 6 logs a red error naming `dev.boom`, the sample still reacts and the item use completes normally. Step 7 throws an error saying items are matched by type, id, power and modality only.
 **Result:** [ ] pass  [ ] fail
 
+## #5 Prompt card: Prompt, then apply
+
+**Needs:** developer sample features on (*Game Settings > Sargas Cosmere Automations*, then reload) and the two
+test actions from section #4 (`Sample (matches)` has `system.id` `sargas-dev-sample`). Two browsers: GM and a player.
+Make one **player-owned character** with the sample action, and one **adversary** (no player owner) with it.
+The sample feature `dev.sample` defaults to *Prompt*; its card says "Dev sample" and Apply/Skip/Undo only show a notification.
+**Steps:**
+1. *Player clicks.* As the player, use the sample action on the player-owned character: `await actor.useItem(actor.items.getName('Sample (matches)'))`.
+2. A whispered card "Dev sample" appears for the player only (the GM does not see it). Press **Apply**. The card changes to "Applied by <player>" and shows **Undo**; a notification confirms.
+3. Press **Undo**: the card says "Undone by <player>" and a notification names the original apply time.
+4. Use the action again and press **Skip**: "Skipped by <player>", no buttons.
+5. *GM clicks.* As the GM, use the sample action on the adversary. The card goes to the GM. Press **Apply**.
+6. *Reload.* Reload the page (F5) on a pending, an applied and a skipped card (make one of each). Each card must show the same state and buttons after the reload.
+7. *Visibility.* While a card for the player is pending, check the GM's chat log: the card is not there (it is whispered to the recipient only). With a second player account, that player must not see it either. (The rule that only the recipient or a GM may claim a card is covered by `npm test`.)
+8. *Send all prompts to the GM.* Turn that setting on, use the sample as the player: the card goes to the GM, and the GM's Apply works (it uses a registered handler, so it runs in the GM browser).
+9. *Auto.* Set `dev.sample` to *Auto* in the Automation settings menu and use the sample again: no question is asked, the effect happens at once, and a short card "Applied automatically" appears with an **Undo** button.
+10. *Off.* Set it to *Off*: using the item produces no card and no notification.
+11. Double click **Apply** very fast on a fresh card.
+
+**Expect:** each step behaves as described; state survives the reload; step 7 shows the card only to its recipient; step 11 applies exactly once (one notification).
+**Result:** [ ] pass  [ ] fail
+
 ## #6 GM relay via Foundry v13 queries
 
 **Needs:** two browsers: a GM and a player. In the player's browser, an adversary token that the player does **not** own
@@ -126,28 +148,6 @@ const enemy = 'PASTE-ACTOR-UUID-HERE';
 
 **Expect:** steps 1 to 4 succeed with `via: 'gm'`. Step 5 refuses everything (the third and fourth with an `invalid` or error message) and the adversary is untouched. Step 6 reports `via: 'local'`. Step 7 shows the warning "No GM is online..." and returns `{ ok: false, error: 'no-gm' }`. Step 8 lists exactly: updateActor, createEffect, updateEffect, deleteEffect, toggleStatus, applyDamage, setFlag (plus any a later issue adds).
 **If step 1 times out:** the GM client did not answer the query. Check the GM console for `sargas-cosmere-automations |` warnings and report them.
-**Result:** [ ] pass  [ ] fail
-
-## #5 Prompt card: Prompt, then apply
-
-**Needs:** developer sample features on (*Game Settings > Sargas Cosmere Automations*, then reload) and the two
-test actions from section #4 (`Sample (matches)` has `system.id` `sargas-dev-sample`). Two browsers: GM and a player.
-Make one **player-owned character** with the sample action, and one **adversary** (no player owner) with it.
-The sample feature `dev.sample` defaults to *Prompt*; its card says "Dev sample" and Apply/Skip/Undo only show a notification.
-**Steps:**
-1. *Player clicks.* As the player, use the sample action on the player-owned character: `await actor.useItem(actor.items.getName('Sample (matches)'))`.
-2. A whispered card "Dev sample" appears for the player only (the GM does not see it). Press **Apply**. The card changes to "Applied by <player>" and shows **Undo**; a notification confirms.
-3. Press **Undo**: the card says "Undone by <player>" and a notification names the original apply time.
-4. Use the action again and press **Skip**: "Skipped by <player>", no buttons.
-5. *GM clicks.* As the GM, use the sample action on the adversary. The card goes to the GM. Press **Apply**.
-6. *Reload.* Reload the page (F5) on a pending, an applied and a skipped card (make one of each). Each card must show the same state and buttons after the reload.
-7. *Visibility.* While a card for the player is pending, check the GM's chat log: the card is not there (it is whispered to the recipient only). With a second player account, that player must not see it either. (The rule that only the recipient or a GM may claim a card is covered by `npm test`.)
-8. *Send all prompts to the GM.* Turn that setting on, use the sample as the player: the card goes to the GM, and the GM's Apply works (it uses a registered handler, so it runs in the GM browser).
-9. *Auto.* Set `dev.sample` to *Auto* in the Automation settings menu and use the sample again: no question is asked, the effect happens at once, and a short card "Applied automatically" appears with an **Undo** button.
-10. *Off.* Set it to *Off*: using the item produces no card and no notification.
-11. Double click **Apply** very fast on a fresh card.
-
-**Expect:** each step behaves as described; state survives the reload; step 7 shows the card only to its recipient; step 11 applies exactly once (one notification).
 **Result:** [ ] pass  [ ] fail
 
 ## #7 Managed active effects helper
