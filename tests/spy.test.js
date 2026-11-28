@@ -1,6 +1,7 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { defaultActions, isWeaponOrUnarmed } from '../scripts/rules/spy.js';
+import { defaultActions } from '../scripts/rules/spy.js';
+import { isWeaponOrUnarmedAttack, attackFacts } from '../scripts/rules/attacks.js';
 import { afterLosing, afterSpending, canAfford } from '../scripts/rules/focus.js';
 import { clearFeatures } from '../scripts/core/feature-store.js';
 import { registry } from '../scripts/core/registry.js';
@@ -8,12 +9,15 @@ import { opportunist } from '../scripts/features/talents/agent/opportunist.js';
 import { addMighty, collected, mighty, sureOutcome } from '../scripts/features/talents/agent/spy.js';
 import { fakeActor, installGame, uninstallGame } from './helpers/talents.js';
 
-test('weapons and the unarmed attacks count, other attacks do not', () => {
-  assert.equal(isWeaponOrUnarmed({ type: 'weapon', system: { id: 'longsword' } }), true);
-  assert.equal(isWeaponOrUnarmed({ type: 'action', system: { id: 'unarmed-attack' } }), true);
-  assert.equal(isWeaponOrUnarmed({ type: 'action', system: { id: 'cheap-shot' } }), true);
-  assert.equal(isWeaponOrUnarmed({ type: 'action', system: { id: 'lashing' } }), false);
-  assert.equal(isWeaponOrUnarmed(null), false);
+test('weapons, weapon Strike actions, unarmed attacks and listed talent attacks count; surge attacks do not', () => {
+  assert.equal(isWeaponOrUnarmedAttack({ type: 'weapon', id: 'longsword' }), true);
+  assert.equal(isWeaponOrUnarmedAttack({ type: 'action', isStrikeAction: true, id: 'strike' }), true);
+  assert.equal(isWeaponOrUnarmedAttack({ type: 'action', parentType: 'weapon', id: 'strike' }), true);
+  assert.equal(isWeaponOrUnarmedAttack({ type: 'action', id: 'unarmed-attack' }), true);
+  assert.equal(isWeaponOrUnarmedAttack({ type: 'action', id: 'feinting-strike' }), true);
+  assert.equal(isWeaponOrUnarmedAttack({ type: 'action', id: 'lashing' }), false);
+  assert.equal(isWeaponOrUnarmedAttack(null), false);
+  assert.deepEqual(attackFacts({ type: 'action', isStrikeAction: true, parent: { type: 'weapon' }, system: { id: 'strike' } }), { type: 'action', isStrikeAction: true, parentType: 'weapon', id: 'strike' });
 });
 
 test('the default number of actions comes from the action cost', () => {

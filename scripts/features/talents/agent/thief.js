@@ -2,7 +2,7 @@
 /**
  * Thief specialty talents (Handbook pp. 80-81) that the module automates.
  *
- * - Cheap Shot: after a hit with its Thievery vs Cognitive attack, offers Stunned on the target until the end of their next
+ * - Cheap Shot: after a hit with its Thievery vs Cognitive attack, offers Stunned on the target through their next
  *   turn (the duration comes from the conditions service, core/conditions.js). Stealing an item is left to the table.
  * - Double Down: after an Opportunist reroll, a second reroll button. The result must be kept, and a complication on it costs
  *   the character 2 focus (down to 0).

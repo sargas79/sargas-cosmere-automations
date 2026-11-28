@@ -22,7 +22,8 @@ import { add } from '../../../rules/effect-changes.js';
 import { canAfford } from '../../../rules/focus.js';
 import { PATHS } from '../../../rules/paths.js';
 import { sureOutcomeFace } from '../../../rules/plot-die.js';
-import { defaultActions, isWeaponOrUnarmed } from '../../../rules/spy.js';
+import { attackFacts, isWeaponOrUnarmedAttack } from '../../../rules/attacks.js';
+import { defaultActions } from '../../../rules/spy.js';
 import { firstTime } from '../../../rules/stances.js';
 import { OPPORTUNIST_USE, opportunistContext } from './opportunist.js';
 import { dropProvidedChanges, t } from '../shared.js';
@@ -72,7 +73,7 @@ export const mighty = {
   defaultMode: 'prompt',
   hooks: {
     attackResolved(ctx) {
-      if (ctx.outcome !== 'hit' || !isWeaponOrUnarmed(ctx.item) || !ctx.message?.damageRolls?.length || hasRider(ctx.message, 'mighty')) return;
+      if (ctx.outcome !== 'hit' || !isWeaponOrUnarmedAttack(attackFacts(ctx.item)) || !ctx.message?.damageRolls?.length || hasRider(ctx.message, 'mighty')) return;
       if (!firstTime(offered, { messageId: ctx.message.id, targetUuid: '', stanceId: 'mighty' })) return;
       void ctx.prompt({
         title: t('SARGAS_CA.Talents.Mighty.Title', { name: ctx.actor.name }),

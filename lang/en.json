@@ -344,8 +344,8 @@
       },
       "GatherEvidence": {
         "Title": "Gather Evidence: {name}",
-        "Summary": "A cognitive test against another character succeeded. Become Focused until the end of your next turn?",
-        "NeedsCombat": "{name} is not in a started combat, so Focused (until the end of the next turn) was not applied."
+        "Summary": "A cognitive test against another character succeeded. Become Focused through your next turn?",
+        "NeedsCombat": "{name} is not in a started combat, so Focused (through the next turn) was not applied."
       },
       "Hardy": {
         "EffectName": "Hardy: maximum health"
@@ -368,8 +368,8 @@
       },
       "CheapShot": {
         "Title": "Cheap Shot: {name} against {target}",
-        "Summary": "The attack hit. Stun {target} until the end of their next turn?",
-        "NeedsCombat": "{name} is not in a started combat, so Stunned (until the end of the next turn) was not applied."
+        "Summary": "The attack hit. Stun {target} through their next turn?",
+        "NeedsCombat": "{name} is not in a started combat, so Stunned (through the next turn) was not applied."
       },
       "DoubleDown": {
         "Button": "Reroll again (Double Down)",

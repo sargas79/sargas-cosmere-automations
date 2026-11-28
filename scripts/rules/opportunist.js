@@ -3,7 +3,7 @@
  * Who may use Opportunist on a plot die, as a pure function. No Foundry globals.
  *
  * Opportunist (Handbook p. 75) lets a character reroll their own plot die once per round. Watchful Eye (p. 76) lets them
- * use that same once-per-round reroll on the plot die of a willing ally within 20 feet. Sure Outcome and Double Down build
+ * use that same once-per-round reroll for an ally who agrees, up to 20 ft away, by rerolling that ally's plot die. Sure Outcome and Double Down build
  * on it, so they ask the same question.
  */
 
