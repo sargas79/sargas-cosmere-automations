@@ -578,3 +578,23 @@ const walk = () => pc.system.movement.walk.rate.value;
 **Expect:** after combat ends, Recover can be used again.
 **Known limit:** only the actors of the combat (or the scene's tokens for *End scene* without a combat) are reset; uses on other characters need the button.
 **Result:** [ ] pass  [ ] fail
+
+## #29 Opportunist (Agent key talent)
+
+Also exercises the shared building blocks of #28: the uses tracker and the plot-die buttons on roll cards.
+
+**Needs:** a player-owned character `kal` with the Opportunist talent (Handbook item), in a started combat (round counters only run in combat), and a second character without it. Raise the stakes (plot die) on tests.
+**Steps:**
+1. **Button.** As `kal`, roll any test with *Raise the stakes* on (a skill test from the sheet, or an action). Under the roll card a **Reroll plot die (Opportunist)** button appears. It does not appear on the second character's cards, nor on a roll without a plot die, nor for another player's character you do not own.
+2. **Reroll.** Press it. Only the plot die changes: the card redraws with the new face, the total changes by the new complication value (a complication face adds 2 or 4 to the total, blank and opportunity add nothing), and a line says "Kal rerolled the plot die: X became Y". The d20 is untouched. The button is gone from that card.
+3. **Once per round.** Roll another test with the plot die in the same round: no button (the use is spent). Advance to the next round: the button is back.
+4. **Opportunity and complication marks.** Reroll until the card goes from a complication to an opportunity and back: the card's own opportunity or complication marker follows the new face (check the plot icons on the card).
+5. **Plot die with advantage.** Roll with advantage on the plot die (the plot die dialog toggle): after the reroll only the kept die changed.
+6. **Players and GM.** Repeat step 2 for a roll another user's token made while you are the GM (select that token): the card is edited and the note appears. As a player pressing the button on a card made by the GM for your own character, the reroll still works (the write goes through the GM relay).
+7. **Prompt mode.** Set *Opportunist* to **Prompt**: pressing the button first asks for confirmation. Cancel: nothing changes and the use is not spent. **Off**: no button.
+8. **Out of combat.** Without a started combat the button stays available on every card (round counters need a combat).
+
+**Expect:** one reroll of the plot die per round, the card shows the new result and total, and nothing else on the roll changes.
+**Known limit:** an attack hit or miss that was already reported to other features is not recomputed after the plot die changes the total.
+**If the button never shows:** check `kal.items` has a talent whose `system.id` is `opportunist`, and run the Handbook ID check in the Automation settings menu.
+**Result:** [ ] pass  [ ] fail

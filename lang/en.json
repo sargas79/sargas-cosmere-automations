@@ -74,6 +74,9 @@
       "recover": {
         "split": "Recover: split the roll between health and focus",
         "reset-uses": "Reset per-scene uses at scene end"
+      },
+      "talent": {
+        "opportunist": "Opportunist: reroll your plot die once per round"
       }
     },
     "Relay": {
@@ -306,6 +309,13 @@
     },
     "Riders": {
       "Note": "{label}: +{amount} damage added to this card."
+    },
+    "Talents": {
+      "Opportunist": {
+        "Button": "Reroll plot die (Opportunist)",
+        "Confirm": "Reroll the plot die? You must keep the new result.",
+        "NoUse": "{name} has already used Opportunist this round."
+      }
     }
   }
 }
