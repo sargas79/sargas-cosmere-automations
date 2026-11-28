@@ -247,3 +247,24 @@ The sample feature changes rolls like this (so you can see it by eye):
 
 **Expect:** as described; no console errors; modifiers never apply twice (in particular the attack dialog path shows one note and one bonus).
 **Result:** [ ] pass  [ ] fail
+
+## #10 Compatibility checks and data spike (R2, R3)
+
+The data answers (and what to check in Foundry) are in `docs/spike-findings.md`, section "Verify in Foundry". This section
+covers the compatibility check itself.
+
+**Needs:** GM account in a cosmere-rpg 3.1.2 world.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+```
+**Steps:**
+1. Reload and read the console: a line `sargas-cosmere-automations | compat: foundry 13.x, cosmere-rpg 3.1.2 (supported), handbook ..., sargas-cosmere-infusion ...` appears once.
+2. `api.compat.report()` returns the same facts as an object (system status `supported`, Handbook and infusion flags).
+3. If the Stormlight Handbook module is installed and active: no warning. Disable it in *Manage Modules*, reload: one warning appears for the GM ("The Stormlight Handbook module is not installed or not enabled..."). Reload again: no second warning. Re-enable it and reload: no warning.
+4. Enable `sargas-cosmere-infusion` (if you have it) and reload: the console line says it is active and the Automation settings menu shows "handled by" on features that list it in `skipIf` (see #3).
+5. Reset the "already warned" memory to see the warning again: `await game.settings.set('sargas-cosmere-automations', 'compatAck', '')`, reload with the Handbook disabled.
+6. As a player: no warnings are shown, only the console line.
+7. System version line (cannot be done on 3.1.2; read-only check): `api.compat.report().system.status` is `supported` for every 3.1.x. If you ever run another version, expect `older` or `newer` and a warning naming the version.
+
+**Expect:** as described; no console errors.
+**Result:** [ ] pass  [ ] fail

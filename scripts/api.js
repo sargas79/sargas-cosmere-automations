@@ -9,6 +9,8 @@ import { run as relayRun, operationNames } from './core/relay.js';
 import { prompt, registerPromptHandler } from './core/prompt.js';
 import * as effects from './core/effects.js';
 import { endScene } from './core/timing.js';
+import { compatReport } from './core/compat.js';
+import { PATHS, fixedMovementChanges, walkRateForSpeed } from './rules/paths.js';
 import { PHASES, phaseOf } from './rules/phase.js';
 import { expiryAfter, expiryAtNextTurnEnd, hasExpired } from './rules/duration.js';
 import * as effectChanges from './rules/effect-changes.js';
@@ -54,6 +56,10 @@ export const api = {
    * roundStart / sceneEnd. `timing.endScene()` is what the "End scene" scene-control button calls.
    */
   timing: { endScene, PHASES, phaseOf, expiryAfter, expiryAtNextTurnEnd, hasExpired },
+  /** Environment facts: `compat.report()` has the Foundry, system, Handbook and infusion module state. */
+  compat: { report: compatReport },
+  /** Actor data paths effects may target (see docs/spike-findings.md) and helpers built on them. */
+  paths: { PATHS, fixedMovementChanges, walkRateForSpeed },
   /** Automation modes. */
   getMode,
   getModeMap,

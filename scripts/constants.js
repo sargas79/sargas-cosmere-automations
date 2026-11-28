@@ -19,6 +19,8 @@ export const SETTINGS = Object.freeze({
   featureModes: 'featureModes',
   promptsToGM: 'promptsToGM',
   devFeatures: 'devFeatures',
+  /** Client setting: what the compatibility warning last covered, so it is not repeated on every reload. */
+  compatAck: 'compatAck',
 });
 
 /** Flag keys below `flags.sargas-cosmere-automations`. */

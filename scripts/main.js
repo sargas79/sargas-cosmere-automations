@@ -12,6 +12,7 @@ import { initPrompt, prompt } from './core/prompt.js';
 import { initEffects } from './core/effects.js';
 import { initTiming } from './core/timing.js';
 import { initRollMods } from './core/roll-mods.js';
+import { checkCompat } from './core/compat.js';
 import { DEV_FEATURES, FEATURES } from './features/index.js';
 import { error, log } from './core/log.js';
 
@@ -45,5 +46,6 @@ Hooks.once('setup', () => {
 
 Hooks.once('ready', () => {
   snapshotModes();
+  checkCompat();
   log(`ready (${game.modules.get(MODULE_ID)?.version ?? 'dev'}), ${registry.list().length} feature(s)`);
 });

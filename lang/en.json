@@ -73,6 +73,12 @@
       "Advantage": "advantage",
       "Disadvantage": "disadvantage",
       "Opportunity": "Opportunity range +{value}"
+    },
+    "Compat": {
+      "SystemOlder": "Sargas Cosmere Automations is written for Cosmere RPG {supported}. This world runs {version}, which is older, so some automations may not work.",
+      "SystemNewer": "Sargas Cosmere Automations is written for Cosmere RPG {supported}. This world runs {version}, which is newer and has not been checked, so some automations may not work.",
+      "SystemUnknown": "Sargas Cosmere Automations could not read the Cosmere RPG version. It is written for {supported}.",
+      "NoHandbook": "The Stormlight Handbook module is not installed or not enabled. Automations for its talents, surges and paths have nothing to match until it is."
     }
   }
 }

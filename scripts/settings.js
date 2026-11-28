@@ -36,6 +36,13 @@ export function registerSettings() {
     requiresReload: true,
   });
 
+  game.settings.register(MODULE_ID, SETTINGS.compatAck, {
+    scope: 'client',
+    config: false,
+    type: String,
+    default: '',
+  });
+
   game.settings.registerMenu(MODULE_ID, 'automationSettings', {
     name: 'SARGAS_CA.Settings.Menu.Name',
     label: 'SARGAS_CA.Settings.Menu.Label',
