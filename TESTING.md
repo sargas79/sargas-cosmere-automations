@@ -174,3 +174,41 @@ const spec = { feature: 'dev.sample', origin: 'manual-test', key: 'demo', name: 
 
 **Expect:** exactly as described; no console errors; `npm test` covers the change-building and stacking maths.
 **Result:** [ ] pass  [ ] fail
+
+## #8 Turn, phase and scene timing
+
+**Needs:** GM account. A scene with a combat that has: one or two player characters (one set to Fast, one to Slow), one
+ordinary adversary (Fast) and one adversary with the **Boss** role. (Boss rows show two activation buttons in the tracker.)
+Paste this in the GM console to log every signal; it prints one line per hook:
+```js
+const log = [];
+for (const h of ['turnStart', 'turnEnd', 'phaseStart', 'roundStart', 'sceneEnd']) {
+  Hooks.on(`sargas-cosmere-automations.${h}`, (p) => {
+    const line = `${h} r${p.round} ${p.phase ?? ''} ${p.actor?.name ?? ''}${p.late ? ' (late)' : ''}`.trim();
+    log.push(line); console.log(line);
+  });
+}
+```
+**Steps:**
+1. Start the combat (*Begin Combat*). Expect `roundStart r1` once.
+2. In the tracker activate, in this order: the fast PC, the fast adversary, the boss's **fast** turn, the slow PC, the boss's **slow** turn.
+3. Press *Next Round*.
+4. In round 2 activate only the slow adversary (the boss's slow turn) first, then the fast PC.
+5. Delete the combat (*End Combat*).
+6. Without a combat: open a scene with tokens, press the new **End scene** button in the Token scene controls (flag icon, GM only).
+7. Two GMs: with a second GM logged in, repeat step 2 from the *non-active* GM's browser (the active GM is the GM who connected first). Open both consoles.
+8. Reload the GM browser in the middle of a round (after step 2's second activation), then activate the next combatant.
+
+**Expect:** step 2 logs, in order: `phaseStart r1 fastPC`, `turnStart r1 fastPC <PC>`, `turnEnd` for it, `phaseStart r1 fastNPC`, `turnStart r1 fastNPC <adversary>`, `turnEnd`, `turnStart r1 fastNPC <Boss>`, `turnEnd`, `phaseStart r1 slowPC`, `turnStart ... slowPC`, `turnEnd`, `phaseStart r1 slowNPC`, `turnStart ... slowNPC <Boss>`. Step 3 logs `turnEnd` for the boss, then `roundStart r2`. Step 4 logs the earlier phases as `(late)` before the first turn. Step 5 logs `turnEnd` for the open turn, then `sceneEnd`. Step 6 logs one `sceneEnd`. Step 7: lines appear in the **active** GM's console only, each exactly once. Step 8: the tracker carries on without repeating `phaseStart` or `roundStart`, because the state is mirrored to a flag on the combat (check `game.combat.getFlag('sargas-cosmere-automations', 'timing')`).
+**Also check:** the boss produces two `turnStart` lines and two `turnEnd` lines per round.
+**Result:** [ ] pass  [ ] fail
+
+### Timed effects (optional, uses #7)
+With the sample feature on, put an effect on a token that ends at the start of the same phase next round:
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const actor = canvas.tokens.controlled[0].actor;
+await api.effects.apply(actor, { feature: 'dev.sample', origin: 'timing-test', name: 'Timed', changes: [],
+  expires: api.timing.expiryAfter({ round: game.combat.round, phase: 'fastPC' }, 1) });
+```
+Advance to the next round and activate someone in the fast PC phase: the effect disappears at that `phaseStart`.

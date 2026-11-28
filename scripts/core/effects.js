@@ -8,12 +8,14 @@
  * - Stackable effects use the system's own `system.isStackable` and `system.stacks` (the system multiplies every
  *   change value by the stack count). For the system's stackable status effects there are `*StatusStacks` helpers.
  * - When a feature is switched to Off, the active GM removes all of that feature's effects.
+ * - An effect with an `expires` marker (rules/duration.js) is removed when the module's timing hooks say it has run out.
  */
 import { MODES, MODULE_HOOKS, MODULE_ID } from '../constants.js';
 import { run as relayRun } from './relay.js';
 import { isActiveGM } from './env.js';
 import { warn } from './log.js';
 import { buildEffectData, effectDiff, managedMeta, matchesFilter, nextStacks } from '../rules/effect-changes.js';
+import { hasExpired } from '../rules/duration.js';
 
 /**
  * @typedef {import('../rules/effect-changes.js').EffectSpec} EffectSpec
@@ -231,8 +233,35 @@ export async function removeFeatureEffects(featureId) {
   return removed;
 }
 
-/** Listens for features being switched off. Call once from the `init` hook. */
+/* --- Expiry --- */
+
+/**
+ * Removes the managed effects, on the given actors, whose `expires` marker the timing event has reached.
+ * @param {any[]} actors
+ * @param {import('../rules/duration.js').TimingEvent} event
+ * @returns {Promise<number>} How many were removed.
+ */
+export async function sweepExpired(actors, event) {
+  let removed = 0;
+  for (const actor of actors) {
+    for (const effect of findEffects(actor)) {
+      const expires = managedMeta(effect.flags)?.expires;
+      if (expires && hasExpired(expires, event) && (await removeOne(effect))) removed++;
+    }
+  }
+  return removed;
+}
+
+/** Listens for features being switched off and for timing events that end effects. Call once from the `init` hook. */
 export function initEffects() {
+  Hooks.on(MODULE_HOOKS.phaseStart, (/** @type {any} */ payload) => {
+    sweepExpired(payload.combatActors ?? [], { type: 'phaseStart', round: payload.round, phase: payload.phase }).catch((err) => warn('Could not remove expired effects', err));
+  });
+  Hooks.on(MODULE_HOOKS.turnEnd, (/** @type {any} */ payload) => {
+    if (!payload.actor) return;
+    sweepExpired([payload.actor], { type: 'turnEnd', round: payload.round }).catch((err) => warn('Could not remove expired effects', err));
+  });
+
   Hooks.on(MODULE_HOOKS.modeChanged, (/** @type {string} */ featureId, /** @type {string} */ to) => {
     if (to !== MODES.OFF || !isActiveGM()) return;
     removeFeatureEffects(featureId).catch((err) => warn(`Could not remove the effects of "${featureId}"`, err));

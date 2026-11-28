@@ -40,5 +40,12 @@ export const devSample = {
         data: { round: game.combat?.round ?? null },
       });
     },
+    // Timing hooks reach features too: this logs once per turn of an actor that owns the sample item.
+    turnStart(ctx) {
+      console.log('sargas-cosmere-automations | dev sample sees turnStart', ctx.actor.name, ctx.phase, 'round', ctx.round);
+    },
+    turnEnd(ctx) {
+      console.log('sargas-cosmere-automations | dev sample sees turnEnd', ctx.actor.name, ctx.phase, 'round', ctx.round);
+    },
   },
 };

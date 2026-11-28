@@ -62,6 +62,11 @@
       "NoRecipient": "Nobody is online to answer this prompt.",
       "CannotRunHere": "This prompt was created in another browser session that is no longer available. Run the action again.",
       "ActionFailed": "The automation failed. See the console for details."
+    },
+    "Timing": {
+      "EndScene": "End scene",
+      "SceneEnded": "Scene ended: end-of-scene effects were signalled.",
+      "GMOnly": "Only a GM can end the scene."
     }
   }
 }

@@ -8,6 +8,9 @@ import { findItem, findItems, actorHasMatch } from './core/match.js';
 import { run as relayRun, operationNames } from './core/relay.js';
 import { prompt, registerPromptHandler } from './core/prompt.js';
 import * as effects from './core/effects.js';
+import { endScene } from './core/timing.js';
+import { PHASES, phaseOf } from './rules/phase.js';
+import { expiryAfter, expiryAtNextTurnEnd, hasExpired } from './rules/duration.js';
 import * as effectChanges from './rules/effect-changes.js';
 import { getMode, getModeMap, resetModes, setMode, setModes } from './core/modes.js';
 
@@ -46,6 +49,11 @@ export const api = {
       downgrade: effectChanges.downgrade,
     },
   },
+  /**
+   * Timing. Hooks (fired once, on the active GM client): sargas-cosmere-automations.turnStart / turnEnd / phaseStart /
+   * roundStart / sceneEnd. `timing.endScene()` is what the "End scene" scene-control button calls.
+   */
+  timing: { endScene, PHASES, phaseOf, expiryAfter, expiryAtNextTurnEnd, hasExpired },
   /** Automation modes. */
   getMode,
   getModeMap,

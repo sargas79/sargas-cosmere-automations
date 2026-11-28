@@ -10,6 +10,7 @@ import {
   removeEffects,
   removeFeatureEffects,
   setStacks,
+  sweepExpired,
 } from '../scripts/core/effects.js';
 import { add } from '../scripts/rules/effect-changes.js';
 
@@ -228,6 +229,31 @@ test('switching a feature off removes its effects, but only on the active GM cli
   assert.equal(actor.effects.length, 1);
 
   handler('stance.vigilant-stance', 'off', 'auto');
+  await new Promise((resolve) => setTimeout(resolve, 20));
+  assert.equal(actor.effects.length, 0);
+});
+
+test('sweepExpired removes effects whose phase or turn-end marker has been reached', async () => {
+  const actor = fakeActor();
+  await applyEffect(actor, spec({ key: 'phase', expires: { kind: 'phase', round: 3, phase: 'slowPC' } }));
+  await applyEffect(actor, spec({ key: 'turn', expires: { kind: 'turnEnd', round: 2 } }));
+  await applyEffect(actor, spec({ key: 'forever' }));
+  assert.equal(actor.effects.length, 3);
+
+  assert.equal(await sweepExpired([actor], { type: 'phaseStart', round: 3, phase: 'fastPC' }), 0);
+  assert.equal(await sweepExpired([actor], { type: 'turnEnd', round: 1 }), 0);
+  assert.equal(await sweepExpired([actor], { type: 'turnEnd', round: 2 }), 1);
+  assert.equal(await sweepExpired([actor], { type: 'phaseStart', round: 3, phase: 'slowPC' }), 1);
+  assert.deepEqual(actor.effects.map((e) => e.flags[MOD].effect.key), ['forever']);
+});
+
+test('the timing hooks drive the sweep', async () => {
+  const actor = fakeActor();
+  await applyEffect(actor, spec({ expires: { round: 2, phase: 'fastPC' } }));
+  const seen = {};
+  globalThis.Hooks = { on: (name, fn) => { seen[name] = fn; } };
+  initEffects();
+  seen['sargas-cosmere-automations.phaseStart']({ round: 2, phase: 'fastPC', combatActors: [actor] });
   await new Promise((resolve) => setTimeout(resolve, 20));
   assert.equal(actor.effects.length, 0);
 });

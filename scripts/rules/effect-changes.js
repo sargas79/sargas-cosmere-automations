@@ -34,7 +34,7 @@ export const CHANGE_MODES = Object.freeze({
  * @property {boolean} [disabled]
  * @property {boolean} [stackable] Use the system's `isStackable` / `stacks`.
  * @property {number} [stacks] Starting stack count for a stackable effect. Default 1.
- * @property {{ round: number, phase: string } | null} [expires] When the module's own timing should remove it (see rules/duration.js).
+ * @property {import('./duration.js').Expiry | null} [expires] When the module's own timing should remove it (see rules/duration.js).
  * @property {Record<string, unknown>} [data] Extra JSON stored with the effect, for the feature's own use.
  */
 
