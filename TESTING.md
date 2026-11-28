@@ -322,3 +322,23 @@ const npc = canvas.tokens.placeables.find(t => t.name === 'Your Adversary').acto
 
 **Expect:** as described, no console errors. If Shift-click does nothing, report the HUD markup: `document.querySelector('#token-hud [data-status-id]')?.outerHTML`.
 **Result:** [ ] pass  [ ] fail
+
+## #12 Afflicted
+
+**Needs:** GM account, a started combat with a player-owned character (`pc`), ideally a player logged in.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const pc = canvas.tokens.controlled[0].actor;
+await api.conditions.apply(pc, 'afflicted', { data: { formula: '1d4', damageType: 'vital' } });
+await api.conditions.apply(pc, 'afflicted', { data: { formula: '2', damageType: 'keen' } });
+```
+**Steps:**
+1. Two Afflicted effects now exist on the actor (names show the bracket). Activate the PC in the tracker, then activate the next combatant (this ends the PC's turn).
+2. Two separate prompt cards appear for the PC's owner (or the GM), one per instance. Press **Apply** on the first: a damage roll is posted and health drops by the roll; the card changes to "Applied by ...".
+3. Press **Apply** on the second: its own roll and damage (2 keen, reduced by armor deflect).
+4. Press **Undo** on one card: that damage is given back.
+5. Set *Afflicted* to *Auto* in Automation settings and repeat: damage happens without a question, with Undo on the card.
+6. Toggle Afflicted from the token HUD (plain click, no formula) and end the turn: a warning says no damage is set (use Shift-click).
+
+**Expect:** each instance rolls and applies separately; Off produces nothing.
+**Result:** [ ] pass  [ ] fail

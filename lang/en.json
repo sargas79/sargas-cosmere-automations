@@ -43,6 +43,9 @@
     "Features": {
       "dev": {
         "sample": "Developer sample"
+      },
+      "condition": {
+        "afflicted": "Afflicted: damage at the end of each turn"
       }
     },
     "Relay": {
@@ -120,6 +123,12 @@
         "BadDamageType": "Pick a damage type.",
         "BadEnhanced": "Pick an attribute and a bonus other than 0.",
         "BadPenalty": "The penalty must be 1 or more."
+      },
+      "Afflicted": {
+        "Flavor": "Afflicted ({type})",
+        "NoFormula": "{name} is Afflicted but no damage is set. Shift-click the status in the token HUD to set a formula.",
+        "Title": "Afflicted: {name}",
+        "Summary": "Roll {formula} and apply it as {type} damage."
       }
     }
   }

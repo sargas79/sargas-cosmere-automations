@@ -4,9 +4,10 @@
  * when the developer setting is on.
  */
 import { devSample } from './dev-sample.js';
+import { afflicted } from './conditions/afflicted.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [];
+export const FEATURES = [afflicted];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];
