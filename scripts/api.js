@@ -24,6 +24,10 @@ import { getMode, getModeMap, resetModes, setMode, setModes } from './core/modes
 import { currentStanceId, endStance, enterStance, isStanceActive } from './core/stances.js';
 import { offerVigilantAtSceneStart } from './features/stances/practiced-kata.js';
 import { resetPerSceneUses } from './core/scene-uses.js';
+import { refundUse, spendUse, usesLeft } from './core/uses.js';
+import { clearMarker, hasMarker, markedTargets, setMarker } from './core/markers.js';
+import { distanceBetween, isAllyWithin, plotRolls } from './core/plot-die.js';
+import { addDamageRider, hasRider } from './core/damage-riders.js';
 
 export const api = {
   /** The feature registry: `register(descriptor)`, `list()`, `get(id)`, `isActive(feature)`... */
@@ -75,6 +79,14 @@ export const api = {
   stances: { current: currentStanceId, isActive: isStanceActive, enter: enterStance, end: endStance, offerSceneStart: offerVigilantAtSceneStart },
   /** Per-scene uses: `resetPerSceneUses(actor)` refills Recover and any other item that recharges per scene (GM only). */
   recover: { resetPerSceneUses },
+  /** Limited uses per round, turn or scene: `uses.left(actor, key, { scope })`, `uses.spend(...)` (false when none is left), `uses.refund`. */
+  uses: { left: usesLeft, spend: spendUse, refund: refundUse },
+  /** Actor markers (relationships such as "motivation known"): `markers.set(holder, kind, target, { scope })`, `has`, `clear`, `targets`. */
+  markers: { set: setMarker, has: hasMarker, clear: clearMarker, targets: markedTargets },
+  /** Plot die cards: features add buttons with the descriptor function `plotDieActions(ctx)` (see core/plot-die.js). */
+  plotDie: { rolls: plotRolls, distanceBetween, isAllyWithin },
+  /** Damage riders: `damageRiders.add(message, { id, label, amount })` adds extra damage to a damage card once. */
+  damageRiders: { add: addDamageRider, has: hasRider },
   /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
   handbookIds: HANDBOOK_IDS,
   matchFor,

@@ -74,6 +74,21 @@
       "recover": {
         "split": "Recover: split the roll between health and focus",
         "reset-uses": "Reset per-scene uses at scene end"
+      },
+      "talent": {
+        "opportunist": "Opportunist: reroll your plot die once per round",
+        "watchful-eye": "Watchful Eye: use Opportunist on an ally's plot die",
+        "get-em-talking": "Get 'Em Talking: mark the target's motivation as known",
+        "sleuths-instincts": "Sleuth's Instincts: advantage against targets whose motivation is known",
+        "close-the-case": "Close the Case: advantage or disadvantage by known motivation",
+        "gather-evidence": "Gather Evidence: Focused after a cognitive test succeeds",
+        "hardy": "Hardy: maximum health +1 per level",
+        "collected": "Collected: Cognitive and Spiritual defense +2",
+        "mighty": "Mighty: extra damage per action on a hit",
+        "sure-outcome": "Sure Outcome: spend focus to set the plot die",
+        "cheap-shot": "Cheap Shot: Stunned on a hit",
+        "double-down": "Double Down: a second Opportunist reroll",
+        "surefooted": "Surefooted: movement +10 feet"
       }
     },
     "Relay": {
@@ -290,6 +305,80 @@
       "NoneSelected": "Select at least one token first.",
       "ResetSelected": "Reset {items} per-scene use(s) on {actors} character(s).",
       "ResetActor": "Reset {items} per-scene use(s) on {name}."
+    },
+    "Dialogs": {
+      "Ok": "OK"
+    },
+    "PlotDie": {
+      "Face": {
+        "complication": "Complication",
+        "blank": "Blank",
+        "opportunity": "Opportunity"
+      },
+      "NoteReroll": "{name} rerolled the plot die: {from} became {to}.",
+      "NoteSet": "{name} set the plot die: {from} became {to}.",
+      "Failed": "The plot die could not be changed. See the console for details."
+    },
+    "Riders": {
+      "Note": "{label}: +{amount} damage added to this card."
+    },
+    "Talents": {
+      "Opportunist": {
+        "Button": "Reroll plot die (Opportunist)",
+        "Confirm": "Reroll the plot die? You must keep the new result.",
+        "NoUse": "{name} has already used Opportunist this round."
+      },
+      "WatchfulEye": {
+        "Button": "Reroll {name}'s plot die (Watchful Eye)",
+        "Confirm": "Use your Opportunist on {name}'s plot die (within {range} feet)? Your once-per-round reroll is spent."
+      },
+      "GetEmTalking": {
+        "Title": "Get 'Em Talking: {name} against {target}",
+        "Summary": "The test succeeded. Mark {target}'s motivation as known until the end of the scene?"
+      },
+      "SleuthsInstincts": {
+        "RollLabel": "Sleuth's Instincts"
+      },
+      "CloseTheCase": {
+        "RollLabel": "Close the Case"
+      },
+      "GatherEvidence": {
+        "Title": "Gather Evidence: {name}",
+        "Summary": "A cognitive test against another character succeeded. Become Focused through your next turn?",
+        "NeedsCombat": "{name} is not in a started combat, so Focused (through the next turn) was not applied."
+      },
+      "Hardy": {
+        "EffectName": "Hardy: maximum health"
+      },
+      "Collected": {
+        "EffectName": "Collected: Cognitive and Spiritual defense"
+      },
+      "Mighty": {
+        "Label": "Mighty",
+        "Title": "Mighty: {name}",
+        "Summary": "The attack hit. Add extra damage to the damage card: (1 + tier {tier}) for each action the attack used.",
+        "DialogTitle": "Mighty",
+        "DialogLabel": "Actions used on this attack",
+        "NothingAdded": "{name}: no extra damage was added."
+      },
+      "SureOutcome": {
+        "Button": "Sure Outcome ({cost} focus)",
+        "Confirm": "Spend {cost} focus and your Opportunist to set the plot die to {face} instead of rerolling it?",
+        "NoFocus": "{name} needs {cost} focus for Sure Outcome."
+      },
+      "CheapShot": {
+        "Title": "Cheap Shot: {name} against {target}",
+        "Summary": "The attack hit. Stun {target} through their next turn?",
+        "NeedsCombat": "{name} is not in a started combat, so Stunned (through the next turn) was not applied."
+      },
+      "DoubleDown": {
+        "Button": "Reroll again (Double Down)",
+        "Confirm": "Reroll the plot die one more time? You must keep this result, and a complication on it costs you {penalty} focus.",
+        "Lost": "{name} loses {lost} focus to Double Down."
+      },
+      "Surefooted": {
+        "EffectName": "Surefooted: movement +10 feet"
+      }
     }
   }
 }

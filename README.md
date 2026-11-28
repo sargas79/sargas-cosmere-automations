@@ -18,6 +18,27 @@ roll modifiers) comes first; the automations themselves follow milestone by mile
 - **Prompt** (the default for most features) posts a chat card with *Apply* and *Skip* buttons before anything changes.
 - Items are matched by `system.id`, item type, `system.power` and `system.modality`, never by name.
 
+## Manual talents
+
+Some talents have no effect the module can apply: they are build choices, story hooks, extra actions (the system does not
+track action economy) or costs paid by hand. They get no code and no settings entry; the character sheet and the table
+handle them.
+
+**Agent**
+
+- Baleful (Investigator): a social cost on resisting the character's influence, decided at the table.
+- Quick Analysis (Investigator): grants a restricted extra action, and action economy is not tracked.
+- Cover Story (Spy): a false identity and a cultural expertise, both character-building choices.
+- High Society Contacts (Spy): the expertise is a build choice and the paid bonus depends on the scene.
+- Mercurial Facade (Spy): a narrative disguise, with a consequence the GM decides.
+- Plausible Excuse (Spy): a narrative reaction when discovered.
+- Subtle Takedown (Spy): an Insight attack against Cognitive defense whose on-hit effects are resolved at the table.
+- Fast Talker (Thief): grants a restricted extra action, and action economy is not tracked.
+- Risky Behavior (Thief): raising the stakes is already in the roll dialog; the focus cost is paid by hand.
+- Shadow Step (Thief): hiding after Disengage is resolved by the GM.
+- Trickster's Hand (Thief): grants a restricted extra action, and action economy is not tracked.
+- Underworld Contacts (Thief): a situational social bonus.
+
 ## Requirements
 
 - Foundry VTT v13 (13.346 or newer)

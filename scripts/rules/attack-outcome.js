@@ -28,14 +28,55 @@ export function hitOrMiss(total, defense) {
 }
 
 /**
- * Which defense an attack tests against. The system has no field for it (its cards show all three), so this reads an
- * explicit override a GM or another feature may put on the item (`flags.sargas-cosmere-automations.defense`: `phy`,
- * `cog` or `spi`) and otherwise assumes Physical, which is what weapon attacks use.
+ * Talents whose action tests a defense other than Physical, by `system.id`. The system has no field for the defense a test
+ * is against (its cards show all three), so the talents that aim at Cognitive or Spiritual are listed here.
+ * @type {Readonly<Record<string, DefenseType>>}
+ */
+export const TALENT_DEFENSES = Object.freeze({
+  'cheap-shot': 'cog',
+  'close-the-case': 'cog',
+  'get-em-talking': 'spi',
+  'subtle-takedown': 'cog',
+});
+
+/** The defense group an attribute belongs to: its tests are physical, cognitive or spiritual. @type {Readonly<Record<string, DefenseType>>} */
+export const ATTRIBUTE_GROUPS = Object.freeze({ str: 'phy', spd: 'phy', int: 'cog', wil: 'cog', awa: 'spi', pre: 'spi' });
+
+/**
+ * Which defense an attack tests against. An explicit override a GM or another feature may put on the item
+ * (`flags.sargas-cosmere-automations.defense`: `phy`, `cog` or `spi`) wins, then the talent list above, and otherwise
+ * Physical is assumed, which is what weapon attacks use.
  * @param {unknown} override
+ * @param {string | null | undefined} [itemId] The item's `system.id`.
  * @returns {DefenseType}
  */
-export function defenseTypeFor(override) {
-  return typeof override === 'string' && DEFENSE_TYPES.includes(override) ? /** @type {DefenseType} */ (override) : 'phy';
+export function defenseTypeFor(override, itemId) {
+  if (typeof override === 'string' && DEFENSE_TYPES.includes(override)) return /** @type {DefenseType} */ (override);
+  return (itemId && TALENT_DEFENSES[itemId]) || 'phy';
+}
+
+/**
+ * Which defense a plain test (not an attack) is measured against when it has targets: the override or talent list, else
+ * the group of the test's attribute (an Intellect test is against Cognitive defense), else Physical.
+ * @param {unknown} override
+ * @param {string | null | undefined} itemId
+ * @param {string | null | undefined} attributeId
+ * @returns {DefenseType}
+ */
+export function defenseForTest(override, itemId, attributeId) {
+  if (typeof override === 'string' && DEFENSE_TYPES.includes(override)) return /** @type {DefenseType} */ (override);
+  return (itemId && TALENT_DEFENSES[itemId]) || (attributeId && ATTRIBUTE_GROUPS[attributeId]) || 'phy';
+}
+
+/** Is this item one a talent list entry makes count as an attack-like test even without damage? @param {string | null | undefined} itemId */
+export const isListedTestItem = (itemId) => !!itemId && Object.hasOwn(TALENT_DEFENSES, itemId);
+
+/**
+ * Is this chat message a d20 test with targets, attack or not? (Action or skill card, a total and at least one target.)
+ * @param {{ type?: string | null, d20Total: number | null, targets: unknown[] }} facts
+ */
+export function isTestMessage({ type, d20Total, targets }) {
+  return (type === 'action' || type === 'skill') && d20Total !== null && Number.isFinite(d20Total) && Array.isArray(targets) && targets.length > 0;
 }
 
 /**

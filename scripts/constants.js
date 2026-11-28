@@ -42,6 +42,8 @@ export const MODULE_HOOKS = Object.freeze({
   sceneEnd: `${MODULE_ID}.sceneEnd`,
   /** `{ attacker, target, outcome: 'hit' | 'miss' | 'graze', item, message }`, once per target, on the client that resolved the attack. */
   attackResolved: `${MODULE_ID}.attackResolved`,
+  /** `{ attacker, target, outcome: 'hit' | 'miss', item, message, attributeId }`, once per target of any d20 test that has targets. */
+  testResolved: `${MODULE_ID}.testResolved`,
   /** `(featureId, newMode, oldMode)`, fired on every client when the mode map changes. */
   modeChanged: `${MODULE_ID}.modeChanged`,
 });

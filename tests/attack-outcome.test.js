@@ -1,6 +1,6 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { defenseTypeFor, finalOutcome, grazedTargets, hitOrMiss, isAttackMessage, isDamageApplication, reportOnce, resolveTargets } from '../scripts/rules/attack-outcome.js';
+import { ATTRIBUTE_GROUPS, TALENT_DEFENSES, defenseForTest, defenseTypeFor, finalOutcome, grazedTargets, hitOrMiss, isAttackMessage, isDamageApplication, isListedTestItem, isTestMessage, reportOnce, resolveTargets } from '../scripts/rules/attack-outcome.js';
 import { _testing } from '../scripts/core/attack-outcome.js';
 import { HOOK_ADAPTERS } from '../scripts/core/registry.js';
 
@@ -88,6 +88,7 @@ let fired;
 beforeEach(() => {
   fired = [];
   _testing.reported.clear();
+  _testing.reportedTests.clear();
   globalThis.game = { user: { id: 'me', targets: new Set() } };
   globalThis.canvas = { tokens: { controlled: [] } };
   globalThis.Hooks = { callAll: (name, payload) => fired.push({ name, ...payload }) };
@@ -148,4 +149,81 @@ test('the registry hook adapters pick the attacker or the target as the subject 
   assert.equal(HOOK_ADAPTERS.attackResolved.subjects([payload])[0].outcome, 'miss');
   assert.deepEqual(HOOK_ADAPTERS.attackResolved.subjects([{ target: attacker }]), []);
   assert.equal(HOOK_ADAPTERS.attackResolved.event, 'sargas-cosmere-automations.attackResolved');
+});
+
+/* --- Talent defenses and plain tests --- */
+
+test('talents that aim at Cognitive or Spiritual defense are listed by id', () => {
+  assert.equal(defenseTypeFor(undefined, 'cheap-shot'), 'cog');
+  assert.equal(defenseTypeFor(undefined, 'get-em-talking'), 'spi');
+  assert.equal(defenseTypeFor(undefined, 'strike'), 'phy');
+  assert.equal(defenseTypeFor('spi', 'cheap-shot'), 'spi');
+  assert.equal(isListedTestItem('close-the-case'), true);
+  assert.equal(isListedTestItem('strike'), false);
+  assert.equal(isListedTestItem(undefined), false);
+  assert.ok(Object.keys(TALENT_DEFENSES).length >= 4);
+});
+
+test('a plain test is measured against the defense of its attribute group', () => {
+  assert.deepEqual(ATTRIBUTE_GROUPS, { str: 'phy', spd: 'phy', int: 'cog', wil: 'cog', awa: 'spi', pre: 'spi' });
+  assert.equal(defenseForTest(undefined, undefined, 'int'), 'cog');
+  assert.equal(defenseForTest(undefined, undefined, 'pre'), 'spi');
+  assert.equal(defenseForTest(undefined, undefined, null), 'phy');
+  assert.equal(defenseForTest(undefined, 'get-em-talking', 'int'), 'spi');
+  assert.equal(defenseForTest('phy', 'get-em-talking', 'int'), 'phy');
+});
+
+test('a test message needs a total and at least one target', () => {
+  assert.equal(isTestMessage({ type: 'skill', d20Total: 12, targets }), true);
+  assert.equal(isTestMessage({ type: 'action', d20Total: 12, targets }), true);
+  assert.equal(isTestMessage({ type: 'taken', d20Total: 12, targets }), false);
+  assert.equal(isTestMessage({ type: 'skill', d20Total: null, targets }), false);
+  assert.equal(isTestMessage({ type: 'skill', d20Total: 12, targets: [] }), false);
+});
+
+test('a skill test with targets that is not an attack reports testResolved against its attribute defense', () => {
+  const flags = { 'message.type': 'skill', 'message.targets': targets };
+  const message = {
+    id: 'msg-skill',
+    rolls: [],
+    d20Rolls: [{ total: 12, data: { skill: { attribute: 'int' } } }],
+    damageRolls: [],
+    actorSource: attacker,
+    itemSource: null,
+    getFlag: (scope, key) => (scope === 'cosmere-rpg' ? flags[key] : undefined),
+  };
+  _testing.reportedTests.clear();
+  _testing.onCreateMessage(message, {}, 'me');
+  // Cognitive defense: Low 14, High 11. A total of 12 misses Low and beats High.
+  assert.deepEqual(fired.map((f) => [f.name, f.target.uuid, f.outcome, f.attributeId]), [
+    ['sargas-cosmere-automations.testResolved', 'Actor.low', 'miss', 'int'],
+    ['sargas-cosmere-automations.testResolved', 'Actor.high', 'hit', 'int'],
+  ]);
+  _testing.onCreateMessage(message, {}, 'me');
+  assert.equal(fired.length, 2);
+});
+
+test('a listed talent without damage counts as an attack and uses its own defense', () => {
+  const flags = { 'message.type': 'action', 'message.targets': targets, 'message.item': 'Item.gt' };
+  const message = {
+    id: 'msg-gt',
+    rolls: [],
+    d20Rolls: [{ total: 12 }],
+    damageRolls: [],
+    actorSource: attacker,
+    itemSource: { system: { id: 'get-em-talking' }, hasAttack: () => false, getFlag: () => undefined },
+    getFlag: (scope, key) => (scope === 'cosmere-rpg' ? flags[key] : undefined),
+  };
+  _testing.onCreateMessage(message, {}, 'me');
+  // Spiritual defense is 12 for both: a total of 12 hits both.
+  assert.deepEqual(fired.map((f) => [f.name, f.target.uuid, f.outcome]), [
+    ['sargas-cosmere-automations.attackResolved', 'Actor.low', 'hit'],
+    ['sargas-cosmere-automations.attackResolved', 'Actor.high', 'hit'],
+  ]);
+});
+
+test('the testResolved adapter takes the tester as the subject actor', () => {
+  const payload = { attacker: { uuid: 'Actor.a' }, target: { uuid: 'Actor.t' }, outcome: 'hit' };
+  const [subject] = HOOK_ADAPTERS.testResolved.subjects([payload]);
+  assert.equal(subject.actor.uuid, 'Actor.a');
 });

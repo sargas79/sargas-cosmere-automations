@@ -125,6 +125,13 @@ export const HOOK_ADAPTERS = {
     pre: false,
     subjects: ([payload]) => (payload?.target ? [{ ...payload, actor: payload.target }] : []),
   },
+  // A d20 test with targets was resolved against a target (core/attack-outcome.js), attack or not: `{ attacker, target,
+  // outcome: 'hit' | 'miss', item, message, attributeId }`. The subject actor is the one who made the test.
+  testResolved: {
+    event: MODULE_HOOKS.testResolved,
+    pre: false,
+    subjects: ([payload]) => (payload?.attacker ? [{ ...payload, actor: payload.attacker }] : []),
+  },
   // This module's timing hooks (fired on the active GM client): (payload)
   turnStart: { event: MODULE_HOOKS.turnStart, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   turnEnd: { event: MODULE_HOOKS.turnEnd, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
@@ -288,7 +295,7 @@ export function createRegistry(deps = {}) {
      * Calls a descriptor function (such as `rollMods`) on every active feature that applies to the actor, and
      * returns what each one returned as a flat list. Modes `auto` and `prompt` both count; `off` and skipped
      * features do not. A feature that throws is logged and contributes nothing.
-     * @param {'rollMods' | 'targetRollMods' | 'consumptionMods'} prop
+     * @param {'rollMods' | 'targetRollMods' | 'consumptionMods' | 'plotDieActions'} prop
      * @param {any} actor
      * @param {Record<string, any>} [extra] Added to the context the function receives.
      * @returns {Array<{ feature: import('./feature-store.js').Feature, modifier: any }>}

@@ -578,3 +578,77 @@ const walk = () => pc.system.movement.walk.rate.value;
 **Expect:** after combat ends, Recover can be used again.
 **Known limit:** only the actors of the combat (or the scene's tokens for *End scene* without a combat) are reset; uses on other characters need the button.
 **Result:** [ ] pass  [ ] fail
+
+## #29 Opportunist (Agent key talent)
+
+Also exercises the shared building blocks of #28: the uses tracker and the plot-die buttons on roll cards.
+
+**Needs:** a player-owned character `kal` with the Opportunist talent (Handbook item), in a started combat (round counters only run in combat), and a second character without it. Raise the stakes (plot die) on tests.
+**Steps:**
+1. **Button.** As `kal`, roll any test with *Raise the stakes* on (a skill test from the sheet, or an action). Under the roll card a **Reroll plot die (Opportunist)** button appears. It does not appear on the second character's cards, nor on a roll without a plot die, nor for another player's character you do not own.
+2. **Reroll.** Press it. Only the plot die changes: the card redraws with the new face, the total changes by the new complication value (a complication face adds 2 or 4 to the total, blank and opportunity add nothing), and a line says "Kal rerolled the plot die: X became Y". The d20 is untouched. The button is gone from that card.
+3. **Once per round.** Roll another test with the plot die in the same round: no button (the use is spent). Advance to the next round: the button is back.
+4. **Opportunity and complication marks.** Reroll until the card goes from a complication to an opportunity and back: the card's own opportunity or complication marker follows the new face (check the plot icons on the card).
+5. **Plot die with advantage.** Roll with advantage on the plot die (the plot die dialog toggle): after the reroll only the kept die changed.
+6. **Players and GM.** Repeat step 2 for a roll another user's token made while you are the GM (select that token): the card is edited and the note appears. As a player pressing the button on a card made by the GM for your own character, the reroll still works (the write goes through the GM relay).
+7. **Prompt mode.** Set *Opportunist* to **Prompt**: pressing the button first asks for confirmation. Cancel: nothing changes and the use is not spent. **Off**: no button.
+8. **Out of combat.** Without a started combat the button stays available on every card (round counters need a combat).
+
+**Expect:** one reroll of the plot die per round, the card shows the new result and total, and nothing else on the roll changes.
+**Known limit:** an attack hit or miss that was already reported to other features is not recomputed after the plot die changes the total.
+**If the button never shows:** check `kal.items` has a talent whose `system.id` is `opportunist`, and run the Handbook ID check in the Automation settings menu.
+**Result:** [ ] pass  [ ] fail
+
+## #30 Agent: Investigator specialty
+
+**Needs:** the Agent talents on a player-owned character `spy`: Opportunist, Watchful Eye, Get 'Em Talking, Sleuth's Instincts, Close the Case, Gather Evidence and Hardy (add them from the Handbook compendium), in a started combat; an NPC `guard`; an ally token `ally` (friendly disposition, same scene). Scene units must be feet.
+**Steps:**
+1. **Hardy.** Note `spy`'s max health, then add Hardy: max health rises by the character's level (a level 6 character gets +6) and current health rises by the same amount. An effect "Hardy: maximum health" is on the character. Change the level by 1: the effect follows within a moment. If the Handbook item already ships its own effect for max health, no second one appears (check the effects tab).
+2. **Watchful Eye.** Place `ally` 15 feet from `spy`. Have `ally` roll a test with the plot die: a **Reroll Ally's plot die (Watchful Eye)** button appears on the card for `spy`'s player (select `spy` or set it as their character). Press it: the plot die is rerolled and the note names `spy`. Spend `spy`'s Opportunist the same round (own roll): no button, the once-per-round use is shared. Move `ally` to 25 feet, or give `ally` a hostile disposition: no button. A character without Watchful Eye gets no button on an ally's die.
+3. **Get 'Em Talking.** Target `guard` and use *Get 'Em Talking*. When the test succeeds against `guard`'s Spiritual defense, a prompt card offers to mark `guard`'s motivation as known. Apply it. A miss (or a total below Spiritual defense but above Physical) offers nothing, and nothing is offered twice for one card. Undo on the card removes the marker.
+4. **Marker visible.** In the console: `game.modules.get('sargas-cosmere-automations').api.markers.has(game.actors.getName('spy'), 'motivation-known', canvas.tokens.placeables.find(t => t.name === 'guard').actor)` is `true`. End the scene (delete the combat or *End scene*): it turns `false`.
+5. **Sleuth's Instincts.** With `guard` targeted and the marker set, roll a cognitive test (Intellect or Willpower skill, for example Deduction): the roll dialog is pre-set to advantage and the note says "Sleuth's Instincts". A Presence or Strength test has no advantage; a cognitive test against a character whose motivation is not known has none either; with two targets only when both are known.
+6. **Close the Case.** Target `guard` and use *Close the Case*: advantage when the marker is set; disadvantage when it is not (note "Close the Case"). Other actions are not affected. The hit or miss of the card is judged against Cognitive defense (the talent's own defense).
+7. **Gather Evidence.** In combat, with `guard` targeted, make a cognitive test that succeeds (an Intellect or Willpower test against a target, from an action with a skill test): a prompt offers Focused. Apply: `spy` becomes Focused and it ends at the end of their next turn. A failed test, a Strength test, or targeting yourself offers nothing. Out of combat the prompt applies nothing and says why.
+8. **Modes.** Set Get 'Em Talking and Gather Evidence to **Auto**: the marker or Focused is applied without the card. **Off** for each: nothing happens.
+
+**Expect:** each talent acts only on its own trigger and the Handbook item's own effects are never doubled.
+**Known limits:** Get 'Em Talking's "raise the stakes" and Sleuth's lie detection stay narrative; Gather Evidence needs a test that has targets (an action with a skill test, or a skill test with a target selected); Watchful Eye needs tokens on the scene to measure distance. The action ids are assumed to equal the talent ids: if a prompt never appears, check the action used has `system.id` `get-em-talking` or `close-the-case`.
+**Manual talents of this issue:** Baleful and Quick Analysis (README).
+**Result:** [ ] pass  [ ] fail
+
+## #31 Agent: Spy specialty
+
+**Needs:** a player-owned character `spy` at level 6 (tier 2) with Opportunist, Sure Outcome, Collected and Mighty, in a started combat, with 5 or more focus; an NPC `guard` to attack; a weapon on `spy` (Strike) and an unarmed attack.
+**Steps:**
+1. **Collected.** Note Cognitive and Spiritual defense, then add Collected: each rises by 2 (an effect "Collected: Cognitive and Spiritual defense"). Physical defense is unchanged. Remove the talent: the effect goes. If the Handbook item ships its own defense effect, no second one appears.
+2. **Mighty, hit.** Target `guard` and attack with the weapon (a 2-action attack makes the default easier to check). When it hits, a prompt card "Mighty" appears. Press *Apply*: a dialog asks for the number of actions used, starting from the action's cost (1 for a one-action attack). Enter 2: the damage card gains "+6" (1 + tier 2 = 3 per action), the total and the formula on the card update, a note says "Mighty: +6 damage added to this card", and the Apply damage buttons use the new total.
+3. **Mighty, no.** A miss, a graze-only result, an attack that is not a weapon or unarmed attack (a surge or ability attack) and a card without damage offer nothing. Each attack is offered once even with several targets, and a card that already carries Mighty is not offered again. Press *Skip* instead: nothing changes. Enter 0 in the dialog: nothing is added and a notice says so.
+4. **Mighty, crit and graze.** Apply a critical (the crit overlay) after Mighty: the extra damage is included once. The graze value on the card is not changed.
+5. **Sure Outcome button.** Roll a test as `spy` with the plot die until it shows a complication or a blank face. Next to **Reroll plot die (Opportunist)** there is **Sure Outcome (2 focus)**. With an opportunity face, or with less than 2 focus, it is not shown.
+6. **Sure Outcome.** Press it: a confirmation appears (Prompt mode). Confirm: focus drops by 2, the round use is spent (the reroll button is gone too), and the plot die is set: a complication becomes a blank 4, a blank becomes an opportunity. The card total follows and a note says so. Cancel the confirmation: nothing is spent.
+7. **Round.** In the next round both buttons are back on new rolls.
+8. **Auto.** Set *Sure Outcome* to **Auto**: no confirmation.
+
+**Expect:** Mighty adds (1 + tier) damage per action to the damage card once; Sure Outcome costs 2 focus and one Opportunist use and improves the plot die.
+**Check against the book:** the symbols of Sure Outcome did not survive in the text this was built from, so the module sets a complication to a 4 (blank) and a blank to an opportunity, never worse than before. If the printed talent differs, report it.
+**Known limits:** whether a weapon or unarmed attack was used is read from the item (a weapon item, or the basic unarmed attack and the Agent unarmed actions); the default action count is the action's cost.
+**Manual talents of this issue:** Cover Story, High Society Contacts, Mercurial Facade, Plausible Excuse (README). **Subtle Takedown** is manual: check in v13 that the Handbook action is set up as an Insight test against Cognitive defense; the on-hit effects are resolved at the table. (Its id is already in the module's list of Cognitive-defense talents, so the card's hit or miss is judged correctly.)
+**Result:** [ ] pass  [ ] fail
+
+## #32 Agent: Thief specialty
+
+**Needs:** a player-owned character `thief` with Opportunist, Double Down, Cheap Shot and Surefooted, in a started combat with focus of 2 or more; an NPC `guard` in the same combat to attack.
+**Steps:**
+1. **Surefooted.** Note the walking rate, then add Surefooted: it rises by 10 (an effect "Surefooted: movement +10 feet", visible on the sheet's movement). Remove the talent: it goes. If the Handbook item already ships a movement effect, no second one appears. While Slowed the rate is still halved from the new base.
+2. **Cheap Shot, hit.** Target `guard` and use *Cheap Shot* (Thievery against Cognitive defense). The card's hit or miss marks use Cognitive defense. On a hit a prompt card offers Stunned on `guard`. Apply: `guard` becomes Stunned and the condition ends at the end of `guard`'s next turn (check the effect's name, "(until round N)" is not shown for turn-end durations, so advance the turns). Undo on the card removes it.
+3. **Cheap Shot, no.** A miss, a graze-only result and a different attack offer nothing. Out of combat the prompt applies nothing and says why. As a player, applying it to an NPC works (the write goes through the GM).
+4. **Double Down button.** Roll a test as `thief` with the plot die. Press **Reroll plot die (Opportunist)**. A second button **Reroll again (Double Down)** now appears under the card (only for `thief`, only once, and not when the die was set by Sure Outcome instead of rerolled).
+5. **Double Down result.** Press it (confirm in Prompt mode): the plot die is rerolled again and the note says so. If the new face is a complication, `thief` loses 2 focus (a notice says how much, never below 0). With an opportunity or blank face no focus is lost. Neither reroll button is left on the card.
+6. **Round limit.** Double Down does not need the round's Opportunist use; the second round's first reroll needs the use again.
+7. **Modes.** Set Cheap Shot to **Auto**: Stunned is applied without the card. Set Double Down to **Auto**: no confirmation. **Off**: nothing.
+
+**Expect:** Cheap Shot stuns on a hit through the module's durations, Double Down allows exactly one extra reroll and charges the focus penalty on a complication, Surefooted adds 10 feet.
+**Known limits:** stealing an item with Cheap Shot, and reducing falling or terrain damage with Surefooted, are left to the table. The attack must come from an action whose `system.id` is `cheap-shot`; if no prompt appears, check the id of the action the talent grants.
+**Manual talents of this issue:** Fast Talker, Risky Behavior (raising the stakes is already in the roll dialog; its focus cost is paid by hand), Shadow Step, Trickster's Hand, Underworld Contacts (README).
+**Result:** [ ] pass  [ ] fail
