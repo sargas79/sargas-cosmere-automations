@@ -72,6 +72,12 @@ export const HOOK_ADAPTERS = {
     pre: false,
     subjects: ([combat, options]) => combatActors(combat).map((actor) => ({ actor, combat, ...options })),
   },
+  // A chat message was drawn: (message, html). The actor is the message's speaker.
+  renderChatMessage: {
+    event: 'renderChatMessageHTML',
+    pre: false,
+    subjects: ([message, html]) => [{ actor: message?.speakerActor ?? globalThis.ChatMessage?.getSpeakerActor?.(message?.speaker) ?? null, message, html }],
+  },
   // This module's timing hooks (fired on the active GM client): (payload)
   turnStart: { event: MODULE_HOOKS.turnStart, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   turnEnd: { event: MODULE_HOOKS.turnEnd, pre: false, subjects: ([payload]) => payloadSubjects(payload) },

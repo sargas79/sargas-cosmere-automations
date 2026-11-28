@@ -342,3 +342,17 @@ await api.conditions.apply(pc, 'afflicted', { data: { formula: '2', damageType: 
 
 **Expect:** each instance rolls and applies separately; Off produces nothing.
 **Result:** [ ] pass  [ ] fail
+
+## #13 Determined
+
+**Needs:** a player-owned character (`pc`) and a second user logged in as that player; an adversary token to attack.
+**Note on "failed":** the system has no difficulty for skill tests. The button therefore shows on every d20 test card of a Determined character except an attack that clearly hit (total at or above every target defense). On a skill test with no target the player decides whether it failed.
+**Steps:**
+1. Give the PC Determined (token HUD, plain click). Roll a skill test: the chat card shows **Add Opportunity (Determined)** under the roll, for the owner and the GM.
+2. Another player (not the owner) looks at the same card: no button.
+3. Target the adversary and make an attack that clearly beats all its defenses: no button. Make one that misses: the button shows.
+4. Press the button: the card gains a note with an Opportunity icon ("Opportunity added (Determined)"), the Determined status disappears from the token, and the button is gone. Reload the page: the note is still on the card.
+5. Without Determined, roll again: no button on new cards. Set the feature to *Off* and give Determined again: no button.
+
+**Expect:** as described; no console errors.
+**Result:** [ ] pass  [ ] fail

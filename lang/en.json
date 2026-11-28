@@ -45,7 +45,8 @@
         "sample": "Developer sample"
       },
       "condition": {
-        "afflicted": "Afflicted: damage at the end of each turn"
+        "afflicted": "Afflicted: damage at the end of each turn",
+        "determined": "Determined: add an Opportunity to a failed test"
       }
     },
     "Relay": {
@@ -129,6 +130,10 @@
         "NoFormula": "{name} is Afflicted but no damage is set. Shift-click the status in the token HUD to set a formula.",
         "Title": "Afflicted: {name}",
         "Summary": "Roll {formula} and apply it as {type} damage."
+      },
+      "Determined": {
+        "Button": "Add Opportunity (Determined)",
+        "Marked": "Opportunity added (Determined)"
       }
     }
   }

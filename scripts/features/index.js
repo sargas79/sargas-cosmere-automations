@@ -5,9 +5,10 @@
  */
 import { devSample } from './dev-sample.js';
 import { afflicted } from './conditions/afflicted.js';
+import { determined } from './conditions/determined.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [afflicted];
+export const FEATURES = [afflicted, determined];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];
