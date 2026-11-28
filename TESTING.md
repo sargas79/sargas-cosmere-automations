@@ -635,3 +635,20 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** whether a weapon or unarmed attack was used is read from the item (a weapon item, or the basic unarmed attack and the Agent unarmed actions); the default action count is the action's cost.
 **Manual talents of this issue:** Cover Story, High Society Contacts, Mercurial Facade, Plausible Excuse (README). **Subtle Takedown** is manual: check in v13 that the Handbook action is set up as an Insight test against Cognitive defense; the on-hit effects are resolved at the table. (Its id is already in the module's list of Cognitive-defense talents, so the card's hit or miss is judged correctly.)
 **Result:** [ ] pass  [ ] fail
+
+## #32 Agent: Thief specialty
+
+**Needs:** a player-owned character `thief` with Opportunist, Double Down, Cheap Shot and Surefooted, in a started combat with focus of 2 or more; an NPC `guard` in the same combat to attack.
+**Steps:**
+1. **Surefooted.** Note the walking rate, then add Surefooted: it rises by 10 (an effect "Surefooted: movement +10 feet", visible on the sheet's movement). Remove the talent: it goes. If the Handbook item already ships a movement effect, no second one appears. While Slowed the rate is still halved from the new base.
+2. **Cheap Shot, hit.** Target `guard` and use *Cheap Shot* (Thievery against Cognitive defense). The card's hit or miss marks use Cognitive defense. On a hit a prompt card offers Stunned on `guard`. Apply: `guard` becomes Stunned and the condition ends at the end of `guard`'s next turn (check the effect's name, "(until round N)" is not shown for turn-end durations, so advance the turns). Undo on the card removes it.
+3. **Cheap Shot, no.** A miss, a graze-only result and a different attack offer nothing. Out of combat the prompt applies nothing and says why. As a player, applying it to an NPC works (the write goes through the GM).
+4. **Double Down button.** Roll a test as `thief` with the plot die. Press **Reroll plot die (Opportunist)**. A second button **Reroll again (Double Down)** now appears under the card (only for `thief`, only once, and not when the die was set by Sure Outcome instead of rerolled).
+5. **Double Down result.** Press it (confirm in Prompt mode): the plot die is rerolled again and the note says so. If the new face is a complication, `thief` loses 2 focus (a notice says how much, never below 0). With an opportunity or blank face no focus is lost. Neither reroll button is left on the card.
+6. **Round limit.** Double Down does not need the round's Opportunist use; the second round's first reroll needs the use again.
+7. **Modes.** Set Cheap Shot to **Auto**: Stunned is applied without the card. Set Double Down to **Auto**: no confirmation. **Off**: nothing.
+
+**Expect:** Cheap Shot stuns on a hit through the module's durations, Double Down allows exactly one extra reroll and charges the focus penalty on a complication, Surefooted adds 10 feet.
+**Known limits:** stealing an item with Cheap Shot, and reducing falling or terrain damage with Surefooted, are left to the table. The attack must come from an action whose `system.id` is `cheap-shot`; if no prompt appears, check the id of the action the talent grants.
+**Manual talents of this issue:** Fast Talker, Risky Behavior (raising the stakes is already in the roll dialog; its focus cost is paid by hand), Shadow Step, Trickster's Hand, Underworld Contacts (README).
+**Result:** [ ] pass  [ ] fail

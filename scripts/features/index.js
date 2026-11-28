@@ -24,10 +24,11 @@ import { resetUses } from './recover/reset-uses.js';
 import { opportunist } from './talents/agent/opportunist.js';
 import { hardy } from './talents/agent/hardy.js';
 import { collected, mighty, sureOutcome } from './talents/agent/spy.js';
+import { cheapShot, doubleDown, surefooted } from './talents/agent/thief.js';
 import { closeTheCase, gatherEvidence, getEmTalking, sleuthsInstincts, watchfulEye } from './talents/agent/investigator.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious, stanceFramework, vigilantStance, practicedKata, flamestance, ironstance, vinestance, stonestance, windstance, bloodstance, recoverSplit, resetUses, opportunist, watchfulEye, getEmTalking, sleuthsInstincts, closeTheCase, gatherEvidence, hardy, collected, mighty, sureOutcome];
+export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious, stanceFramework, vigilantStance, practicedKata, flamestance, ironstance, vinestance, stonestance, windstance, bloodstance, recoverSplit, resetUses, opportunist, watchfulEye, getEmTalking, sleuthsInstincts, closeTheCase, gatherEvidence, hardy, collected, mighty, sureOutcome, cheapShot, doubleDown, surefooted];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];

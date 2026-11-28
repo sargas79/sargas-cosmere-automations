@@ -33,6 +33,11 @@ handle them.
 - Mercurial Facade (Spy): a narrative disguise, with a consequence the GM decides.
 - Plausible Excuse (Spy): a narrative reaction when discovered.
 - Subtle Takedown (Spy): an Insight attack against Cognitive defense whose on-hit effects are resolved at the table.
+- Fast Talker (Thief): grants a restricted extra action, and action economy is not tracked.
+- Risky Behavior (Thief): raising the stakes is already in the roll dialog; the focus cost is paid by hand.
+- Shadow Step (Thief): hiding after Disengage is resolved by the GM.
+- Trickster's Hand (Thief): grants a restricted extra action, and action economy is not tracked.
+- Underworld Contacts (Thief): a situational social bonus.
 
 ## Requirements
 

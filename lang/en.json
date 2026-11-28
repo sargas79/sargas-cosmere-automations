@@ -85,7 +85,10 @@
         "hardy": "Hardy: maximum health +1 per level",
         "collected": "Collected: Cognitive and Spiritual defense +2",
         "mighty": "Mighty: extra damage per action on a hit",
-        "sure-outcome": "Sure Outcome: spend focus to set the plot die"
+        "sure-outcome": "Sure Outcome: spend focus to set the plot die",
+        "cheap-shot": "Cheap Shot: Stunned on a hit",
+        "double-down": "Double Down: a second Opportunist reroll",
+        "surefooted": "Surefooted: movement +10 feet"
       }
     },
     "Relay": {
@@ -362,6 +365,19 @@
         "Button": "Sure Outcome ({cost} focus)",
         "Confirm": "Spend {cost} focus and your Opportunist to set the plot die to {face} instead of rerolling it?",
         "NoFocus": "{name} needs {cost} focus for Sure Outcome."
+      },
+      "CheapShot": {
+        "Title": "Cheap Shot: {name} against {target}",
+        "Summary": "The attack hit. Stun {target} until the end of their next turn?",
+        "NeedsCombat": "{name} is not in a started combat, so Stunned (until the end of the next turn) was not applied."
+      },
+      "DoubleDown": {
+        "Button": "Reroll again (Double Down)",
+        "Confirm": "Reroll the plot die one more time? You must keep this result, and a complication on it costs you {penalty} focus.",
+        "Lost": "{name} loses {lost} focus to Double Down."
+      },
+      "Surefooted": {
+        "EffectName": "Surefooted: movement +10 feet"
       }
     }
   }
