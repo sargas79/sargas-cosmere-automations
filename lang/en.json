@@ -39,6 +39,11 @@
         "Saved": "Automation settings saved.",
         "WasReset": "Automation settings reset to their defaults."
       }
+    },
+    "Features": {
+      "dev": {
+        "sample": "Developer sample"
+      }
     }
   }
 }

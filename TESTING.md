@@ -36,7 +36,7 @@ Copy this for each issue.
 1. Enable the module in a cosmere-rpg 3.1.2 world and reload.
 2. Open the console and filter by `sargas-cosmere-automations`.
 
-**Expect:** exactly one line `sargas-cosmere-automations | ready (0.1.0)` and no red errors.
+**Expect:** exactly one line starting `sargas-cosmere-automations | ready (0.1.0)` and no red errors.
 **Result:** [ ] pass  [ ] fail
 
 ## #2 CI and release workflow
@@ -75,4 +75,29 @@ api.addFeature({ id: 'dev.sample-b', group: 'stances', defaultMode: 'auto', skip
 8. Log in as a player: the *Automation settings* button must not be visible.
 
 **Expect:** step 3 prints `off`; the choice survives a page reload; step 6 logs `dev.sample-a prompt -> off` on every connected client; no console errors.
+**Result:** [ ] pass  [ ] fail
+
+## #4 Feature registry and item matcher
+
+**Needs:** a test actor you own (GM is fine). In *Game Settings > Configure Settings > Sargas Cosmere Automations*, tick
+*Enable developer sample features* and reload. Then create two **action** items on the actor, one whose `system.id` is
+`sargas-dev-sample` and one with another id. (Only action items fire the system's `useItem` hook; talents do not.)
+```js
+const actor = canvas.tokens.controlled[0].actor;
+await actor.createEmbeddedDocuments('Item', [
+  { name: 'Sample (matches)', type: 'action', system: { id: 'sargas-dev-sample' } },
+  { name: 'Other action', type: 'action', system: { id: 'some-other-action' } },
+]);
+const registry = game.modules.get('sargas-cosmere-automations').api.registry;
+```
+**Steps:**
+1. Check the registry: `game.modules.get('sargas-cosmere-automations').api.registry.list().map(f => f.id)` includes `dev.sample`, and the *Automation settings* menu lists it under *Developer samples*.
+2. Use the other action: `await actor.useItem(actor.items.getName('Other action'))`. It posts a chat card as usual.
+3. Use the sample action: `await actor.useItem(actor.items.getName('Sample (matches)'))`.
+4. Rename the sample action to something unrelated (for example "Renamed") and use it again.
+5. Set `dev.sample` to *Off* in the menu and use the sample action again.
+6. Test the isolation: `registry.register({ id: 'dev.boom', group: 'dev', hooks: { useItem() { throw new Error('boom'); } } })`, then use the sample action.
+7. Test the name rule: `registry.register({ id: 'dev.by-name', group: 'dev', match: { name: 'Hardy' } })`.
+
+**Expect:** step 2 shows nothing from the module. Step 3 shows a notification and console line "Dev sample reacted to useItem ..." exactly once. Step 4 still reacts, because matching uses `system.id`, not the name. Step 5 shows nothing. Step 6 logs a red error naming `dev.boom`, the sample still reacts and the item use completes normally. Step 7 throws an error saying items are matched by type, id, power and modality only.
 **Result:** [ ] pass  [ ] fail

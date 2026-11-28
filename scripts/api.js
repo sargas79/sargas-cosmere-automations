@@ -3,14 +3,17 @@
  * The module API, available as `game.modules.get('sargas-cosmere-automations').api`.
  * It grows with each service; later features and other modules use it instead of importing files.
  */
-import { addFeature, getFeature, listFeatures } from './core/feature-store.js';
+import { registry } from './core/registry.js';
+import { findItem, findItems, actorHasMatch } from './core/match.js';
 import { getMode, getModeMap, resetModes, setMode, setModes } from './core/modes.js';
 
 export const api = {
-  /** Register a feature descriptor (see PLAN.md section 2). */
-  addFeature,
-  getFeature,
-  listFeatures,
+  /** The feature registry: `register(descriptor)`, `list()`, `get(id)`, `isActive(feature)`... */
+  registry,
+  /** Shortcut for `registry.register`. */
+  addFeature: (/** @type {import('./rules/feature-descriptor.js').FeatureDescriptor} */ descriptor) => registry.register(descriptor),
+  /** Item matching by type / system.id / system.power / system.modality. */
+  match: { findItem, findItems, actorHasMatch },
   /** Automation modes. */
   getMode,
   getModeMap,
