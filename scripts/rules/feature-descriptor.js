@@ -12,6 +12,7 @@
  * @property {string | string[]} [id] `system.id`; an array means any of.
  * @property {string | string[]} [power] `system.power`.
  * @property {string | string[]} [modality] `system.modality`, e.g. `stance`.
+ * @property {string | string[]} [status] A status id such as `prone`: the actor must have it. Alone it needs no item; mixed with item keys, both must hold.
  *
  * @typedef {Object} FeatureDescriptor
  * @property {string} id Unique, e.g. `stance.vigilant-stance`.
@@ -28,7 +29,7 @@
  */
 
 const MODES = ['auto', 'prompt', 'off'];
-const MATCH_KEYS = ['type', 'id', 'power', 'modality'];
+const MATCH_KEYS = ['type', 'id', 'power', 'modality', 'status'];
 const ID_PATTERN = /^[a-z0-9][a-z0-9._-]*$/;
 
 /**
@@ -79,7 +80,7 @@ export function validateDescriptor(descriptor, options = {}) {
     }
     for (const [key, value] of Object.entries(criteria)) {
       if (!MATCH_KEYS.includes(key)) {
-        errors.push(`match.${key} is not allowed: items are matched by ${MATCH_KEYS.join(', ')} only, never by name`);
+        errors.push(`match.${key} is not allowed: items are matched by type, id, power and modality, and actors by status, never by name`);
       } else if (!isStringOrStrings(value)) {
         errors.push(`match.${key} must be a non-empty string or array of strings`);
       }

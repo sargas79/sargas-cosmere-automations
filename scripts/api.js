@@ -4,7 +4,7 @@
  * It grows with each service; later features and other modules use it instead of importing files.
  */
 import { registry } from './core/registry.js';
-import { findItem, findItems, actorHasMatch } from './core/match.js';
+import { findItem, findItems, findStatusEffects, findMatched, actorHasMatch } from './core/match.js';
 import { run as relayRun, operationNames } from './core/relay.js';
 import { prompt, registerPromptHandler } from './core/prompt.js';
 import * as effects from './core/effects.js';
@@ -22,7 +22,7 @@ export const api = {
   /** Shortcut for `registry.register`. */
   addFeature: (/** @type {import('./rules/feature-descriptor.js').FeatureDescriptor} */ descriptor) => registry.register(descriptor),
   /** Item matching by type / system.id / system.power / system.modality. */
-  match: { findItem, findItems, actorHasMatch },
+  match: { findItem, findItems, findStatusEffects, findMatched, actorHasMatch },
   /** GM relay: `relay.run('toggleStatus', { actorUuid, statusId, active })` runs locally or on the GM client. */
   relay: { run: relayRun, operations: operationNames },
   /** Prompt cards: `prompt({ actor, featureId, title, summary, apply, undo })` and named handlers for cross-client cards. */

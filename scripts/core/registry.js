@@ -9,7 +9,7 @@
  */
 import { MODES, MODULE_HOOKS, SYSTEM_HOOKS } from '../constants.js';
 import { addFeature, getFeature, listFeatures, removeFeature } from './feature-store.js';
-import { actorHasMatch, findItems, itemMatchesAny } from './match.js';
+import { actorHasMatch, findMatched, itemMatchesAny } from './match.js';
 import { getMode } from './modes.js';
 import { isModuleActive } from './env.js';
 import { error as logError } from './log.js';
@@ -166,7 +166,7 @@ export function createRegistry(deps = {}) {
           feature,
           hookKey: key,
           mode: modeOf(feature.id),
-          matched: findItems(actor, feature.match),
+          matched: findMatched(actor, feature.match),
           args,
         };
         try {
@@ -244,7 +244,7 @@ export function createRegistry(deps = {}) {
       for (const feature of listFeatures()) {
         const fn = feature[prop];
         if (typeof fn !== 'function' || !isActive(feature) || !actorHasMatch(actor, feature.match)) continue;
-        const ctx = { ...extra, feature, hookKey: prop, mode: modeOf(feature.id), actor, matched: findItems(actor, feature.match) };
+        const ctx = { ...extra, feature, hookKey: prop, mode: modeOf(feature.id), actor, matched: findMatched(actor, feature.match) };
         try {
           bindContext(ctx);
         } catch (err) {

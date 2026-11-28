@@ -270,3 +270,23 @@ const api = game.modules.get('sargas-cosmere-automations').api;
 
 **Expect:** as described; no console errors.
 **Result:** [ ] pass  [ ] fail
+
+## #94 Status matching for condition features
+
+**Needs:** GM account, a test token (`actor` below) and developer sample features on (see #4).
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const actor = canvas.tokens.controlled[0].actor;
+api.addFeature({ id: 'dev.prone-watch', group: 'dev', defaultMode: 'auto', match: { status: 'prone' },
+  targetRollMods: () => ({ advantage: true, label: 'Target is Prone' }),
+  hooks: { applyDamage: (ctx) => console.log('prone feature ran', ctx.actor.name, ctx.matched.map(e => e.name)) } });
+```
+**Steps:**
+1. Without Prone, apply damage to the token (`await actor.applyDamage({ amount: 1, type: 'keen' })`): nothing is logged.
+2. Toggle Prone on the token HUD and apply damage again: one log line naming the Prone effect.
+3. Target the token with another character and attack: the attack dialog starts with advantage and the note says "Target is Prone".
+4. Remove Prone and repeat steps 1 and 3: nothing happens.
+5. `api.match.findStatusEffects(actor, { status: 'prone' })` lists the status effect while Prone and is empty after.
+
+**Expect:** the feature reacts only while the status is present, and stops at once when it is removed.
+**Result:** [ ] pass  [ ] fail
