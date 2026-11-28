@@ -469,3 +469,19 @@ const walk = () => pc.system.movement.walk.rate.value;
 
 **Expect:** as described. A Surprised PC cannot toggle to Fast and the condition is gone after their next turn.
 **Result:** [ ] pass  [ ] fail
+
+## #21 Unconscious
+
+**Needs:** GM account, a player-owned character `pc`, an adversary `npc`, a started combat. Put the PC on Fast in the tracker for step 3.
+**Steps:**
+1. **At 0 health.** Reduce the PC to 0 health with damage (`await pc.applyDamage({ amount: 999, type: 'keen' })`). A prompt card "Unconscious: PC" appears for the player (or GM). Press **Apply**: the PC gets Unconscious, then Prone (and Slowed from Prone), movement is 0, and the card offers Undo (which removes both). The same with *Auto* removes the question.
+2. **Gaining it another way.** Remove both, toggle Unconscious on the HUD: Prone appears as well.
+3. **Forced slow.** While the PC is Unconscious and was Fast, it switches to Slow by itself; pressing the Fast toggle in the tracker is refused with a warning.
+4. **Regain at turn end.** Activate the PC and then the next combatant: a card "Regain consciousness: PC" with a button appears for the player. At 0 health pressing it restores 1 health and removes Unconscious (Prone stays; use Stand up). It appears again at the end of every turn while still Unconscious.
+5. **Healed PC.** Heal the Unconscious PC through the system (`await pc.applyDamage({ amount: 5, type: 'healing' })`): the same Regain card appears (offered, not automatic). Pressing it removes Unconscious without touching health.
+6. **Adversary.** Reduce `npc` to 0 (prompt, Apply), then heal it to 1 or more: a prompt "Wakes up" appears; Apply removes Unconscious.
+7. As a non-owner player: the cards are not visible; as the GM, buttons work on any card.
+
+**Known limits:** healing that writes health directly (not through the system's damage application) is not noticed; the condition has no tracker effect for an adversary's death.
+**Expect:** a PC at 0 health becomes Unconscious and Prone and can wake at the end of their turn.
+**Result:** [ ] pass  [ ] fail

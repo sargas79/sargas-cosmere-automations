@@ -11,7 +11,7 @@ import { MODES, MODULE_HOOKS, SYSTEM_HOOKS } from '../constants.js';
 import { addFeature, getFeature, listFeatures, removeFeature } from './feature-store.js';
 import { actorHasMatch, findMatched, itemMatchesAny } from './match.js';
 import { getMode } from './modes.js';
-import { isModuleActive } from './env.js';
+import { isActiveGM, isModuleActive } from './env.js';
 import { error as logError } from './log.js';
 
 /**
@@ -20,7 +20,7 @@ import { error as logError } from './log.js';
  *
  * Module hooks (turn, phase, round, scene) pass one payload object. Payloads carry either `actor` or `actors`.
  * @typedef {{ actor?: any, item?: any, [key: string]: any }} Subject
- * @typedef {{ event: string, pre: boolean, subjects: (args: any[]) => Subject[] }} HookAdapter
+ * @typedef {{ event: string, pre: boolean, gmOnly?: boolean, subjects: (args: any[]) => Subject[] }} HookAdapter
  */
 
 /** @param {any} payload @returns {Subject[]} */
@@ -72,6 +72,14 @@ export const HOOK_ADAPTERS = {
     pre: false,
     subjects: ([combat, options]) => combatActors(combat).map((actor) => ({ actor, combat, ...options })),
   },
+  // A status was added to an actor (any effect carrying statuses was created): (effect). Runs on the active GM client only,
+  // because every client receives the document event. One subject per status the effect carries.
+  statusApplied: {
+    event: 'createActiveEffect',
+    pre: false,
+    gmOnly: true,
+    subjects: ([effect]) => (effect?.parent?.documentName === 'Actor' ? Array.from(effect.statuses ?? []).map((status) => ({ actor: effect.parent, effect, status })) : []),
+  },
   // A combatant is about to change (for example its turn speed): (combatant, changes, options, userId)
   preUpdateCombatant: {
     event: 'preUpdateCombatant',
@@ -102,6 +110,7 @@ export const HOOK_ADAPTERS = {
  * @typedef {Object} RegistryDeps
  * @property {(id: string) => 'auto' | 'prompt' | 'off'} [getMode]
  * @property {(moduleId: string) => boolean} [isModuleActive]
+ * @property {() => boolean} [isActiveGM] Whether this client is the active GM (for hooks that only that client handles).
  * @property {{ on: (event: string, handler: (...args: any[]) => any) => unknown }} [hooks] Defaults to the global `Hooks`.
  * @property {(message: string, error: unknown) => void} [onError]
  * @property {(ctx: any) => void} [bindContext] Adds helpers (prompt, relay, effects...) to every handler context.
@@ -113,6 +122,7 @@ export const HOOK_ADAPTERS = {
 export function createRegistry(deps = {}) {
   const modeOf = deps.getMode ?? getMode;
   const moduleActive = deps.isModuleActive ?? isModuleActive;
+  const activeGM = deps.isActiveGM ?? isActiveGM;
   const onError = deps.onError ?? ((message, err) => logError(message, err));
   /** @type {(ctx: any) => void} */
   let bindContext = deps.bindContext ?? (() => {});
@@ -161,6 +171,7 @@ export function createRegistry(deps = {}) {
   function dispatch(key, args) {
     const adapter = HOOK_ADAPTERS[key];
     if (!adapter) return undefined;
+    if (adapter.gmOnly && !activeGM()) return undefined;
 
     /** @type {Subject[]} */
     let subjects;
