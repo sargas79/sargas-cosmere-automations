@@ -12,7 +12,7 @@
  * An expiry is stored with the effect; `hasExpired` answers whether a timing event (a phase starting, or a turn
  * ending) makes it run out.
  */
-import { phaseIndex } from './phase.js';
+import { PHASES, phaseIndex } from './phase.js';
 
 /**
  * @typedef {import('./phase.js').Phase} Phase
@@ -56,6 +56,13 @@ export function expiryAtNextTurnEnd({ round, ownTurn }) {
 export function expiryAtNextTurnStart({ round, ownTurn }) {
   return { kind: 'turnStart', round: ownTurn === 'before' ? round : round + 1 };
 }
+
+/**
+ * Expiry for "until the end of the next round": the first phase start of the round after the next one.
+ * @param {number} round The round the effect begins in.
+ * @returns {PhaseExpiry}
+ */
+export const expiryAtNextRoundEnd = (round) => ({ kind: 'phase', round: round + 2, phase: PHASES[0] });
 
 /**
  * Expiry for "until the end of the scene".

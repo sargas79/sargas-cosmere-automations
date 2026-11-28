@@ -72,3 +72,28 @@ export function installWorld(actors, options = {}) {
   env.hooks = [];
   return env;
 }
+
+/**
+ * Puts a status on an actor the way the system does: as an effect that carries it, which the conditions service removes again.
+ * @param {any} actor @param {string} status
+ */
+export function giveStatus(actor, status) {
+  const effect = {
+    id: `cond${status}`,
+    uuid: `${actor.uuid}.ActiveEffect.cond${status}`,
+    documentName: 'ActiveEffect',
+    parent: actor,
+    flags: {},
+    statuses: new Set([status]),
+    canUserModify: () => true,
+    async delete() {
+      const at = actor.effects.indexOf(effect);
+      if (at >= 0) actor.effects.splice(at, 1);
+      actor.statuses.delete(status);
+    },
+  };
+  actor.effects.push(effect);
+  actor.statuses.add(status);
+  world.documents.set(effect.uuid, effect);
+  return effect;
+}

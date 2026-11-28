@@ -19,7 +19,7 @@
  */
 import { FLAGS, MODULE_HOOKS, MODULE_ID, SYSTEM_ID } from '../constants.js';
 import { currentPhase, initialState, reduce } from '../rules/turn-tracker.js';
-import { expiryAtNextTurnEnd } from '../rules/duration.js';
+import { expiryAtNextRoundEnd, expiryAtNextTurnEnd } from '../rules/duration.js';
 import { activationFromChanges, phaseOf, phasesOfCombatant, speedOfActivation } from '../rules/phase.js';
 import { isActiveGM } from './env.js';
 import { error, warn } from './log.js';
@@ -75,6 +75,19 @@ export function nextTurnEndExpiry(actor) {
   for (const combat of game.combats ?? []) {
     if (!combat.started || !Array.from(combat.combatants ?? []).some((/** @type {any} */ c) => c.actor?.uuid === actor?.uuid)) continue;
     return expiryAtNextTurnEnd({ round: getPhaseInfo(combat).round, ownTurn: ownTurnPosition(combat, actor) });
+  }
+  return null;
+}
+
+/**
+ * The expiry "until the end of the next round" in the started combat the actor fights in, or null outside one.
+ * @param {any} actor
+ * @returns {import('../rules/duration.js').PhaseExpiry | null}
+ */
+export function nextRoundEndExpiry(actor) {
+  for (const combat of game.combats ?? []) {
+    if (!combat.started || !Array.from(combat.combatants ?? []).some((/** @type {any} */ c) => c.actor?.uuid === actor?.uuid)) continue;
+    return expiryAtNextRoundEnd(getPhaseInfo(combat).round);
   }
   return null;
 }

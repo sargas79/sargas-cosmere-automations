@@ -85,3 +85,27 @@ export function enemiesIn(actorUuid, combatants) {
  * @param {string} featureId
  */
 export const notesInclude = (notes, featureId) => Array.isArray(notes) && notes.some((note) => note?.featureId === featureId);
+
+/**
+ * Extra focus Applied Motivation adds to a recovery: half the Envoy's Lore ranks, rounded up.
+ * @param {number} loreRanks
+ */
+export const appliedMotivationBonus = (loreRanks) => Math.ceil(Math.max(0, Math.trunc(loreRanks) || 0) / 2);
+
+/**
+ * The targets Devoted Presence has something to lift from, with the conditions each has.
+ * @param {Array<{ uuid: string, statuses: Iterable<string> }>} targets
+ * @returns {Array<{ uuid: string, conditions: string[] }>}
+ */
+export function devotedTargets(targets) {
+  return targets
+    .map((target) => ({ uuid: target.uuid, conditions: DEVOTED_CONDITIONS.filter((status) => new Set(target.statuses).has(status)) }))
+    .filter((target) => target.conditions.length > 0);
+}
+
+/**
+ * The allies Inspired Zeal may pick from: the Envoy's allies other than the one who used Determined.
+ * @param {Array<{ uuid: string }>} allies
+ * @param {string} userUuid The ally who used Determined.
+ */
+export const zealCandidates = (allies, userUuid) => allies.filter((ally) => ally.uuid !== userUuid);

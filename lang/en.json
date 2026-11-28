@@ -94,7 +94,15 @@
         "calm-appeal": "Calm Appeal: pacify a challenged target, drain focus on a resist",
         "peaceful-solution": "Peaceful Solution: notice when every enemy is pacified",
         "practiced-oratory": "Practiced Oratory: focus for extra targets",
-        "well-dressed": "Well Dressed: advantage on the first social test of the scene"
+        "well-dressed": "Well Dressed: advantage on the first social test of the scene",
+        "customary-garb": "Customary Garb: Physical and Spiritual defense +2 in fitting dress",
+        "composed": "Composed: maximum focus +tier",
+        "applied-motivation": "Applied Motivation: extra focus when you restore an ally's",
+        "galvanize": "Galvanize: an ally rolls their recovery die for focus",
+        "devoted-presence": "Devoted Presence: lift conditions after Rousing Presence",
+        "stalwart-presence": "Stalwart Presence: +2 to a defense after Rousing Presence",
+        "inspired-zeal": "Inspired Zeal: allies recover focus when an ally uses Determined",
+        "sage-counsel": "Sage Counsel: Rousing Presence after Aid"
       }
     },
     "Relay": {
@@ -428,6 +436,53 @@
       },
       "WellDressed": {
         "RollLabel": "Well Dressed"
+      },
+      "Composed": {
+        "EffectName": "Composed: maximum focus"
+      },
+      "CustomaryGarb": {
+        "EffectName": "Customary Garb: Physical and Spiritual defense"
+      },
+      "DevotedPresence": {
+        "Title": "Devoted Presence: {name}",
+        "Summary": "Lift Prone, Slowed, Stunned and Surprised from {targets} for {cost} focus?",
+        "NoFocus": "Not enough focus: {cost} needed."
+      },
+      "StalwartPresence": {
+        "Title": "Stalwart Presence: {name}",
+        "Summary": "Give {targets} +{bonus} to a defense through the next round for {cost} focus?",
+        "ChoiceTitle": "Stalwart Presence",
+        "ChoiceLabel": "Defense to raise",
+        "Defense": {
+          "phy": "Physical",
+          "cog": "Cognitive",
+          "spi": "Spiritual"
+        },
+        "EffectName": "Stalwart Presence: {defense} defense +{bonus}",
+        "NeedsCombat": "Stalwart Presence needs a started combat to count the rounds, so nothing was applied.",
+        "NoFocus": "Not enough focus: {cost} needed.",
+        "Cancelled": "Cancelled."
+      },
+      "Galvanize": {
+        "Title": "Galvanize: {name}",
+        "Summary": "Roll {target}'s recovery die and restore that much focus to them?",
+        "SummaryPick": "Choose an ally on Apply, roll their recovery die and restore that much focus to them.",
+        "PickTitle": "Galvanize",
+        "PickLabel": "Ally to galvanize",
+        "NoTarget": "No ally was chosen.",
+        "NoDie": "{name} has no recovery die.",
+        "Flavor": "Galvanize: {name}'s recovery die (by {envoy})",
+        "Result": "{name} recovers {gained} focus."
+      },
+      "InspiredZeal": {
+        "Title": "Inspired Zeal: {name}",
+        "Summary": "{ally} used Determined. Choose up to {max} other allies to recover 1 focus.",
+        "PickTitle": "Inspired Zeal",
+        "PickLabel": "Allies who recover 1 focus",
+        "NoOne": "No other allies to inspire."
+      },
+      "SageCounsel": {
+        "Title": "Sage Counsel: {name} aids {ally}"
       }
     },
     "AllyTests": {
