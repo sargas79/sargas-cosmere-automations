@@ -88,7 +88,8 @@
         "sure-outcome": "Sure Outcome: spend focus to set the plot die",
         "cheap-shot": "Cheap Shot: Stunned on a hit",
         "double-down": "Double Down: a second Opportunist reroll",
-        "surefooted": "Surefooted: movement +10 feet"
+        "surefooted": "Surefooted: movement +10 feet",
+        "rousing-presence": "Rousing Presence: Determined for an ally through the scene"
       }
     },
     "Relay": {
@@ -379,6 +380,22 @@
       },
       "Surefooted": {
         "EffectName": "Surefooted: movement +10 feet"
+      },
+      "RousingPresence": {
+        "Title": "Rousing Presence: {name}",
+        "Summary": "Make {targets} Determined through the end of the scene. Costs {cost} focus.",
+        "SummaryPick": "Choose the allies on Apply, then make them Determined through the end of the scene. Costs {cost} focus plus 1 per extra target.",
+        "Ignored": "Rousing Presence reaches only the targets Practiced Oratory pays for: {count} target(s) left out.",
+        "PickTitle": "Rousing Presence",
+        "PickLabel": "Allies to rouse",
+        "NoTarget": "No ally was chosen.",
+        "ChoiceTitle": "Rousing Presence",
+        "ChoiceLabel": "Condition to give",
+        "Determined": "Determined",
+        "Focused": "Focused",
+        "Cancelled": "Cancelled.",
+        "NoFocus": "Not enough focus: {cost} needed.",
+        "NotApplied": "Could not apply the condition to {name}."
       }
     },
     "AllyTests": {

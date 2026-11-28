@@ -652,3 +652,19 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** stealing an item with Cheap Shot, and reducing falling or terrain damage with Surefooted, are left to the table. The attack must come from an action whose `system.id` is `cheap-shot`; if no prompt appears, check the id of the action the talent grants.
 **Manual talents of this issue:** Fast Talker, Risky Behavior (raising the stakes is already in the roll dialog; its focus cost is paid by hand), Shadow Step, Trickster's Hand, Underworld Contacts (README).
 **Result:** [ ] pass  [ ] fail
+
+## #34 Envoy: Rousing Presence
+
+**Needs:** a player-owned character `envoy` with Rousing Presence (add it from the Handbook compendium) and at least 6 focus; an ally token `ally` (friendly disposition) and a second one `friend`, in a started combat. Optional for steps 3 and 4: Practiced Oratory and Persuasion 2 on `envoy`, Instill Confidence.
+**Steps:**
+1. **Use it.** Target `ally` and use *Rousing Presence*. A prompt card offers Determined for `ally` through the end of the scene. Apply: `ally` gets Determined (the effect name says it lasts to the scene end), the existing Determined button then shows on `ally`'s failed tests. Undo removes the condition.
+2. **Scene end.** End the scene (*End scene* button, or delete the combat): the Determined from this talent is gone. A Determined from another source is not touched.
+3. **No target.** Use it with nothing targeted: the card says so, and Apply asks which allies to pick (up to 1, or 1 + Persuasion ranks with Practiced Oratory).
+4. **Extra targets.** With Practiced Oratory, target `ally` and `friend` and use it: the card costs 1 focus. Apply: focus drops by 1 and both are Determined. Without Practiced Oratory only the first target counts and a notice says how many were left out.
+5. **Instill Confidence.** With the talent, Apply first asks Determined or Focused; Focused also lasts to the scene end.
+6. **Riders.** The module hook `sargas-cosmere-automations.rousingPresence` fires after Apply (`api.registry` features can use the hook key `rousingPresence`). In the console: `Hooks.on('sargas-cosmere-automations.rousingPresence', console.log)`, then Apply: it logs `{ actor, targets, condition, source }`.
+7. **Modes.** *Auto* applies without the card, *Off* does nothing.
+
+**Expect:** Determined (or Focused) on each chosen ally until the scene ends; focus is charged only for extra targets.
+**Known limits:** the action id is assumed to equal the talent id (`rousing-presence`); if no prompt appears, check the id of the action the talent grants and run the Handbook ID check. Choosing the ally is by targeting a token (or the picker); "can influence" is left to the table.
+**Result:** [ ] pass  [ ] fail

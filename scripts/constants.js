@@ -52,6 +52,8 @@ export const MODULE_HOOKS = Object.freeze({
   allyTest: `${MODULE_ID}.allyTest`,
   /** `{ user, message, candidates }`: an ally used Determined (the card button of the Determined condition); `candidates` are the other allies on the scene. */
   determinedUsed: `${MODULE_ID}.determinedUsed`,
+  /** `{ actor, targets, condition, source }`: the Envoy's Rousing Presence took effect on `targets` (actors); talents add riders (features/talents/envoy/rousing-presence.js). */
+  rousingPresence: `${MODULE_ID}.rousingPresence`,
   /** `(featureId, newMode, oldMode)`, fired on every client when the mode map changes. */
   modeChanged: `${MODULE_ID}.modeChanged`,
 });
