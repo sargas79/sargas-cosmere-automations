@@ -500,3 +500,19 @@ const walk = () => pc.system.movement.walk.rate.value;
 
 **Expect:** as described. Stances are refused out of combat without Practiced Kata, noted in chat, ended at scene end, and switching never leaves two stances' effects behind.
 **Result:** [ ] pass  [ ] fail
+
+## #23 Vigilant Stance and Practiced Kata
+
+**Needs:** GM account, a player-owned character `pc` with Vigilant Stance, a second stance talent, and the Dodge and Reactive Strike actions; a second copy of `pc` (or the same one, edited) with Practiced Kata. A started combat for the cost checks.
+**Steps:**
+1. **Dodge cost.** Put `pc` in a combat and enter Vigilant Stance. Use Dodge: the consume dialog opens with the focus cost already lowered by 1 and a note "Modified by: Vigilant Stance". Same for Reactive Strike. Use Brace or any other action that costs focus: the cost is normal.
+2. **Outside the stance.** Enter another stance (or End Stance) and use Dodge again: the full focus cost.
+3. **Reminder.** From Vigilant Stance, enter another stance: an info notice says entering it should cost less (nothing is charged or changed; check the action cost yourself).
+4. **Practiced Kata, out of combat.** With no combat started, as `pc` with Practiced Kata and 2 focus, use a stance action: it is allowed, focus drops by 1 and a chat line says so. With 0 focus it is refused with a warning.
+5. **Scene start offer.** Start a combat with the Kata character (not Surprised): a prompt card "Practiced Kata" offers Vigilant Stance. Press **Apply**: the stance starts with no focus spent. Press Undo: it goes back. Start another combat with the character Surprised: no offer. Start one where it is already in Vigilant Stance: no offer.
+6. **Conversation or endeavor scene.** In the console run `await game.modules.get('sargas-cosmere-automations').api.stances.offerSceneStart(actor)` for the Kata character: the same offer card appears, and applying it out of combat costs no focus.
+7. Switch each feature to **Off** in turn: the matching behaviour disappears.
+
+**Expect:** Dodge costs 1 less focus in Vigilant Stance and full cost outside it; Kata lets stances work out of combat for 1 focus and offers Vigilant Stance at combat start.
+**Known limit:** there is no event for the start of a conversation or endeavor scene, so only combat start raises the offer by itself.
+**Result:** [ ] pass  [ ] fail

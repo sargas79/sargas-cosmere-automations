@@ -98,6 +98,13 @@ export const HOOK_ADAPTERS = {
     pre: false,
     subjects: ([message, html]) => [{ actor: message?.speakerActor ?? globalThis.ChatMessage?.getSpeakerActor?.(message?.speaker) ?? null, message, html }],
   },
+  // A combat started: (combat, updateData). Runs on the active GM client only, once per combatant actor.
+  combatStart: {
+    event: 'combatStart',
+    pre: false,
+    gmOnly: true,
+    subjects: ([combat]) => combatActors(combat).map((actor) => ({ actor, combat })),
+  },
   // This module's timing hooks (fired on the active GM client): (payload)
   turnStart: { event: MODULE_HOOKS.turnStart, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   turnEnd: { event: MODULE_HOOKS.turnEnd, pre: false, subjects: ([payload]) => payloadSubjects(payload) },

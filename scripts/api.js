@@ -21,6 +21,8 @@ import * as effectChanges from './rules/effect-changes.js';
 import { checkHandbookIds, showHandbookCheck } from './core/handbook-check.js';
 import { HANDBOOK_IDS, matchFor } from './data/handbook-ids.js';
 import { getMode, getModeMap, resetModes, setMode, setModes } from './core/modes.js';
+import { currentStanceId, endStance, enterStance, isStanceActive } from './core/stances.js';
+import { offerVigilantAtSceneStart } from './features/stances/practiced-kata.js';
 
 export const api = {
   /** The feature registry: `register(descriptor)`, `list()`, `get(id)`, `isActive(feature)`... */
@@ -68,6 +70,8 @@ export const api = {
   paths: { PATHS, fixedMovementChanges, walkRateForSpeed },
   /** Conditions: `applyCondition(actor, status, { rounds, untilEndOfNextTurn, data })`, `removeCondition`, the duration dialog and instance data. */
   conditions: { apply: applyCondition, remove: removeCondition, instances: conditionInstances, ask: askCondition, enhancedBonus, standUp },
+  /** Stances: `current(actor)`, `isActive(actor, id)`, `enter(actor, id)`, `end(actor)`, and `offerSceneStart(actor)` for Practiced Kata's free Vigilant Stance. */
+  stances: { current: currentStanceId, isActive: isStanceActive, enter: enterStance, end: endStance, offerSceneStart: offerVigilantAtSceneStart },
   /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
   handbookIds: HANDBOOK_IDS,
   matchFor,

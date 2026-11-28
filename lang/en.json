@@ -61,7 +61,9 @@
         "unconscious": "Unconscious: falls at 0 health, wakes"
       },
       "stance": {
-        "framework": "Stances: combat only, notes, end at scene end"
+        "framework": "Stances: combat only, notes, end at scene end",
+        "vigilant-stance": "Vigilant Stance: Dodge and Reactive Strike cost 1 less focus",
+        "practiced-kata": "Practiced Kata: stances out of combat, Vigilant Stance at scene start"
       }
     },
     "Relay": {
@@ -218,7 +220,17 @@
       "Ended": "{name} leaves {stance}.",
       "SceneEndTitle": "Stance ends: {name}",
       "SceneEndSummary": "The scene is over, so the stance ends.",
-      "ReminderTitle": "{stance}: remember"
+      "ReminderTitle": "{stance}: remember",
+      "Vigilant": {
+        "CostLabel": "Vigilant Stance",
+        "OtherStances": "{name} is in Vigilant Stance, so entering {stance} should cost less (check the stance's action cost)."
+      },
+      "Kata": {
+        "NoFocus": "{name} needs 1 focus to enter {stance} mid-scene (Practiced Kata).",
+        "Paid": "{name} spends {cost} focus to enter {stance} mid-scene (Practiced Kata).",
+        "OfferTitle": "Practiced Kata: {name}",
+        "OfferSummary": "Enter Vigilant Stance now, without spending an action."
+      }
     }
   }
 }
