@@ -485,3 +485,96 @@ const walk = () => pc.system.movement.walk.rate.value;
 **Known limits:** healing that writes health directly (not through the system's damage application) is not noticed; the condition has no tracker effect for an adversary's death.
 **Expect:** a PC at 0 health becomes Unconscious and Prone and can wake at the end of their turn.
 **Result:** [ ] pass  [ ] fail
+
+## #22 Stance framework
+
+**Needs:** GM account, a player-owned character `pc` with the Warrior path, Vigilant Stance and at least one more stance talent (for example Flamestance) from the Handbook module, a second stance for the switch test, and an adversary for a combat.
+**Steps:**
+1. **Out of combat, no Practiced Kata.** With no combat started, use the Vigilant Stance action on `pc`. A warning says a stance needs Practiced Kata and `pc.getFlag('cosmere-rpg', 'mode.stance')` stays empty.
+2. **In combat.** Add `pc` and the adversary to a combat and press *Start combat*. Use the Vigilant Stance action: the flag becomes `vigilant-stance` and a public chat line says the character enters the stance.
+3. **Switching.** Use another stance action (for example Flamestance): two chat lines appear (one for leaving, one for entering) and the flag changes. Any managed stance effect of the old stance on `pc` (see #24 and #25) is gone and the new one's is there after a moment, with no stray copies (look at the effects tab).
+4. **End Stance.** Use the End Stance action: the flag becomes `end-stance`, a "leaves" line is posted and all stance effects are gone.
+5. **Scene end.** Enter a stance in combat, then end the combat (or press *End scene* in the token controls). A card "Stance ends" appears (or applies by itself in *Auto*): the stance ends. Press **Undo** on the card if offered: the stance comes back.
+6. **No double effects.** Open a stance talent or its granted action in the compendium and note whether it carries effects. If it has an effect with the same change a feature of this module would add (for example a Physical defense bonus), activate that stance: the effects tab must show **one** copy of the bonus, not two, and the sheet must show the bonus once.
+7. Set *Stances: combat only, notes, end at scene end* to **Off**: out-of-combat entry is allowed again and no notes appear.
+
+**Expect:** as described. Stances are refused out of combat without Practiced Kata, noted in chat, ended at scene end, and switching never leaves two stances' effects behind.
+**Result:** [ ] pass  [ ] fail
+
+## #23 Vigilant Stance and Practiced Kata
+
+**Needs:** GM account, a player-owned character `pc` with Vigilant Stance, a second stance talent, and the Dodge and Reactive Strike actions; a second copy of `pc` (or the same one, edited) with Practiced Kata. A started combat for the cost checks.
+**Steps:**
+1. **Dodge cost.** Put `pc` in a combat and enter Vigilant Stance. Use Dodge: the consume dialog opens with the focus cost already lowered by 1 and a note "Modified by: Vigilant Stance". Same for Reactive Strike. Use Brace or any other action that costs focus: the cost is normal.
+2. **Outside the stance.** Enter another stance (or End Stance) and use Dodge again: the full focus cost.
+3. **Reminder.** From Vigilant Stance, enter another stance: an info notice says entering it should cost less (nothing is charged or changed; check the action cost yourself).
+4. **Practiced Kata, out of combat.** With no combat started, as `pc` with Practiced Kata and 2 focus, use a stance action: it is allowed, focus drops by 1 and a chat line says so. With 0 focus it is refused with a warning.
+5. **Scene start offer.** Start a combat with the Kata character (not Surprised): a prompt card "Practiced Kata" offers Vigilant Stance. Press **Apply**: the stance starts with no focus spent. Press Undo: it goes back. Start another combat with the character Surprised: no offer. Start one where it is already in Vigilant Stance: no offer.
+6. **Conversation or endeavor scene.** In the console run `await game.modules.get('sargas-cosmere-automations').api.stances.offerSceneStart(actor)` for the Kata character: the same offer card appears, and applying it out of combat costs no focus.
+7. Switch each feature to **Off** in turn: the matching behaviour disappears.
+
+**Expect:** Dodge costs 1 less focus in Vigilant Stance and full cost outside it; Kata lets stances work out of combat for 1 focus and offers Vigilant Stance at combat start.
+**Known limit:** there is no event for the start of a conversation or endeavor scene, so only combat start raises the offer by itself.
+**Result:** [ ] pass  [ ] fail
+
+## #24 Duelist stances (Flamestance, Ironstance, Vinestance) and the attack outcome service
+
+**Needs:** GM account, a player-owned character `pc` with Vigilant Stance, Flamestance, Ironstance and Vinestance (give them in the sheet if the path locks block you) and a Reactive Strike action; an adversary `orc` with a melee weapon Strike; a started combat. As GM, set both attack features to *Auto* or *Prompt* as you prefer.
+**Steps:**
+1. **Hook check.** In the console, as the player who owns `orc` (or GM): `Hooks.on('sargas-cosmere-automations.attackResolved', (p) => console.log(p.attacker.name, '->', p.target.name, p.outcome))`. Target `pc` with `orc`, use the Strike action and apply the roll. One line per target appears, `hit` or `miss`, on the attacker's browser only. Compare it with the check and cross icons on the card's target tray (Physical column): they must agree, including when the total equals the defense (a hit).
+2. **Graze.** Roll an attack that misses, switch the damage card to *Graze* and press an apply button with the target selected or targeted: a second line with `graze` appears. Applying full damage logs nothing more.
+3. **Flamestance.** Enter Flamestance and roll an Intimidation test: advantage, with the note "Modified by: Flamestance (advantage)". An Insight test has none. A card "Flamestance: remember" explains the lone-enemy bonus (nothing is measured).
+4. **Ironstance.** Enter Ironstance: Insight tests have advantage, Intimidation does not. Have `orc` make a melee attack that misses `pc`: a prompt "Ironstance: PC against Orc" appears for the player. **Apply** targets `orc` and opens the Reactive Strike consume dialog. A hit does not prompt. A graze prompts (one prompt even if the attack first missed and was then grazed). A ranged attack does not prompt.
+5. **Vinestance.** Enter Vinestance: the sheet's Physical and Cognitive defense rise by 1 and the effects tab shows one "Vinestance" effect; leave it and both go back. `orc` hits (or grazes) `pc` in melee: a prompt "Vinestance: PC against Orc". **Apply** targets `orc` and opens an Athletics test, the card showing the result against `orc`'s defenses. A miss does not prompt.
+6. **Only while active.** Switch from Vinestance to Flamestance: defense bonuses go away and no Athletics prompt comes up on the next hit.
+7. If the Handbook module's stance items ship their own defense effect, activate Vinestance and check the bonus is applied once (see #22 step 6).
+
+**Expect:** each stance's bonuses and prompts appear only while that stance is active.
+**Known limits:** the attack's defense is assumed to be Physical (the system stores no defense for an attack); distance to the attacker is not measured, a melee attack counts as within reach; a bare `rollAttack` without an action card has no targets and is not reported.
+**Result:** [ ] pass  [ ] fail
+
+## #25 Shardbearer stances (Stonestance, Windstance, Bloodstance)
+
+**Needs:** GM account, a player-owned character `pc` with Vigilant Stance, Stonestance, Windstance and Bloodstance, a started combat.
+**Steps:**
+1. **Stonestance.** Note the sheet's deflect, enter Stonestance: it rises by 1 and the effects tab shows one "Stonestance: deflect +1" effect. A card "Stonestance: remember" reminds about the extra cost to attack allies. Leave the stance (End Stance or another stance): deflect goes back.
+2. **Windstance.** Enter Windstance and roll an Agility test: advantage and the note "Modified by: Windstance (advantage)"; an Athletics test has none. A reminder card appears (nothing is measured).
+3. **Bloodstance, defenses.** Note Physical, Cognitive and Spiritual defense, enter Bloodstance: each drops by 2 and the effects tab shows one "Bloodstance: all defenses -2" effect. Leave it: they come back.
+4. **Bloodstance, Opportunity.** Roll an attack with the dialog: the note says "Opportunity range +2" and an Opportunity (plot die) can be triggered on a d20 of 18 or more (a few rolls, or forcing a natural 18 by editing the roll in chat, will show it). Roll a Strength or Speed based Athletics or Agility test: the same. Roll an Intellect, Willpower, Awareness or Presence test: no change. Leave the stance: no change on any of them.
+5. **Switching.** Go from Bloodstance to Stonestance in one step: the three defense penalties disappear and the deflect bonus appears; no leftovers.
+6. If the Handbook items ship effects of their own for these stances, check each bonus counts once (see #22 step 6).
+
+**Expect:** Bloodstance changes the Opportunity range on attacks (through roll modifiers) and lowers all three defenses while active.
+**Known limits:** the reminders cover the position-based bonuses; they are not measured or enforced.
+**Result:** [ ] pass  [ ] fail
+
+## #26 Recover: split between health and focus
+
+**Needs:** a player-owned character `pc` with the Recover action (a basic action on every character) and its recovery die; set `pc` to 3 health below max and 5 focus below max (for example `await pc.update({'system.resources.hea.value': pc.system.resources.hea.max.value - 3, 'system.resources.foc.value': pc.system.resources.foc.max.value - 5})`). The system setting for chat apply buttons must be on (it is by default).
+**Steps:**
+1. **Roll.** Use the Recover action. A card with the recovery roll appears; nothing is applied by itself (that is the system's behaviour).
+2. **Dialog.** Press any of the damage or healing apply buttons on the card (hover the card to see them). The system does **not** heal; a dialog "Recover" opens with the roll, a Health field (starting at the missing health, up to it) and a Focus field (the rest, up to what is missing). Rolling 6 gives 3 and 3. Change Health to 1: Focus becomes 5. Change Focus to 2: Health becomes 3 (the most it can take) and the note says 1 is left unused. Values never exceed what is missing.
+3. **Apply.** Press *Recover*. Health and focus on the sheet change by those amounts, a chat line says "Kal recovers 1 health and 5 focus (rolled 6)", and no damage-taken card appears.
+4. **Once.** Press an apply button on the same card again: a warning says it was already applied and nothing changes.
+5. **Cancel.** On a new roll (use *Recover* again after resetting its uses, see #27) close the dialog: nothing changes and the card can still be applied.
+6. **Another actor's selection.** With another token selected, press apply: only the character that used Recover is healed.
+7. **Auto mode.** Set *Recover: split the roll between health and focus* to **Auto**: pressing apply applies health first, rest to focus, with no dialog. **Off**: the system's behaviour (everything to health, to the selected tokens).
+8. **Waking.** With an Unconscious character healed through Recover, check the Unconscious prompts of #21 still appear (the health goes in as healing damage).
+
+**Expect:** rolling 6 with 3 missing health and 5 missing focus can be split 3/3 or any valid mix.
+**If the dialog does not appear:** the apply button was not intercepted; run `Hooks.on('cosmere-rpg.chatMessageInteract', (m, e) => console.log(m, e.currentTarget.dataset))` and report the output.
+**Result:** [ ] pass  [ ] fail
+
+## #27 Reset per-scene uses at scene end
+
+**Needs:** GM account, a character `pc` in a combat with the Recover action (and optionally another item with per-scene uses). Check the item first: `pc.items.find(i => i.system.id === 'recover').system.resources.uses` should read `{ value: 1, max: 1, recharge: 'per_scene' }` (in older item data the same numbers sit under `system.activation.uses`).
+**Steps:**
+1. **Spend it.** Use Recover on `pc` (see #26). The uses drop to 0 and using Recover again is refused ("not enough uses").
+2. **End the combat.** Delete the combat (or press *End scene* in the token controls). A notification says per-scene uses were reset on the character, and `...system.resources.uses.value` is 1 again. Using Recover works.
+3. **Other items.** Give another action a per-scene use (set its resource recharge to *Per scene*), spend it, end the scene: refilled too. An item with another recharge type (or none) is not touched.
+4. **GM button.** Spend Recover again, select the token, and press **Reset per-scene uses of selected tokens** in the token controls (the circular-arrow button under *End scene*): refilled, with a notification. With nothing selected a warning asks you to select a token. As a player the button is not shown.
+5. **Off.** Set *Reset per-scene uses at scene end* to **Off**, spend Recover, end the scene: nothing is reset (the button still works).
+
+**Expect:** after combat ends, Recover can be used again.
+**Known limit:** only the actors of the combat (or the scene's tokens for *End scene* without a combat) are reset; uses on other characters need the button.
+**Result:** [ ] pass  [ ] fail

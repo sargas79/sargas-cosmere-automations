@@ -5,10 +5,10 @@
  * so one change can safely set off a second pass.
  *
  * Runs when an actor's effects change (a status was added or removed, or another feature's effect came or went),
- * when its attributes or movement change (a halved movement rate depends on the current base), when a feature is
- * switched on, and once at startup.
+ * when its attributes or movement change (a halved movement rate depends on the current base), when its active mode
+ * (stance) changes, when an item is added or removed, when a feature is switched on, and once at startup.
  */
-import { MODES, MODULE_HOOKS } from '../constants.js';
+import { MODES, MODULE_HOOKS, SYSTEM_ID } from '../constants.js';
 import { registry } from './registry.js';
 import { allActors, applyEffect, findEffects, removeEffects } from './effects.js';
 import { isActiveGM } from './env.js';
@@ -59,8 +59,11 @@ export function reconcileAll() {
   for (const actor of allActors()) scheduleReconcile(actor);
 }
 
-/** @param {any} effect */
-const actorOf = (effect) => (effect?.parent?.documentName === 'Actor' ? effect.parent : null);
+/** The actor an effect acts on: its parent actor, or the actor that owns the item the effect sits on (stance effects). @param {any} effect */
+const actorOf = (effect) => (effect?.parent?.documentName === 'Actor' ? effect.parent : (effect?.parent?.documentName === 'Item' ? (effect.parent.actor ?? null) : null));
+
+/** Did an update change which mode (stance, singer form) is active? @param {any} changes */
+export const changesMode = (changes) => changes?.flags?.[SYSTEM_ID]?.mode !== undefined;
 
 /** Hooks the document events. Call once from the `init` hook. */
 export function initStatusSync() {
@@ -68,8 +71,12 @@ export function initStatusSync() {
     Hooks.on(hook, (/** @type {any} */ effect) => scheduleReconcile(actorOf(effect)));
   }
   Hooks.on('updateActor', (/** @type {any} */ actor, /** @type {any} */ changes) => {
-    if (changes?.system?.attributes || changes?.system?.movement) scheduleReconcile(actor);
+    if (changes?.system?.attributes || changes?.system?.movement || changesMode(changes)) scheduleReconcile(actor);
   });
+  // An item came or went (a stance talent learned or removed): features matching it start or stop applying.
+  for (const hook of ['createItem', 'deleteItem']) {
+    Hooks.on(hook, (/** @type {any} */ item) => scheduleReconcile(item?.parent?.documentName === 'Actor' ? item.parent : null));
+  }
   Hooks.on(MODULE_HOOKS.modeChanged, (/** @type {string} */ _id, /** @type {string} */ to) => {
     if (to !== MODES.OFF) reconcileAll();
   });
