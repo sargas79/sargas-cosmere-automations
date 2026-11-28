@@ -516,3 +516,19 @@ const walk = () => pc.system.movement.walk.rate.value;
 **Expect:** Dodge costs 1 less focus in Vigilant Stance and full cost outside it; Kata lets stances work out of combat for 1 focus and offers Vigilant Stance at combat start.
 **Known limit:** there is no event for the start of a conversation or endeavor scene, so only combat start raises the offer by itself.
 **Result:** [ ] pass  [ ] fail
+
+## #24 Duelist stances (Flamestance, Ironstance, Vinestance) and the attack outcome service
+
+**Needs:** GM account, a player-owned character `pc` with Vigilant Stance, Flamestance, Ironstance and Vinestance (give them in the sheet if the path locks block you) and a Reactive Strike action; an adversary `orc` with a melee weapon Strike; a started combat. As GM, set both attack features to *Auto* or *Prompt* as you prefer.
+**Steps:**
+1. **Hook check.** In the console, as the player who owns `orc` (or GM): `Hooks.on('sargas-cosmere-automations.attackResolved', (p) => console.log(p.attacker.name, '->', p.target.name, p.outcome))`. Target `pc` with `orc`, use the Strike action and apply the roll. One line per target appears, `hit` or `miss`, on the attacker's browser only. Compare it with the check and cross icons on the card's target tray (Physical column): they must agree, including when the total equals the defense (a hit).
+2. **Graze.** Roll an attack that misses, switch the damage card to *Graze* and press an apply button with the target selected or targeted: a second line with `graze` appears. Applying full damage logs nothing more.
+3. **Flamestance.** Enter Flamestance and roll an Intimidation test: advantage, with the note "Modified by: Flamestance (advantage)". An Insight test has none. A card "Flamestance: remember" explains the lone-enemy bonus (nothing is measured).
+4. **Ironstance.** Enter Ironstance: Insight tests have advantage, Intimidation does not. Have `orc` make a melee attack that misses `pc`: a prompt "Ironstance: PC against Orc" appears for the player. **Apply** targets `orc` and opens the Reactive Strike consume dialog. A hit does not prompt. A graze prompts (one prompt even if the attack first missed and was then grazed). A ranged attack does not prompt.
+5. **Vinestance.** Enter Vinestance: the sheet's Physical and Cognitive defense rise by 1 and the effects tab shows one "Vinestance" effect; leave it and both go back. `orc` hits (or grazes) `pc` in melee: a prompt "Vinestance: PC against Orc". **Apply** targets `orc` and opens an Athletics test, the card showing the result against `orc`'s defenses. A miss does not prompt.
+6. **Only while active.** Switch from Vinestance to Flamestance: defense bonuses go away and no Athletics prompt comes up on the next hit.
+7. If the Handbook module's stance items ship their own defense effect, activate Vinestance and check the bonus is applied once (see #22 step 6).
+
+**Expect:** each stance's bonuses and prompts appear only while that stance is active.
+**Known limits:** the attack's defense is assumed to be Physical (the system stores no defense for an attack); distance to the attacker is not measured, a melee attack counts as within reach; a bare `rollAttack` without an action card has no targets and is not reported.
+**Result:** [ ] pass  [ ] fail

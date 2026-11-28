@@ -127,3 +127,16 @@ export function takePendingCost(actor) {
 export function postActorNote(actor, text) {
   return ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor }), content: `<p>${escapeHtml(text)}</p>` });
 }
+
+/**
+ * Targets the token of an actor (for a reaction or test aimed at it), replacing the current targets.
+ * @param {string} actorUuid
+ * @returns {boolean} Whether a token was found.
+ */
+export function targetActor(actorUuid) {
+  const actor = /** @type {any} */ (fromUuidSync(actorUuid, { strict: false }));
+  const token = actor?.getActiveTokens?.()[0];
+  if (!token) return false;
+  token.setTarget(true, { releaseOthers: true, groupSelection: false });
+  return true;
+}

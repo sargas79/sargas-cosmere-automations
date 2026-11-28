@@ -40,6 +40,8 @@ export const MODULE_HOOKS = Object.freeze({
   phaseStart: `${MODULE_ID}.phaseStart`,
   roundStart: `${MODULE_ID}.roundStart`,
   sceneEnd: `${MODULE_ID}.sceneEnd`,
+  /** `{ attacker, target, outcome: 'hit' | 'miss' | 'graze', item, message }`, once per target, on the client that resolved the attack. */
+  attackResolved: `${MODULE_ID}.attackResolved`,
   /** `(featureId, newMode, oldMode)`, fired on every client when the mode map changes. */
   modeChanged: `${MODULE_ID}.modeChanged`,
 });
@@ -65,6 +67,8 @@ export const SYSTEM_HOOKS = Object.freeze({
   skillRoll: `${SYSTEM_ID}.skillRoll`,
   itemRoll: `${SYSTEM_ID}.itemRoll`,
   attackRoll: `${SYSTEM_ID}.attackRoll`,
+  /** `(message, event)`: a chat card button was pressed. Returning false cancels the press. */
+  chatMessageInteract: `${SYSTEM_ID}.chatMessageInteract`,
 });
 
 /** Modules this one cooperates with. */

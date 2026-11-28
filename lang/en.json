@@ -63,7 +63,10 @@
       "stance": {
         "framework": "Stances: combat only, notes, end at scene end",
         "vigilant-stance": "Vigilant Stance: Dodge and Reactive Strike cost 1 less focus",
-        "practiced-kata": "Practiced Kata: stances out of combat, Vigilant Stance at scene start"
+        "practiced-kata": "Practiced Kata: stances out of combat, Vigilant Stance at scene start",
+        "flamestance": "Flamestance: Intimidation advantage",
+        "ironstance": "Ironstance: Insight advantage, Reactive Strike when missed or grazed",
+        "vinestance": "Vinestance: Physical and Cognitive defense +1, Athletics response"
       }
     },
     "Relay": {
@@ -230,6 +233,22 @@
         "Paid": "{name} spends {cost} focus to enter {stance} mid-scene (Practiced Kata).",
         "OfferTitle": "Practiced Kata: {name}",
         "OfferSummary": "Enter Vigilant Stance now, without spending an action."
+      },
+      "Flamestance": {
+        "RollLabel": "Flamestance",
+        "Reminder": "While exactly one enemy is within reach and no allies are close to it or to you, Flamestance can give a bonus die for Gain Advantage or an attack on that enemy. The module does not measure this, so check the positions yourself (Handbook p. 116)."
+      },
+      "Ironstance": {
+        "RollLabel": "Ironstance",
+        "Title": "Ironstance: {name} against {attacker}",
+        "SummaryMiss": "The attack missed. Make a Reactive Strike against the attacker?",
+        "SummaryGraze": "The attack grazed. Make a Reactive Strike against the attacker?",
+        "NoStrike": "{name} has no Reactive Strike action."
+      },
+      "Vinestance": {
+        "EffectName": "Vinestance: Physical and Cognitive defense +1",
+        "Title": "Vinestance: {name} against {attacker}",
+        "Summary": "A melee attack hit or grazed. Answer with an Athletics test against the attacker's Cognitive defense? (Spends the reaction; the pushing is up to you.)"
       }
     }
   }

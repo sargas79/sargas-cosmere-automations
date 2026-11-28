@@ -1,6 +1,6 @@
 // @ts-check
 /**
- * Practiced Kata (Handbook p. 118):
+ * Practiced Kata (Handbook pp. 117-118):
  * - Stances may be used out of combat (the framework refuses them without this talent), at a cost of 1 focus each time.
  *   The cost is checked before the change and paid after it, on the client that made the change.
  * - When a combat starts, offer to enter Vigilant Stance for free, unless the character is Surprised. Conversation and

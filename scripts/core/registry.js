@@ -105,6 +105,19 @@ export const HOOK_ADAPTERS = {
     gmOnly: true,
     subjects: ([combat]) => combatActors(combat).map((actor) => ({ actor, combat })),
   },
+  // An attack was resolved against a target (core/attack-outcome.js): `{ attacker, target, outcome, item, message }`.
+  // `attackResolved` runs for features of the attacker, `attackResolvedAsTarget` for features of the target
+  // ("when I am missed or hit"). `ctx.item` is the item that attacked.
+  attackResolved: {
+    event: MODULE_HOOKS.attackResolved,
+    pre: false,
+    subjects: ([payload]) => (payload?.attacker ? [{ ...payload, actor: payload.attacker }] : []),
+  },
+  attackResolvedAsTarget: {
+    event: MODULE_HOOKS.attackResolved,
+    pre: false,
+    subjects: ([payload]) => (payload?.target ? [{ ...payload, actor: payload.target }] : []),
+  },
   // This module's timing hooks (fired on the active GM client): (payload)
   turnStart: { event: MODULE_HOOKS.turnStart, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   turnEnd: { event: MODULE_HOOKS.turnEnd, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
