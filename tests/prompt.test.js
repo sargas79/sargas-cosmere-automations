@@ -223,6 +223,11 @@ function serveQueries(id, { runPrompt = handleRunPrompt } = {}) {
     _testing.pending.clear();
     for (const [k, v] of originClosures) _testing.pending.set(k, v);
     try {
+      if (name !== QUERY_NAME) {
+        // The claim already updated the card, which re-rendered on the origin before this query arrived.
+        const card = created.find((m) => m.uuid === data.messageUuid);
+        if (card) _testing.settleCard(card.flags[MOD].prompt);
+      }
       return name === QUERY_NAME ? await handleQuery(data) : await runPrompt(data);
     } finally {
       originClosures = new Map(_testing.pending);
@@ -330,4 +335,21 @@ test('closures are dropped once a card reaches a final state', async () => {
   globalThis.game.user = globalThis.game.users.get('gm1');
   await prompt({ actor: actorOf('p1'), featureId: 'f', title: 'T', apply: () => {}, mode: 'auto' });
   assert.equal(pendingCount(), base);
+});
+
+test('the re-render after the claim does not drop the closure before the origin has run it', async () => {
+  // Apply without undo: the claimed card reads applied, and the closure must still run, then be cleaned up.
+  const a = await gmCard({ undo: undefined });
+  await click('p1', 'apply', a.message);
+  assert.deepEqual(a.ran, [['apply', 'gm1']]);
+  assert.equal(a.message.flags[MOD].prompt.status, 'applied');
+  assert.equal(originClosures.size, 0);
+  // Undo: the claimed card reads undone before the origin runs the undo closure.
+  const b = await gmCard();
+  await click('p1', 'apply', b.message);
+  assert.equal(originClosures.size, 1);
+  await click('p1', 'undo', b.message);
+  assert.deepEqual(b.ran, [['apply', 'gm1'], ['undo', 'gm1']]);
+  assert.equal(b.message.flags[MOD].prompt.status, 'undone');
+  assert.equal(originClosures.size, 0);
 });

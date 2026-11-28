@@ -300,13 +300,14 @@ async function onAction(message, action) {
 }
 
 /**
- * Drops the closures of a card that can no longer change. Any client that draws the card does this, so the creating
+ * Drops the closures of a card that was skipped or failed. Any client that draws the card does this, so the creating
  * client is cleaned up even when somebody else pressed the button.
  * @param {any} state
  */
 function settleCard(state) {
-  const final = ['skipped', 'undone', 'failed'].includes(state.status) || (state.status === 'applied' && !state.hasUndo);
-  if (final) pending.delete(state.id);
+  // Only states that mean nothing will run here any more, whoever claimed the card. Applied and undone are
+  // NOT final here: the claim sets them before the origin has run the closure; execute() cleans up after it ran.
+  if (state.status === 'skipped' || state.status === 'failed') pending.delete(state.id);
 }
 
 /** @param {string} userId */
