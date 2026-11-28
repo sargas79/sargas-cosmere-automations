@@ -8,9 +8,10 @@ import { afflicted } from './conditions/afflicted.js';
 import { determined } from './conditions/determined.js';
 import { disoriented } from './conditions/disoriented.js';
 import { empowered } from './conditions/empowered.js';
+import { enhanced } from './conditions/enhanced.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [afflicted, determined, disoriented, empowered];
+export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];

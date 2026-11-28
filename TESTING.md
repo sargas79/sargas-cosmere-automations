@@ -381,3 +381,23 @@ await api.conditions.apply(pc, 'afflicted', { data: { formula: '2', damageType: 
 
 **Expect:** as described; the refill never happens while the infusion module is active.
 **Result:** [ ] pass  [ ] fail
+
+## #16 Enhanced
+
+**Needs:** a test character with Speed 3 (walk 30 ft is shown on the sheet), and the Handbook's Enhance action if you own it.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const actor = canvas.tokens.controlled[0].actor;
+const before = { phy: actor.system.defenses.phy.value, hp: actor.system.resources.hea.max.value, foc: actor.system.resources.foc.max.value, walk: actor.system.movement.walk.rate.value };
+await api.conditions.apply(actor, 'enhanced', { data: { attribute: 'spd', bonus: 2 } });
+```
+**Steps:**
+1. After a moment the actor has two effects: "Enhanced [+2 Speed]" (the instance, with the status icon) and a second managed effect with the same name that carries the change.
+2. Agility, Light Weaponry, Stealth and Thievery rolls have +2 in the formula. The walk rate moves up (30 to 40 for Speed 3 to 5). `actor.system.defenses.phy.value`, max health and max focus equal `before`.
+3. Apply a second instance (`attribute: 'spd', bonus: 1`) and one for `str`: the bonuses add up per attribute (`actor.system.attributes.spd.bonus` is 3).
+4. `api.conditions.enhancedBonus(actor, "spd")` returns 3 (talent features use it).
+5. Remove the Enhanced status (HUD): all Enhanced effects go and the values return. Set the feature to *Off*: the mechanical effects disappear while the instance stays.
+6. If you own the Handbook's Enhance action, use it and add an instance too: both work; the Handbook's own effect is not duplicated or removed by this module.
+
+**Expect:** as described, defenses and maxima never change.
+**Result:** [ ] pass  [ ] fail

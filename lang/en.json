@@ -48,7 +48,8 @@
         "afflicted": "Afflicted: damage at the end of each turn",
         "determined": "Determined: add an Opportunity to a failed test",
         "disoriented": "Disoriented: Perception disadvantage",
-        "empowered": "Empowered: advantage, Investiture refill, ends with the scene"
+        "empowered": "Empowered: advantage, Investiture refill, ends with the scene",
+        "enhanced": "Enhanced: attribute bonus"
       }
     },
     "Relay": {
@@ -146,6 +147,9 @@
         "RefillSummary": "Refill Investiture to its maximum.",
         "EndTitle": "Empowered ends: {name}",
         "EndSummary": "The scene is over, so remove Empowered."
+      },
+      "Enhanced": {
+        "EffectName": "Enhanced [{bonus} {attribute}]"
       }
     }
   }

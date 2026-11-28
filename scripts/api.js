@@ -10,6 +10,7 @@ import { prompt, registerPromptHandler } from './core/prompt.js';
 import * as effects from './core/effects.js';
 import { applyCondition, removeCondition, conditionInstances } from './core/conditions.js';
 import { askCondition } from './apps/condition-dialog.js';
+import { enhancedBonus } from './features/conditions/enhanced.js';
 import { endScene, getPhaseInfo, ownTurnPosition } from './core/timing.js';
 import { compatReport } from './core/compat.js';
 import { PATHS, fixedMovementChanges, walkRateForSpeed } from './rules/paths.js';
@@ -65,7 +66,7 @@ export const api = {
   /** Actor data paths effects may target (see docs/spike-findings.md) and helpers built on them. */
   paths: { PATHS, fixedMovementChanges, walkRateForSpeed },
   /** Conditions: `applyCondition(actor, status, { rounds, untilEndOfNextTurn, data })`, `removeCondition`, the duration dialog and instance data. */
-  conditions: { apply: applyCondition, remove: removeCondition, instances: conditionInstances, ask: askCondition },
+  conditions: { apply: applyCondition, remove: removeCondition, instances: conditionInstances, ask: askCondition, enhancedBonus },
   /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
   handbookIds: HANDBOOK_IDS,
   matchFor,
