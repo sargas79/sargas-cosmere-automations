@@ -616,3 +616,22 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** Get 'Em Talking's "raise the stakes" and Sleuth's lie detection stay narrative; Gather Evidence needs a test that has targets (an action with a skill test, or a skill test with a target selected); Watchful Eye needs tokens on the scene to measure distance. The action ids are assumed to equal the talent ids: if a prompt never appears, check the action used has `system.id` `get-em-talking` or `close-the-case`.
 **Manual talents of this issue:** Baleful and Quick Analysis (README).
 **Result:** [ ] pass  [ ] fail
+
+## #31 Agent: Spy specialty
+
+**Needs:** a player-owned character `spy` at level 6 (tier 2) with Opportunist, Sure Outcome, Collected and Mighty, in a started combat, with 5 or more focus; an NPC `guard` to attack; a weapon on `spy` (Strike) and an unarmed attack.
+**Steps:**
+1. **Collected.** Note Cognitive and Spiritual defense, then add Collected: each rises by 2 (an effect "Collected: Cognitive and Spiritual defense"). Physical defense is unchanged. Remove the talent: the effect goes. If the Handbook item ships its own defense effect, no second one appears.
+2. **Mighty, hit.** Target `guard` and attack with the weapon (a 2-action attack makes the default easier to check). When it hits, a prompt card "Mighty" appears. Press *Apply*: a dialog asks for the number of actions used, starting from the action's cost (1 for a one-action attack). Enter 2: the damage card gains "+6" (1 + tier 2 = 3 per action), the total and the formula on the card update, a note says "Mighty: +6 damage added to this card", and the Apply damage buttons use the new total.
+3. **Mighty, no.** A miss, a graze-only result, an attack that is not a weapon or unarmed attack (a surge or ability attack) and a card without damage offer nothing. Each attack is offered once even with several targets, and a card that already carries Mighty is not offered again. Press *Skip* instead: nothing changes. Enter 0 in the dialog: nothing is added and a notice says so.
+4. **Mighty, crit and graze.** Apply a critical (the crit overlay) after Mighty: the extra damage is included once. The graze value on the card is not changed.
+5. **Sure Outcome button.** Roll a test as `spy` with the plot die until it shows a complication or a blank face. Next to **Reroll plot die (Opportunist)** there is **Sure Outcome (2 focus)**. With an opportunity face, or with less than 2 focus, it is not shown.
+6. **Sure Outcome.** Press it: a confirmation appears (Prompt mode). Confirm: focus drops by 2, the round use is spent (the reroll button is gone too), and the plot die is set: a complication becomes a blank 4, a blank becomes an opportunity. The card total follows and a note says so. Cancel the confirmation: nothing is spent.
+7. **Round.** In the next round both buttons are back on new rolls.
+8. **Auto.** Set *Sure Outcome* to **Auto**: no confirmation.
+
+**Expect:** Mighty adds (1 + tier) damage per action to the damage card once; Sure Outcome costs 2 focus and one Opportunist use and improves the plot die.
+**Check against the book:** the symbols of Sure Outcome did not survive in the text this was built from, so the module sets a complication to a 4 (blank) and a blank to an opportunity, never worse than before. If the printed talent differs, report it.
+**Known limits:** whether a weapon or unarmed attack was used is read from the item (a weapon item, or the basic unarmed attack and the Agent unarmed actions); the default action count is the action's cost.
+**Manual talents of this issue:** Cover Story, High Society Contacts, Mercurial Facade, Plausible Excuse (README). **Subtle Takedown** is manual: check in v13 that the Handbook action is set up as an Insight test against Cognitive defense; the on-hit effects are resolved at the table. (Its id is already in the module's list of Cognitive-defense talents, so the card's hit or miss is judged correctly.)
+**Result:** [ ] pass  [ ] fail

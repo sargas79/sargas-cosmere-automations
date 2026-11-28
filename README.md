@@ -28,6 +28,11 @@ handle them.
 
 - Baleful (Investigator): a social cost on resisting the character's influence, decided at the table.
 - Quick Analysis (Investigator): grants a restricted extra action, and action economy is not tracked.
+- Cover Story (Spy): a false identity and a cultural expertise, both character-building choices.
+- High Society Contacts (Spy): the expertise is a build choice and the paid bonus depends on the scene.
+- Mercurial Facade (Spy): a narrative disguise, with a consequence the GM decides.
+- Plausible Excuse (Spy): a narrative reaction when discovered.
+- Subtle Takedown (Spy): an Insight attack against Cognitive defense whose on-hit effects are resolved at the table.
 
 ## Requirements
 

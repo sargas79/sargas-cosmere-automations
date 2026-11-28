@@ -82,7 +82,10 @@
         "sleuths-instincts": "Sleuth's Instincts: advantage against targets whose motivation is known",
         "close-the-case": "Close the Case: advantage or disadvantage by known motivation",
         "gather-evidence": "Gather Evidence: Focused after a cognitive test succeeds",
-        "hardy": "Hardy: maximum health +1 per level"
+        "hardy": "Hardy: maximum health +1 per level",
+        "collected": "Collected: Cognitive and Spiritual defense +2",
+        "mighty": "Mighty: extra damage per action on a hit",
+        "sure-outcome": "Sure Outcome: spend focus to set the plot die"
       }
     },
     "Relay": {
@@ -343,6 +346,22 @@
       },
       "Hardy": {
         "EffectName": "Hardy: maximum health"
+      },
+      "Collected": {
+        "EffectName": "Collected: Cognitive and Spiritual defense"
+      },
+      "Mighty": {
+        "Label": "Mighty",
+        "Title": "Mighty: {name}",
+        "Summary": "The attack hit. Add extra damage to the damage card: (1 + tier {tier}) for each action the attack used.",
+        "DialogTitle": "Mighty",
+        "DialogLabel": "Actions used on this attack",
+        "NothingAdded": "{name}: no extra damage was added."
+      },
+      "SureOutcome": {
+        "Button": "Sure Outcome ({cost} focus)",
+        "Confirm": "Spend {cost} focus and your Opportunist to set the plot die to {face} instead of rerolling it?",
+        "NoFocus": "{name} needs {cost} focus for Sure Outcome."
       }
     }
   }
