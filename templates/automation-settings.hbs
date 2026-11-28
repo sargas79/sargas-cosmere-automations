@@ -1,0 +1,41 @@
+<section class="sargas-ca-settings-body">
+  <p class="notes">{{localize "SARGAS_CA.Settings.Menu.Intro"}}</p>
+
+  {{#if empty}}
+    <p class="sargas-ca-empty">{{localize "SARGAS_CA.Settings.Menu.Empty"}}</p>
+  {{/if}}
+
+  <div class="sargas-ca-groups">
+    {{#each groups}}
+      <fieldset class="sargas-ca-group" data-group="{{id}}">
+        <legend>{{label}}</legend>
+        {{#each features}}
+          <div class="sargas-ca-row{{#if skippedBy}} is-skipped{{/if}}">
+            <label class="sargas-ca-row-label" for="sargas-ca-mode-{{id}}">{{label}}</label>
+            {{#if skippedBy}}
+              <span class="sargas-ca-tag" title="{{localize 'SARGAS_CA.Settings.Menu.SkippedHint'}}">{{localize "SARGAS_CA.Settings.Menu.SkippedBy"}} {{skippedBy}}</span>
+            {{else if isDefault}}
+              <span class="sargas-ca-tag is-default">{{localize "SARGAS_CA.Settings.Menu.Default"}}</span>
+            {{else}}
+              <span class="sargas-ca-tag">{{localize "SARGAS_CA.Settings.Menu.DefaultWas"}} {{defaultLabel}}</span>
+            {{/if}}
+            <select id="sargas-ca-mode-{{id}}" data-feature="{{id}}">
+              {{#each options}}
+                <option value="{{value}}" {{#if selected}}selected{{/if}}>{{label}}</option>
+              {{/each}}
+            </select>
+          </div>
+        {{/each}}
+      </fieldset>
+    {{/each}}
+  </div>
+
+  <footer class="sargas-ca-footer form-footer">
+    <button type="button" data-action="reset">
+      <i class="fa-solid fa-rotate-left"></i> {{localize "SARGAS_CA.Settings.Menu.Reset"}}
+    </button>
+    <button type="submit">
+      <i class="fa-solid fa-floppy-disk"></i> {{localize "SARGAS_CA.Settings.Menu.Save"}}
+    </button>
+  </footer>
+</section>

@@ -1,5 +1,44 @@
 {
   "SARGAS_CA": {
-    "Title": "Sargas Cosmere Automations"
+    "Title": "Sargas Cosmere Automations",
+    "Mode": {
+      "auto": "Auto",
+      "prompt": "Prompt",
+      "off": "Off"
+    },
+    "Groups": {
+      "conditions": "Conditions",
+      "stances": "Stances",
+      "recover": "Recover",
+      "talents": "Talents",
+      "surges": "Surges",
+      "dev": "Developer samples"
+    },
+    "Settings": {
+      "PromptsToGM": {
+        "Name": "Send all prompts to the GM",
+        "Hint": "Prompt cards normally go to the player who owns the character. Turn this on to send every prompt to the GM instead."
+      },
+      "DevFeatures": {
+        "Name": "Enable developer sample features",
+        "Hint": "Registers harmless sample automations for testing the module itself. Needs a reload."
+      },
+      "Menu": {
+        "Name": "Automation settings",
+        "Label": "Automation settings",
+        "Hint": "Choose Auto, Prompt or Off for every automation.",
+        "Title": "Automation settings",
+        "Intro": "Auto applies an automation at once. Prompt asks first with a chat card. Off turns it off. Changes apply without a reload.",
+        "Empty": "No automations are installed yet.",
+        "Default": "default",
+        "DefaultWas": "default:",
+        "SkippedBy": "handled by",
+        "SkippedHint": "Another module already does this, so the automation is skipped while that module is active.",
+        "Reset": "Reset to defaults",
+        "Save": "Save",
+        "Saved": "Automation settings saved.",
+        "WasReset": "Automation settings reset to their defaults."
+      }
+    }
   }
 }

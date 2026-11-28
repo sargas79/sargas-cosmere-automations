@@ -1,1 +1,50 @@
 /* Sargas Cosmere Automations. Every selector is namespaced with .sargas-ca. */
+
+/* Automation settings menu */
+.sargas-ca-settings .sargas-ca-groups {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-height: 60vh;
+  overflow-y: auto;
+  padding-right: 0.25rem;
+}
+
+.sargas-ca-settings .sargas-ca-group {
+  margin: 0;
+  padding: 0.25rem 0.75rem 0.5rem;
+}
+
+.sargas-ca-settings .sargas-ca-row {
+  display: grid;
+  grid-template-columns: 1fr auto 7rem;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.2rem 0;
+}
+
+.sargas-ca-settings .sargas-ca-row.is-skipped .sargas-ca-row-label {
+  opacity: 0.6;
+}
+
+.sargas-ca-settings .sargas-ca-tag {
+  font-size: var(--font-size-12, 12px);
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
+.sargas-ca-settings .sargas-ca-tag.is-default {
+  opacity: 0.45;
+}
+
+.sargas-ca-settings .sargas-ca-empty {
+  text-align: center;
+  opacity: 0.7;
+}
+
+.sargas-ca-settings .sargas-ca-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}

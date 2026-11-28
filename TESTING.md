@@ -55,3 +55,24 @@ Copy this for each issue.
 
 **Expect:** the release `module.json` shows `"version": "0.0.1-test.1"` and the matching `download` URL; Foundry installs it.
 **Result:** [ ] pass  [ ] fail
+
+## #3 Settings and the Automation settings menu
+
+**Needs:** GM account. The module has no features yet, so register three throwaway ones in the console first:
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+api.addFeature({ id: 'dev.sample-a', group: 'conditions', defaultMode: 'prompt' });
+api.addFeature({ id: 'dev.sample-b', group: 'stances', defaultMode: 'auto', skipIf: ['sargas-cosmere-infusion'] });
+```
+**Steps:**
+1. *Game Settings > Configure Settings > Sargas Cosmere Automations*. There is a *Send all prompts to the GM* switch (off by default) and an *Automation settings* button.
+2. Click *Automation settings*. Rows appear grouped under *Conditions* and *Stances*, each with an Auto / Prompt / Off selector and a "default" tag.
+3. Change `dev.sample-a` to *Off*, press *Save*, then run `api.getMode('dev.sample-a')`.
+4. Reopen the menu: the row shows *Off* and a "default: Prompt" tag. Press *Reset to defaults*: the row goes back to *Prompt*.
+5. Register a third feature while the menu is closed, `api.addFeature({ id: 'dev.sample-c', group: 'conditions' })`, and reopen: it appears without a reload.
+6. Listen for changes: `Hooks.on('sargas-cosmere-automations.modeChanged', (id, to, from) => console.log(id, from, '->', to))`, then change a mode in the menu.
+7. If you have `sargas-cosmere-infusion` enabled, the `dev.sample-b` row shows "handled by" with that module's title.
+8. Log in as a player: the *Automation settings* button must not be visible.
+
+**Expect:** step 3 prints `off`; the choice survives a page reload; step 6 logs `dev.sample-a prompt -> off` on every connected client; no console errors.
+**Result:** [ ] pass  [ ] fail
