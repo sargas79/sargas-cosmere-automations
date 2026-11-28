@@ -18,6 +18,7 @@
  */
 import { MODULE_ID, SYSTEM_HOOKS } from '../constants.js';
 import { bonusPart, combineModifiers } from '../rules/roll-mods.js';
+import { floorAtZero } from '../rules/condition-rolls.js';
 import { registry } from './registry.js';
 import { localizeOr } from './env.js';
 import { error } from './log.js';
@@ -158,6 +159,20 @@ function onAttackConfiguration(options, item) {
   }
 }
 
+/**
+ * `cosmere-rpg.<skill|item|attack>Roll`, after the roll was evaluated: a test result never drops below 0, so a penalty
+ * that would push the total under 0 stops at 0. Only rolls this module modified are touched.
+ * @param {any} roll
+ */
+function onRoll(roll) {
+  try {
+    if (!roll?.options?.[MODULE_ID]?.applied || !roll._evaluated) return;
+    if (typeof roll.total === 'number' && roll.total < 0) roll._total = floorAtZero(roll.total);
+  } catch (err) {
+    error('Could not floor a roll result at 0', err);
+  }
+}
+
 /* --- Notes --- */
 
 /** @param {import('../rules/roll-mods.js').Effect} effect */
@@ -242,9 +257,10 @@ function onRenderChat(message, html) {
 export function initRollMods() {
   for (const hook of [SYSTEM_HOOKS.preSkillRoll, SYSTEM_HOOKS.preItemRoll, SYSTEM_HOOKS.preAttackRoll]) Hooks.on(hook, onPreRoll);
   Hooks.on(SYSTEM_HOOKS.preAttackRollConfiguration, onAttackConfiguration);
+  for (const hook of [SYSTEM_HOOKS.skillRoll, SYSTEM_HOOKS.itemRoll, SYSTEM_HOOKS.attackRoll]) Hooks.on(hook, onRoll);
   Hooks.on('renderApplicationV2', onRenderDialog);
   Hooks.on('renderChatMessageHTML', onRenderChat);
 }
 
 /** Exposed for tests only. */
-export const _testing = { onPreRoll, onAttackConfiguration, onRenderDialog, onRenderChat };
+export const _testing = { onRoll, onPreRoll, onAttackConfiguration, onRenderDialog, onRenderChat };

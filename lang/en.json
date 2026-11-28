@@ -49,7 +49,8 @@
         "determined": "Determined: add an Opportunity to a failed test",
         "disoriented": "Disoriented: Perception disadvantage",
         "empowered": "Empowered: advantage, Investiture refill, ends with the scene",
-        "enhanced": "Enhanced: attribute bonus"
+        "enhanced": "Enhanced: attribute bonus",
+        "exhausted": "Exhausted: penalty on tests, eased by long rests"
       }
     },
     "Relay": {
@@ -150,6 +151,11 @@
       },
       "Enhanced": {
         "EffectName": "Enhanced [{bonus} {attribute}]"
+      },
+      "Exhausted": {
+        "RollLabel": "Exhausted",
+        "RestTitle": "Exhausted: {name}",
+        "RestSummary": "A long rest reduces the Exhausted penalty by 1."
       }
     }
   }

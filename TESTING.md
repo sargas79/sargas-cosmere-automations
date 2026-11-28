@@ -401,3 +401,22 @@ await api.conditions.apply(actor, 'enhanced', { data: { attribute: 'spd', bonus:
 
 **Expect:** as described, defenses and maxima never change.
 **Result:** [ ] pass  [ ] fail
+
+## #17 Exhausted
+
+**Needs:** a test character.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const actor = canvas.tokens.controlled[0].actor;
+await api.conditions.apply(actor, 'exhausted', { data: { penalty: 2 } });
+await api.conditions.apply(actor, 'exhausted', { data: { penalty: 1 } });
+```
+**Steps:**
+1. The token shows Exhausted with 3 stacks (`api.effects.getStatusStacks(actor, 'exhausted')` is 3).
+2. Roll any skill test: the formula has `- 3` and the note says "Modified by: Exhausted (-3)". Do it with the dialog and with the skip-dialog key; also an attack.
+3. To see the floor: lower the actor's skill so a roll can total under 0 (or apply 10 stacks and roll a low die): the card total shown by the chat roll never goes below 0. (The per-die breakdown in the card may still show the unfloored number; report if the headline total is negative.)
+4. Rest: use the sheet's long rest. An "Applied automatically" card appears and the stacks drop to 2; rest again to 1, and again: the status is removed at 0. Short rest does nothing.
+5. Press Undo on the rest card: the stack comes back.
+
+**Expect:** exactly as described.
+**Result:** [ ] pass  [ ] fail

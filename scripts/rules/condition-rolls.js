@@ -22,3 +22,28 @@ export function disorientedMod({ skillId }, label) {
 export function isReaction(item) {
   return item?.system?.activation?.cost?.type === 'rea';
 }
+
+/**
+ * Total stacks over a set of status effects (a missing count means 1, as in the system).
+ * @param {Iterable<any>} effects
+ */
+export function totalStacks(effects) {
+  let total = 0;
+  for (const effect of effects) total += Math.max(1, Math.trunc(effect?.system?.stacks ?? 1));
+  return total;
+}
+
+/**
+ * Exhausted (Handbook p. 294): a penalty equal to the stacks on every test.
+ * @param {number} stacks
+ * @param {string} label
+ */
+export function exhaustedMod(stacks, label) {
+  return stacks > 0 ? { bonus: -stacks, label } : null;
+}
+
+/**
+ * The result of a test never drops below 0, whatever the penalty.
+ * @param {number} total
+ */
+export const floorAtZero = (total) => Math.max(0, total);
