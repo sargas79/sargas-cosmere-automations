@@ -290,3 +290,16 @@ api.addFeature({ id: 'dev.prone-watch', group: 'dev', defaultMode: 'auto', match
 
 **Expect:** the feature reacts only while the status is present, and stops at once when it is removed.
 **Result:** [ ] pass  [ ] fail
+
+## #95 Handbook item ids and the ID check
+
+**Needs:** GM account; the Stormlight Handbook module installed and enabled (and once without it).
+**Steps:**
+1. *Game Settings > Sargas Cosmere Automations > Automation settings*: press **Check Handbook IDs**.
+2. Read the dialog: counts, ids not found (with a suggested id), ids that match several items, items that already carry effects, and the list of unverified ids. Press **Copy as JSON** and paste it somewhere.
+3. Run `await game.modules.get('sargas-cosmere-automations').api.checkHandbookIds()` in the console: the same report as an object.
+4. Disable the Handbook module, reload, press the button again.
+5. Optional: `api.matchFor('talent.grv.flying-ace')` returns `{ type: 'talent', id: 'flying-ace', power: 'grv' }`.
+
+**Expect:** the verified ids (for example `vigilant-stance`, `flying-ace` with power `grv`, `binding-strike` with `adh`, `distant-abrasion`) are found; any "not found" line names the feature key to fix in `scripts/data/handbook-ids.js`; step 4 shows the warning that the Handbook module is missing instead of a dialog. Please paste the JSON into an issue so the unverified ids can be corrected.
+**Result:** [ ] pass  [ ] fail

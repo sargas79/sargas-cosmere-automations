@@ -14,6 +14,8 @@ import { PATHS, fixedMovementChanges, walkRateForSpeed } from './rules/paths.js'
 import { PHASES, phaseOf } from './rules/phase.js';
 import { expiryAfter, expiryAtNextTurnEnd, hasExpired } from './rules/duration.js';
 import * as effectChanges from './rules/effect-changes.js';
+import { checkHandbookIds, showHandbookCheck } from './core/handbook-check.js';
+import { HANDBOOK_IDS, matchFor } from './data/handbook-ids.js';
 import { getMode, getModeMap, resetModes, setMode, setModes } from './core/modes.js';
 
 export const api = {
@@ -60,6 +62,11 @@ export const api = {
   compat: { report: compatReport },
   /** Actor data paths effects may target (see docs/spike-findings.md) and helpers built on them. */
   paths: { PATHS, fixedMovementChanges, walkRateForSpeed },
+  /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
+  handbookIds: HANDBOOK_IDS,
+  matchFor,
+  checkHandbookIds,
+  showHandbookCheck,
   /** Automation modes. */
   getMode,
   getModeMap,

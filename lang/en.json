@@ -80,6 +80,19 @@
       "SystemNewer": "Sargas Cosmere Automations is written for Cosmere RPG {supported}. This world runs {version}, which is newer and has not been checked, so some automations may not work.",
       "SystemUnknown": "Sargas Cosmere Automations could not read the Cosmere RPG version. It is written for {supported}.",
       "NoHandbook": "The Stormlight Handbook module is not installed or not enabled. Automations for its talents, surges and paths have nothing to match until it is."
+    },
+    "IdCheck": {
+      "Button": "Check Handbook IDs",
+      "Title": "Handbook ID check",
+      "NoHandbook": "The Stormlight Handbook module is not installed or not enabled, so there is nothing to check against.",
+      "Summary": "{found} of {checked} ids were found in the Handbook compendia.",
+      "Missing": "Not found in any pack",
+      "Ambiguous": "Match several items (add a power)",
+      "WithEffects": "Items that already carry effects",
+      "Unverified": "Ids without a real source yet",
+      "Copy": "Copy as JSON",
+      "Copied": "Report copied to the clipboard.",
+      "Close": "Close"
     }
   }
 }
