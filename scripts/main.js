@@ -12,6 +12,8 @@ import { initPrompt, prompt } from './core/prompt.js';
 import { initEffects } from './core/effects.js';
 import { initTiming } from './core/timing.js';
 import { initRollMods } from './core/roll-mods.js';
+import { initStatusSync } from './core/status-sync.js';
+import { initConditionDialog } from './apps/condition-dialog.js';
 import { checkCompat } from './core/compat.js';
 import { DEV_FEATURES, FEATURES } from './features/index.js';
 import { error, log } from './core/log.js';
@@ -23,6 +25,8 @@ Hooks.once('init', () => {
   initEffects();
   initTiming();
   initRollMods();
+  initStatusSync();
+  initConditionDialog();
   const mod = game.modules.get(MODULE_ID);
   if (mod) mod.api = api;
 });

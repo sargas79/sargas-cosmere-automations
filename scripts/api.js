@@ -8,11 +8,13 @@ import { findItem, findItems, findStatusEffects, findMatched, actorHasMatch } fr
 import { run as relayRun, operationNames } from './core/relay.js';
 import { prompt, registerPromptHandler } from './core/prompt.js';
 import * as effects from './core/effects.js';
-import { endScene } from './core/timing.js';
+import { applyCondition, removeCondition, conditionInstances } from './core/conditions.js';
+import { askCondition } from './apps/condition-dialog.js';
+import { endScene, getPhaseInfo, ownTurnPosition } from './core/timing.js';
 import { compatReport } from './core/compat.js';
 import { PATHS, fixedMovementChanges, walkRateForSpeed } from './rules/paths.js';
 import { PHASES, phaseOf } from './rules/phase.js';
-import { expiryAfter, expiryAtNextTurnEnd, hasExpired } from './rules/duration.js';
+import { expiryAfter, expiryAtNextTurnEnd, expiryAtNextTurnStart, hasExpired } from './rules/duration.js';
 import * as effectChanges from './rules/effect-changes.js';
 import { checkHandbookIds, showHandbookCheck } from './core/handbook-check.js';
 import { HANDBOOK_IDS, matchFor } from './data/handbook-ids.js';
@@ -57,11 +59,13 @@ export const api = {
    * Timing. Hooks (fired once, on the active GM client): sargas-cosmere-automations.turnStart / turnEnd / phaseStart /
    * roundStart / sceneEnd. `timing.endScene()` is what the "End scene" scene-control button calls.
    */
-  timing: { endScene, PHASES, phaseOf, expiryAfter, expiryAtNextTurnEnd, hasExpired },
+  timing: { endScene, getPhaseInfo, ownTurnPosition, PHASES, phaseOf, expiryAfter, expiryAtNextTurnEnd, expiryAtNextTurnStart, hasExpired },
   /** Environment facts: `compat.report()` has the Foundry, system, Handbook and infusion module state. */
   compat: { report: compatReport },
   /** Actor data paths effects may target (see docs/spike-findings.md) and helpers built on them. */
   paths: { PATHS, fixedMovementChanges, walkRateForSpeed },
+  /** Conditions: `applyCondition(actor, status, { rounds, untilEndOfNextTurn, data })`, `removeCondition`, the duration dialog and instance data. */
+  conditions: { apply: applyCondition, remove: removeCondition, instances: conditionInstances, ask: askCondition },
   /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
   handbookIds: HANDBOOK_IDS,
   matchFor,

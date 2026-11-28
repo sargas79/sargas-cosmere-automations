@@ -93,6 +93,34 @@
       "Copy": "Copy as JSON",
       "Copied": "Report copied to the clipboard.",
       "Close": "Close"
+    },
+    "Phase": {
+      "fastPC": "fast PC phase",
+      "fastNPC": "fast NPC phase",
+      "slowPC": "slow PC phase",
+      "slowNPC": "slow NPC phase"
+    },
+    "Conditions": {
+      "Until": "until round {round}, {phase}",
+      "NoCombat": "No combat is running, so the duration cannot be tracked. The condition was applied without an end.",
+      "Dialog": {
+        "Title": "{name}: {actor}",
+        "Apply": "Apply",
+        "Rounds": "Rounds (blank: until removed)",
+        "UntilTurnEnd": "Until the end of their next turn",
+        "Formula": "Damage formula",
+        "DamageType": "Damage type",
+        "Attribute": "Attribute",
+        "Bonus": "Bonus",
+        "Penalty": "Penalty"
+      },
+      "Errors": {
+        "BadRounds": "Rounds must be a whole number.",
+        "BadFormula": "That damage formula is not usable.",
+        "BadDamageType": "Pick a damage type.",
+        "BadEnhanced": "Pick an attribute and a bonus other than 0.",
+        "BadPenalty": "The penalty must be 1 or more."
+      }
     }
   }
 }

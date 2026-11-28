@@ -232,7 +232,7 @@ export function createRegistry(deps = {}) {
      * Calls a descriptor function (such as `rollMods`) on every active feature that applies to the actor, and
      * returns what each one returned as a flat list. Modes `auto` and `prompt` both count; `off` and skipped
      * features do not. A feature that throws is logged and contributes nothing.
-     * @param {'rollMods' | 'targetRollMods'} prop
+     * @param {'rollMods' | 'targetRollMods' | 'consumptionMods'} prop
      * @param {any} actor
      * @param {Record<string, any>} [extra] Added to the context the function receives.
      * @returns {Array<{ feature: import('./feature-store.js').Feature, modifier: any }>}
@@ -256,6 +256,33 @@ export function createRegistry(deps = {}) {
         for (const modifier of Array.isArray(result) ? result : [result]) collected.push({ feature, modifier });
       }
       return collected;
+    },
+    /**
+     * The managed effects every feature with `effects` wants on this actor right now. A feature that is off, skipped
+     * or does not match the actor wants none (so its leftovers get removed).
+     * @param {any} actor
+     * @returns {Array<{ feature: import('./feature-store.js').Feature, specs: any[] }>}
+     */
+    effectsFor(actor) {
+      /** @type {Array<{ feature: import('./feature-store.js').Feature, specs: any[] }>} */
+      const out = [];
+      for (const feature of listFeatures()) {
+        if (feature.effects === undefined) continue;
+        /** @type {any[]} */
+        let specs = [];
+        if (actor && isActive(feature) && actorHasMatch(actor, feature.match)) {
+          const ctx = { feature, hookKey: 'effects', mode: modeOf(feature.id), actor, matched: findMatched(actor, feature.match) };
+          try {
+            bindContext(ctx);
+            const result = typeof feature.effects === 'function' ? safeCall(feature, 'effects', feature.effects, [ctx]) : feature.effects;
+            specs = result ? (Array.isArray(result) ? result : [result]) : [];
+          } catch (err) {
+            onError(`Feature "${feature.id}" effects failed`, err);
+          }
+        }
+        out.push({ feature, specs });
+      }
+      return out;
     },
     /** Sets the function that adds helpers to every handler context. @param {(ctx: any) => void} fn */
     setContextBinder(fn) {

@@ -18,7 +18,7 @@
  * without a combat).
  */
 import { FLAGS, MODULE_HOOKS, MODULE_ID, SYSTEM_ID } from '../constants.js';
-import { initialState, reduce } from '../rules/turn-tracker.js';
+import { currentPhase, initialState, reduce } from '../rules/turn-tracker.js';
 import { activationFromChanges, phaseOf, phasesOfCombatant, speedOfActivation } from '../rules/phase.js';
 import { isActiveGM } from './env.js';
 import { error, warn } from './log.js';
@@ -39,6 +39,30 @@ function stateOf(combat) {
     trackers.set(combat.id, state);
   }
   return state;
+}
+
+/**
+ * Round and phase a combat is in now, for effects that note where they begin.
+ * @param {any} combat
+ */
+export function getPhaseInfo(combat) {
+  const { phase } = currentPhase(stateOf(combat));
+  return { round: combat.round ?? stateOf(combat).round ?? 1, phase };
+}
+
+/**
+ * Where an actor's own turn stands in the current round: `before` it acted, or `after` (also while it is acting).
+ * @param {any} combat
+ * @param {any} actor
+ * @returns {'before' | 'during' | 'after'}
+ */
+export function ownTurnPosition(combat, actor) {
+  const combatant = Array.from(combat?.combatants ?? []).find((/** @type {any} */ c) => c.actor === actor || c.actor?.uuid === actor?.uuid);
+  if (!combatant) return 'before';
+  const open = stateOf(combat).open;
+  if (open?.combatantId === /** @type {any} */ (combatant).id) return 'during';
+  const c = /** @type {any} */ (combatant);
+  return c.activated || c.bossFastActivated ? 'after' : 'before';
 }
 
 /** Unique actors of a combat's combatants. @param {any} combat */

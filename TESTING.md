@@ -303,3 +303,22 @@ api.addFeature({ id: 'dev.prone-watch', group: 'dev', defaultMode: 'auto', match
 
 **Expect:** the verified ids (for example `vigilant-stance`, `flying-ace` with power `grv`, `binding-strike` with `adh`, `distant-abrasion`) are found; any "not found" line names the feature key to fix in `scripts/data/handbook-ids.js`; step 4 shows the warning that the Handbook module is missing instead of a dialog. Please paste the JSON into an issue so the unverified ids can be corrected.
 **Result:** [ ] pass  [ ] fail
+
+## #11 Condition durations
+
+**Needs:** GM account, a started combat with a PC (`pc`) and an adversary (`npc`), both with tokens.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const npc = canvas.tokens.placeables.find(t => t.name === 'Your Adversary').actor;
+```
+**Steps:**
+1. Activate the adversary (fast) in the tracker so the fast NPC phase is current. Run `await api.conditions.apply(npc, 'prone', { rounds: 1 })`. The effect is named "Prone (until round N+1, fast NPC phase)".
+2. Press *Next Round*, activate the fast PC, then the fast adversary again: the Prone effect disappears at the start of the fast NPC phase (as the adversary's turn starts), not earlier.
+3. Shift-click a status icon (for example Stunned) in the token HUD: a small dialog opens (the normal click still toggles). Enter 2 rounds, press Apply: the effect shows the end round.
+4. Shift-click Afflicted: the dialog also asks for a damage formula and type; the effect name shows `[1d4 vital]`. Shift-click Enhanced: attribute and bonus fields. Shift-click Exhausted: a penalty field.
+5. `await api.conditions.apply(npc, 'surprised', { untilEndOfNextTurn: true })` while it is not the adversary's turn: it disappears when the adversary's next turn ends.
+6. `await api.conditions.remove(npc, 'prone')` removes every Prone effect.
+7. With no combat running, apply a condition with `rounds: 1`: a warning says the duration cannot be tracked and the condition has no end.
+
+**Expect:** as described, no console errors. If Shift-click does nothing, report the HUD markup: `document.querySelector('#token-hud [data-status-id]')?.outerHTML`.
+**Result:** [ ] pass  [ ] fail

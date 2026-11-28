@@ -6,6 +6,7 @@
  * - `phase`: counts rounds by phase. An effect applied during a phase lasts until that same phase starts again
  *   N rounds later (N = 1 means the same phase next round).
  * - `turnEnd`: lasts until the end of the affected character's next turn, fast or slow.
+ * - `turnStart`: lasts until the start of the affected character's next turn.
  *
  * An expiry is stored with the effect; `hasExpired` answers whether a timing event (a phase starting, or a turn
  * ending) makes it run out.
@@ -16,8 +17,9 @@ import { phaseIndex } from './phase.js';
  * @typedef {import('./phase.js').Phase} Phase
  * @typedef {{ kind?: 'phase', round: number, phase: Phase }} PhaseExpiry
  * @typedef {{ kind: 'turnEnd', round: number }} TurnEndExpiry
- * @typedef {PhaseExpiry | TurnEndExpiry} Expiry
- * @typedef {{ type: 'phaseStart', round: number, phase: Phase } | { type: 'turnEnd', round: number }} TimingEvent
+ * @typedef {{ kind: 'turnStart', round: number }} TurnStartExpiry
+ * @typedef {PhaseExpiry | TurnEndExpiry | TurnStartExpiry} Expiry
+ * @typedef {{ type: 'phaseStart', round: number, phase: Phase } | { type: 'turnEnd', round: number } | { type: 'turnStart', round: number }} TimingEvent
  */
 
 /**
@@ -45,6 +47,15 @@ export function expiryAtNextTurnEnd({ round, ownTurn }) {
 }
 
 /**
+ * Expiry for "until the start of your next turn". Same reading of `ownTurn` as `expiryAtNextTurnEnd`.
+ * @param {{ round: number, ownTurn: 'before' | 'during' | 'after' }} start
+ * @returns {TurnStartExpiry}
+ */
+export function expiryAtNextTurnStart({ round, ownTurn }) {
+  return { kind: 'turnStart', round: ownTurn === 'before' ? round : round + 1 };
+}
+
+/**
  * Does this timing event end the effect?
  * Phase expiry reacts to `phaseStart` events; turn-end expiry to `turnEnd` events of the affected character
  * (the caller passes only that character's turn ends).
@@ -53,6 +64,9 @@ export function expiryAtNextTurnEnd({ round, ownTurn }) {
  */
 export function hasExpired(expiry, event) {
   if (!expiry) return false;
+  if (expiry.kind === 'turnStart') {
+    return event.type === 'turnStart' && event.round >= expiry.round;
+  }
   if (expiry.kind === 'turnEnd') {
     return event.type === 'turnEnd' && event.round >= expiry.round;
   }

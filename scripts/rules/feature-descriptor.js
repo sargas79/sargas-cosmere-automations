@@ -25,7 +25,10 @@
  * @property {Record<string, Function>} [hooks] Handlers keyed by hook key (see core/registry.js).
  * @property {Function} [rollMods] `(ctx) => modifier | modifier[]` for the roller.
  * @property {Function} [targetRollMods] `(ctx) => modifier | modifier[]` when this actor is the target of an attack.
- * @property {Array<unknown>} [effects] Managed effect definitions, used by features that need them.
+ * @property {Array<unknown> | Function} [effects] Managed effects that exist while the feature applies to an actor: a list of
+ *   effect specs, or `(ctx) => spec | spec[]` (`key`, `name`, `changes`, `statuses`, `data`; `feature` and `origin` are filled in).
+ *   core/status-sync.js keeps them in step with the actor and removes them when the feature stops applying.
+ * @property {Function} [consumptionMods] `(ctx) => { resource, delta, label? } | Array` changing what an item use costs in the consume dialog.
  */
 
 const MODES = ['auto', 'prompt', 'off'];
@@ -98,7 +101,8 @@ export function validateDescriptor(descriptor, options = {}) {
       }
     }
   }
-  for (const key of ['rollMods', 'targetRollMods']) {
+  if (d.effects !== undefined && typeof d.effects !== 'function' && !Array.isArray(d.effects)) errors.push('effects must be a list or a function');
+  for (const key of ['rollMods', 'targetRollMods', 'consumptionMods']) {
     if (d[key] !== undefined && typeof d[key] !== 'function') errors.push(`${key} must be a function`);
   }
   return errors;
