@@ -8,7 +8,7 @@
  *   rest of the scene (an actor marker, core/markers.js).
  * - Sleuth's Instincts: advantage on cognitive tests against targets whose motivation is known.
  * - Close the Case: advantage (or disadvantage, when the motivation is not known) on its Deduction test.
- * - Gather Evidence: after a cognitive test against another character succeeds, offers Focused until the end of the
+ * - Gather Evidence: after a cognitive test against another character succeeds, offers Focused through the
  *   character's next turn.
  *
  * Talents that need no code (Baleful, Quick Analysis) are listed in the README. Hardy is in hardy.js.
