@@ -9,6 +9,7 @@ import { snapshotModes } from './core/modes.js';
 import { registry } from './core/registry.js';
 import { initRelay } from './core/relay.js';
 import { initPrompt, prompt } from './core/prompt.js';
+import { initEffects } from './core/effects.js';
 import { DEV_FEATURES, FEATURES } from './features/index.js';
 import { error, log } from './core/log.js';
 
@@ -16,6 +17,7 @@ Hooks.once('init', () => {
   registerSettings();
   initRelay();
   initPrompt();
+  initEffects();
   const mod = game.modules.get(MODULE_ID);
   if (mod) mod.api = api;
 });

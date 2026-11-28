@@ -7,6 +7,8 @@ import { registry } from './core/registry.js';
 import { findItem, findItems, actorHasMatch } from './core/match.js';
 import { run as relayRun, operationNames } from './core/relay.js';
 import { prompt, registerPromptHandler } from './core/prompt.js';
+import * as effects from './core/effects.js';
+import * as effectChanges from './rules/effect-changes.js';
 import { getMode, getModeMap, resetModes, setMode, setModes } from './core/modes.js';
 
 export const api = {
@@ -21,6 +23,29 @@ export const api = {
   /** Prompt cards: `prompt({ actor, featureId, title, summary, apply, undo })` and named handlers for cross-client cards. */
   prompt,
   registerPromptHandler,
+  /**
+   * Managed effects: `effects.apply(actor, { feature, origin, key, name, changes })` is idempotent; `effects.remove`,
+   * `effects.find`, stack helpers, and `effects.changes.add(path, n)` style change builders.
+   */
+  effects: {
+    apply: effects.applyEffect,
+    remove: effects.removeEffects,
+    find: effects.findEffects,
+    adjustStacks: effects.adjustStacks,
+    setStacks: effects.setStacks,
+    getStatusStacks: effects.getStatusStacks,
+    adjustStatusStacks: effects.adjustStatusStacks,
+    removeFeature: effects.removeFeatureEffects,
+    changes: {
+      MODES: effectChanges.CHANGE_MODES,
+      change: effectChanges.change,
+      add: effectChanges.add,
+      override: effectChanges.override,
+      multiply: effectChanges.multiply,
+      upgrade: effectChanges.upgrade,
+      downgrade: effectChanges.downgrade,
+    },
+  },
   /** Automation modes. */
   getMode,
   getModeMap,

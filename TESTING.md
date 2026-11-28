@@ -149,3 +149,28 @@ The sample feature `dev.sample` defaults to *Prompt*; its card says "Dev sample"
 
 **Expect:** each step behaves as described; state survives the reload; step 7 shows the card only to its recipient; step 11 applies exactly once (one notification).
 **Result:** [ ] pass  [ ] fail
+
+## #7 Managed active effects helper
+
+**Needs:** GM account, a test character (`actor` below) and, for step 8, a player account and an adversary the player does not own.
+The effect is attached to the feature id `dev.sample`, so enable *developer sample features* (see #4) so that switching that
+feature off in the menu triggers the clean-up.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const fx = api.effects;
+const actor = canvas.tokens.controlled[0].actor;
+const spec = { feature: 'dev.sample', origin: 'manual-test', key: 'demo', name: 'Managed demo',
+               changes: [fx.changes.add('system.attributes.str.bonus', 2)] };
+```
+**Steps:**
+1. `await fx.apply(actor, spec)`: it returns `{ action: 'created', ... }`. Open the actor's effects tab: one effect "Managed demo" appears and Strength shows +2 in the tests (roll Strength-based skill and read the formula).
+2. Run `await fx.apply(actor, spec)` again: `{ action: 'unchanged' }` and still one effect. Also try `await Promise.all([fx.apply(actor, spec), fx.apply(actor, spec)])`: still one effect.
+3. Change it: `await fx.apply(actor, { ...spec, changes: [fx.changes.add('system.attributes.str.bonus', 3)] })`: `{ action: 'updated' }`, still one effect, now +3.
+4. Look at the data: `fx.find(actor, { feature: 'dev.sample' })[0].flags['sargas-cosmere-automations'].effect` shows `{ feature, origin, key, ... }`.
+5. Stacks on a managed effect: `const st = { feature: 'dev.sample', origin: 'manual-test', key: 'stacky', name: 'Stacky', changes: [fx.changes.add('system.deflect.bonus', 1)] }`, then `await fx.adjustStacks(actor, st, 1)`, `await fx.adjustStacks(actor, st, 2)`. The effect's `system.stacks` is 3 and Deflect is +3 (the system multiplies the change by the stacks). `await fx.adjustStacks(actor, st, -3)` removes it.
+6. Stacks on a system status: `await fx.adjustStatusStacks(actor, 'exhausted', 2)` gives Exhausted with 2 stacks (the token icon shows it); `await fx.adjustStatusStacks(actor, 'exhausted', -2)` removes it. `await fx.adjustStatusStacks(actor, 'prone', 2)` fails with `error: 'not-stackable'`.
+7. Off switch: make sure the demo effect from step 3 exists, then in *Automation settings* set `dev.sample` to *Off* and save: within a moment the demo effect (and the Stacky one, if left) disappears from the actor; effects without the module's marker (for example a normal status) stay.
+8. As a player, on an adversary you do not own: `await game.modules.get('sargas-cosmere-automations').api.effects.apply(game.actors.getName('Adversary'), { feature: 'dev.sample', origin: 'player-test', name: 'From player', changes: [] })`. The effect appears on the adversary (created on the GM client through the relay).
+
+**Expect:** exactly as described; no console errors; `npm test` covers the change-building and stacking maths.
+**Result:** [ ] pass  [ ] fail
