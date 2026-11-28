@@ -72,6 +72,12 @@ export const HOOK_ADAPTERS = {
     pre: false,
     subjects: ([combat, options]) => combatActors(combat).map((actor) => ({ actor, combat, ...options })),
   },
+  // A combatant is about to change (for example its turn speed): (combatant, changes, options, userId)
+  preUpdateCombatant: {
+    event: 'preUpdateCombatant',
+    pre: true,
+    subjects: ([combatant, changes, options, userId]) => [{ actor: combatant?.actor, combatant, changes, options, userId }],
+  },
   // A token is about to move (a drag changes x or y): (token, changes, options, userId)
   preMoveToken: {
     event: 'preUpdateToken',

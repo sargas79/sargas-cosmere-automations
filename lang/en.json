@@ -55,7 +55,9 @@
         "immobilized": "Immobilized: no movement",
         "restrained": "Restrained: no movement, disadvantage",
         "slowed": "Slowed: movement halved",
-        "prone": "Prone: Slowed, melee advantage, stand up"
+        "prone": "Prone: Slowed, melee advantage, stand up",
+        "stunned": "Stunned: turn notice and reaction warning",
+        "surprised": "Surprised: notices, no fast turn, ends after the next turn"
       }
     },
     "Relay": {
@@ -178,6 +180,17 @@
         "ProneSummary": "Standing up ends Prone and takes 5 feet off movement until your next turn starts.",
         "Blocked": "{name} cannot move: {condition}.",
         "GMOverride": "{name} is {condition}. You moved the token as GM."
+      },
+      "Stunned": {
+        "Title": "Stunned: {name}",
+        "Summary": "On this turn the character has two fewer actions and gets no reaction. This is a reminder; actions are not tracked.",
+        "Reaction": "{name} is Stunned and has no reactions. The reaction is not blocked; the GM decides."
+      },
+      "Surprised": {
+        "Title": "Surprised: {name}",
+        "Summary": "On this turn the character has one fewer action and gets no reaction. The condition ends after this turn. This is a reminder; actions are not tracked.",
+        "Reaction": "{name} is Surprised and has no reactions. The reaction is not blocked; the GM decides.",
+        "NoFast": "{name} is Surprised and cannot take a fast turn."
       }
     },
     "Cards": {

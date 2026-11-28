@@ -456,3 +456,16 @@ const walk = () => pc.system.movement.walk.rate.value;
 **Expect:** each condition changes movement as described and removing it restores the value.
 **If dragging is not blocked:** report `Hooks.once('preUpdateToken', (...a) => console.log(a))` output while dragging (the module blocks through `preUpdateToken`).
 **Result:** [ ] pass  [ ] fail
+
+## #20 Stunned and Surprised
+
+**Needs:** GM account, a player-owned character `pc` (set to Slow in the tracker) and an adversary, in a started combat. A reaction action (for example Reactive Strike) on the PC.
+**Steps:**
+1. **Stunned.** Toggle Stunned on the PC. Activate the PC in the tracker: a card "Stunned: PC" appears for the player and the GM, saying the reduced actions and no reaction (a reminder; nothing is enforced). Use the Reactive Strike action: a warning appears and the action still happens.
+2. **Surprised, no fast turn.** Remove Stunned, toggle Surprised on the PC. In the combat tracker, press the PC's Fast/Slow toggle while it is Slow: a warning says a Surprised character cannot take a fast turn and the toggle does not change. Switching Fast to Slow still works.
+3. **Surprised ends after the next turn.** With Surprised still on, activate the PC: the notice card appears. Activate the next combatant (this ends the PC's turn): the Surprised status is removed. Check the console for no errors.
+4. **Applied mid-turn.** Activate the PC, then toggle Surprised on during its turn and end the turn: it is **not** removed. At its next turn's start the card appears again and it is removed when that turn ends.
+5. Set a feature to *Off*: no cards, no warnings, no blocking.
+
+**Expect:** as described. A Surprised PC cannot toggle to Fast and the condition is gone after their next turn.
+**Result:** [ ] pass  [ ] fail
