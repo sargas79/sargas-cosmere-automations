@@ -76,7 +76,13 @@
         "reset-uses": "Reset per-scene uses at scene end"
       },
       "talent": {
-        "opportunist": "Opportunist: reroll your plot die once per round"
+        "opportunist": "Opportunist: reroll your plot die once per round",
+        "watchful-eye": "Watchful Eye: use Opportunist on an ally's plot die",
+        "get-em-talking": "Get 'Em Talking: mark the target's motivation as known",
+        "sleuths-instincts": "Sleuth's Instincts: advantage against targets whose motivation is known",
+        "close-the-case": "Close the Case: advantage or disadvantage by known motivation",
+        "gather-evidence": "Gather Evidence: Focused after a cognitive test succeeds",
+        "hardy": "Hardy: maximum health +1 per level"
       }
     },
     "Relay": {
@@ -315,6 +321,28 @@
         "Button": "Reroll plot die (Opportunist)",
         "Confirm": "Reroll the plot die? You must keep the new result.",
         "NoUse": "{name} has already used Opportunist this round."
+      },
+      "WatchfulEye": {
+        "Button": "Reroll {name}'s plot die (Watchful Eye)",
+        "Confirm": "Use your Opportunist on {name}'s plot die (within {range} feet)? Your once-per-round reroll is spent."
+      },
+      "GetEmTalking": {
+        "Title": "Get 'Em Talking: {name} against {target}",
+        "Summary": "The test succeeded. Mark {target}'s motivation as known until the end of the scene?"
+      },
+      "SleuthsInstincts": {
+        "RollLabel": "Sleuth's Instincts"
+      },
+      "CloseTheCase": {
+        "RollLabel": "Close the Case"
+      },
+      "GatherEvidence": {
+        "Title": "Gather Evidence: {name}",
+        "Summary": "A cognitive test against another character succeeded. Become Focused until the end of your next turn?",
+        "NeedsCombat": "{name} is not in a started combat, so Focused (until the end of the next turn) was not applied."
+      },
+      "Hardy": {
+        "EffectName": "Hardy: maximum health"
       }
     }
   }

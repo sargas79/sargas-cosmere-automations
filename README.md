@@ -18,6 +18,17 @@ roll modifiers) comes first; the automations themselves follow milestone by mile
 - **Prompt** (the default for most features) posts a chat card with *Apply* and *Skip* buttons before anything changes.
 - Items are matched by `system.id`, item type, `system.power` and `system.modality`, never by name.
 
+## Manual talents
+
+Some talents have no effect the module can apply: they are build choices, story hooks, extra actions (the system does not
+track action economy) or costs paid by hand. They get no code and no settings entry; the character sheet and the table
+handle them.
+
+**Agent**
+
+- Baleful (Investigator): a social cost on resisting the character's influence, decided at the table.
+- Quick Analysis (Investigator): grants a restricted extra action, and action economy is not tracked.
+
 ## Requirements
 
 - Foundry VTT v13 (13.346 or newer)

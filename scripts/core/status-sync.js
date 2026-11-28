@@ -5,7 +5,7 @@
  * so one change can safely set off a second pass.
  *
  * Runs when an actor's effects change (a status was added or removed, or another feature's effect came or went),
- * when its attributes or movement change (a halved movement rate depends on the current base), when its active mode
+ * when its attributes, movement or level change (a halved movement rate depends on the current base, Hardy on the level), when its active mode
  * (stance) changes, when an item is added or removed, when a feature is switched on, and once at startup.
  */
 import { MODES, MODULE_HOOKS, SYSTEM_ID } from '../constants.js';
@@ -71,7 +71,7 @@ export function initStatusSync() {
     Hooks.on(hook, (/** @type {any} */ effect) => scheduleReconcile(actorOf(effect)));
   }
   Hooks.on('updateActor', (/** @type {any} */ actor, /** @type {any} */ changes) => {
-    if (changes?.system?.attributes || changes?.system?.movement || changesMode(changes)) scheduleReconcile(actor);
+    if (changes?.system?.attributes || changes?.system?.movement || changes?.system?.level !== undefined || changesMode(changes)) scheduleReconcile(actor);
   });
   // An item came or went (a stance talent learned or removed): features matching it start or stop applying.
   for (const hook of ['createItem', 'deleteItem']) {

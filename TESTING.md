@@ -598,3 +598,21 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limit:** an attack hit or miss that was already reported to other features is not recomputed after the plot die changes the total.
 **If the button never shows:** check `kal.items` has a talent whose `system.id` is `opportunist`, and run the Handbook ID check in the Automation settings menu.
 **Result:** [ ] pass  [ ] fail
+
+## #30 Agent: Investigator specialty
+
+**Needs:** the Agent talents on a player-owned character `spy`: Opportunist, Watchful Eye, Get 'Em Talking, Sleuth's Instincts, Close the Case, Gather Evidence and Hardy (add them from the Handbook compendium), in a started combat; an NPC `guard`; an ally token `ally` (friendly disposition, same scene). Scene units must be feet.
+**Steps:**
+1. **Hardy.** Note `spy`'s max health, then add Hardy: max health rises by the character's level (a level 6 character gets +6) and current health rises by the same amount. An effect "Hardy: maximum health" is on the character. Change the level by 1: the effect follows within a moment. If the Handbook item already ships its own effect for max health, no second one appears (check the effects tab).
+2. **Watchful Eye.** Place `ally` 15 feet from `spy`. Have `ally` roll a test with the plot die: a **Reroll Ally's plot die (Watchful Eye)** button appears on the card for `spy`'s player (select `spy` or set it as their character). Press it: the plot die is rerolled and the note names `spy`. Spend `spy`'s Opportunist the same round (own roll): no button, the once-per-round use is shared. Move `ally` to 25 feet, or give `ally` a hostile disposition: no button. A character without Watchful Eye gets no button on an ally's die.
+3. **Get 'Em Talking.** Target `guard` and use *Get 'Em Talking*. When the test succeeds against `guard`'s Spiritual defense, a prompt card offers to mark `guard`'s motivation as known. Apply it. A miss (or a total below Spiritual defense but above Physical) offers nothing, and nothing is offered twice for one card. Undo on the card removes the marker.
+4. **Marker visible.** In the console: `game.modules.get('sargas-cosmere-automations').api.markers.has(game.actors.getName('spy'), 'motivation-known', canvas.tokens.placeables.find(t => t.name === 'guard').actor)` is `true`. End the scene (delete the combat or *End scene*): it turns `false`.
+5. **Sleuth's Instincts.** With `guard` targeted and the marker set, roll a cognitive test (Intellect or Willpower skill, for example Deduction): the roll dialog is pre-set to advantage and the note says "Sleuth's Instincts". A Presence or Strength test has no advantage; a cognitive test against a character whose motivation is not known has none either; with two targets only when both are known.
+6. **Close the Case.** Target `guard` and use *Close the Case*: advantage when the marker is set; disadvantage when it is not (note "Close the Case"). Other actions are not affected. The hit or miss of the card is judged against Cognitive defense (the talent's own defense).
+7. **Gather Evidence.** In combat, with `guard` targeted, make a cognitive test that succeeds (an Intellect or Willpower test against a target, from an action with a skill test): a prompt offers Focused. Apply: `spy` becomes Focused and it ends at the end of their next turn. A failed test, a Strength test, or targeting yourself offers nothing. Out of combat the prompt applies nothing and says why.
+8. **Modes.** Set Get 'Em Talking and Gather Evidence to **Auto**: the marker or Focused is applied without the card. **Off** for each: nothing happens.
+
+**Expect:** each talent acts only on its own trigger and the Handbook item's own effects are never doubled.
+**Known limits:** Get 'Em Talking's "raise the stakes" and Sleuth's lie detection stay narrative; Gather Evidence needs a test that has targets (an action with a skill test, or a skill test with a target selected); Watchful Eye needs tokens on the scene to measure distance. The action ids are assumed to equal the talent ids: if a prompt never appears, check the action used has `system.id` `get-em-talking` or `close-the-case`.
+**Manual talents of this issue:** Baleful and Quick Analysis (README).
+**Result:** [ ] pass  [ ] fail

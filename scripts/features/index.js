@@ -22,9 +22,11 @@ import { bloodstance, stonestance, windstance } from './stances/shardbearer.js';
 import { recoverSplit } from './recover/recover.js';
 import { resetUses } from './recover/reset-uses.js';
 import { opportunist } from './talents/agent/opportunist.js';
+import { hardy } from './talents/agent/hardy.js';
+import { closeTheCase, gatherEvidence, getEmTalking, sleuthsInstincts, watchfulEye } from './talents/agent/investigator.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious, stanceFramework, vigilantStance, practicedKata, flamestance, ironstance, vinestance, stonestance, windstance, bloodstance, recoverSplit, resetUses, opportunist];
+export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious, stanceFramework, vigilantStance, practicedKata, flamestance, ironstance, vinestance, stonestance, windstance, bloodstance, recoverSplit, resetUses, opportunist, watchfulEye, getEmTalking, sleuthsInstincts, closeTheCase, gatherEvidence, hardy];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];
