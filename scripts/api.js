@@ -5,6 +5,7 @@
  */
 import { registry } from './core/registry.js';
 import { findItem, findItems, actorHasMatch } from './core/match.js';
+import { run as relayRun, operationNames } from './core/relay.js';
 import { getMode, getModeMap, resetModes, setMode, setModes } from './core/modes.js';
 
 export const api = {
@@ -14,6 +15,8 @@ export const api = {
   addFeature: (/** @type {import('./rules/feature-descriptor.js').FeatureDescriptor} */ descriptor) => registry.register(descriptor),
   /** Item matching by type / system.id / system.power / system.modality. */
   match: { findItem, findItems, actorHasMatch },
+  /** GM relay: `relay.run('toggleStatus', { actorUuid, statusId, active })` runs locally or on the GM client. */
+  relay: { run: relayRun, operations: operationNames },
   /** Automation modes. */
   getMode,
   getModeMap,

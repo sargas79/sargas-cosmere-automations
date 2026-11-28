@@ -101,3 +101,29 @@ const registry = game.modules.get('sargas-cosmere-automations').api.registry;
 
 **Expect:** step 2 shows nothing from the module. Step 3 shows a notification and console line "Dev sample reacted to useItem ..." exactly once. Step 4 still reacts, because matching uses `system.id`, not the name. Step 5 shows nothing. Step 6 logs a red error naming `dev.boom`, the sample still reacts and the item use completes normally. Step 7 throws an error saying items are matched by type, id, power and modality only.
 **Result:** [ ] pass  [ ] fail
+
+## #6 GM relay via Foundry v13 queries
+
+**Needs:** two browsers: a GM and a player. In the player's browser, an adversary token that the player does **not** own
+must exist on the scene. Copy its actor uuid in the GM console: `canvas.tokens.placeables.find(t => t.name === 'Your Adversary').actor.uuid`.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const enemy = 'PASTE-ACTOR-UUID-HERE';
+```
+**Steps (in the player's console unless noted):**
+1. Apply a status through the relay: `await api.relay.run('toggleStatus', { actorUuid: enemy, statusId: 'prone', active: true })`.
+2. Check the result in the GM's browser: the adversary token shows the Prone icon. The player's call returns `{ ok: true, via: 'gm', ... }`.
+3. Remove it again: `await api.relay.run('toggleStatus', { actorUuid: enemy, statusId: 'prone', active: false })`.
+4. Apply damage: `await api.relay.run('applyDamage', { actorUuid: enemy, instances: [{ amount: 3, type: 'keen' }] })`. The adversary loses health and a damage card is posted.
+5. Try forbidden things; each must come back `{ ok: false }` and change nothing:
+   - `await api.relay.run('deleteActor', { actorUuid: enemy })` (not a whitelisted operation)
+   - `await api.relay.run('updateActor', { actorUuid: enemy, changes: { name: 'Hacked' } })` (field not allowed)
+   - `await api.relay.run('setFlag', { uuid: enemy, scope: 'cosmere-rpg', key: 'mode.stance', value: 'x' })` (wrong flag scope)
+   - `await api.relay.run('toggleStatus', { actorUuid: enemy, statusId: 'notastatus' })`
+6. Local path: run step 1 against an actor the player owns. The result says `via: 'local'` and the GM's browser sees nothing.
+7. Close or log out the GM browser, then repeat step 1 as the player.
+8. As the GM, run `api.relay.operations()`.
+
+**Expect:** steps 1 to 4 succeed with `via: 'gm'`. Step 5 refuses everything (the third and fourth with an `invalid` or error message) and the adversary is untouched. Step 6 reports `via: 'local'`. Step 7 shows the warning "No GM is online..." and returns `{ ok: false, error: 'no-gm' }`. Step 8 lists exactly: updateActor, createEffect, updateEffect, deleteEffect, toggleStatus, applyDamage, setFlag (plus any a later issue adds).
+**If step 1 times out:** the GM client did not answer the query. Check the GM console for `sargas-cosmere-automations |` warnings and report them.
+**Result:** [ ] pass  [ ] fail

@@ -44,6 +44,10 @@
       "dev": {
         "sample": "Developer sample"
       }
+    },
+    "Relay": {
+      "NoGM": "No GM is online, so this change cannot be made right now.",
+      "GMDidNotAnswer": "The GM did not answer in time. Try again."
     }
   }
 }
