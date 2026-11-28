@@ -540,7 +540,7 @@ const walk = () => pc.system.movement.walk.rate.value;
 1. **Stonestance.** Note the sheet's deflect, enter Stonestance: it rises by 1 and the effects tab shows one "Stonestance: deflect +1" effect. A card "Stonestance: remember" reminds about the extra cost to attack allies. Leave the stance (End Stance or another stance): deflect goes back.
 2. **Windstance.** Enter Windstance and roll an Agility test: advantage and the note "Modified by: Windstance (advantage)"; an Athletics test has none. A reminder card appears (nothing is measured).
 3. **Bloodstance, defenses.** Note Physical, Cognitive and Spiritual defense, enter Bloodstance: each drops by 2 and the effects tab shows one "Bloodstance: all defenses -2" effect. Leave it: they come back.
-4. **Bloodstance, Opportunity.** Roll an attack with the dialog: the note says "Opportunity range +2" and an Opportunity happens on a d20 of 18 or more (check the Opportunity threshold in the dialog or roll with a forced 18: `CONFIG.Dice.randomUniform`-style tricks are not needed, a few rolls show it). Roll a Strength or Speed based Athletics or Agility test: the same. Roll an Intellect, Willpower, Awareness or Presence test: no change. Leave the stance: no change on any of them.
+4. **Bloodstance, Opportunity.** Roll an attack with the dialog: the note says "Opportunity range +2" and an Opportunity (plot die) can be triggered on a d20 of 18 or more (a few rolls, or forcing a natural 18 by editing the roll in chat, will show it). Roll a Strength or Speed based Athletics or Agility test: the same. Roll an Intellect, Willpower, Awareness or Presence test: no change. Leave the stance: no change on any of them.
 5. **Switching.** Go from Bloodstance to Stonestance in one step: the three defense penalties disappear and the deflect bonus appears; no leftovers.
 6. If the Handbook items ship effects of their own for these stances, check each bonus counts once (see #22 step 6).
 
@@ -563,4 +563,18 @@ const walk = () => pc.system.movement.walk.rate.value;
 
 **Expect:** rolling 6 with 3 missing health and 5 missing focus can be split 3/3 or any valid mix.
 **If the dialog does not appear:** the apply button was not intercepted; run `Hooks.on('cosmere-rpg.chatMessageInteract', (m, e) => console.log(m, e.currentTarget.dataset))` and report the output.
+**Result:** [ ] pass  [ ] fail
+
+## #27 Reset per-scene uses at scene end
+
+**Needs:** GM account, a character `pc` in a combat with the Recover action (and optionally another item with per-scene uses). Check the item first: `pc.items.find(i => i.system.id === 'recover').system.resources.uses` should read `{ value: 1, max: 1, recharge: 'per_scene' }` (in older item data the same numbers sit under `system.activation.uses`).
+**Steps:**
+1. **Spend it.** Use Recover on `pc` (see #26). The uses drop to 0 and using Recover again is refused ("not enough uses").
+2. **End the combat.** Delete the combat (or press *End scene* in the token controls). A notification says per-scene uses were reset on the character, and `...system.resources.uses.value` is 1 again. Using Recover works.
+3. **Other items.** Give another action a per-scene use (set its resource recharge to *Per scene*), spend it, end the scene: refilled too. An item with another recharge type (or none) is not touched.
+4. **GM button.** Spend Recover again, select the token, and press **Reset per-scene uses of selected tokens** in the token controls (the circular-arrow button under *End scene*): refilled, with a notification. With nothing selected a warning asks you to select a token. As a player the button is not shown.
+5. **Off.** Set *Reset per-scene uses at scene end* to **Off**, spend Recover, end the scene: nothing is reset (the button still works).
+
+**Expect:** after combat ends, Recover can be used again.
+**Known limit:** only the actors of the combat (or the scene's tokens for *End scene* without a combat) are reset; uses on other characters need the button.
 **Result:** [ ] pass  [ ] fail

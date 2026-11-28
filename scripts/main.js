@@ -15,6 +15,7 @@ import { initRollMods } from './core/roll-mods.js';
 import { initConditionCards } from './core/condition-cards.js';
 import { initConsumption } from './core/consumption.js';
 import { initAttackOutcome } from './core/attack-outcome.js';
+import { initSceneUses } from './core/scene-uses.js';
 import { initChatNotes } from './core/chat-notes.js';
 import { initStatusSync } from './core/status-sync.js';
 import { initConditionDialog } from './apps/condition-dialog.js';
@@ -33,6 +34,7 @@ Hooks.once('init', () => {
   initChatNotes();
   initConsumption();
   initAttackOutcome();
+  initSceneUses();
   initConditionCards();
   initConditionDialog();
   const mod = game.modules.get(MODULE_ID);

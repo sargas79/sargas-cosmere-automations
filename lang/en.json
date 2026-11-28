@@ -72,7 +72,8 @@
         "bloodstance": "Bloodstance: wider Opportunity range, all defenses -2"
       },
       "recover": {
-        "split": "Recover: split the roll between health and focus"
+        "split": "Recover: split the roll between health and focus",
+        "reset-uses": "Reset per-scene uses at scene end"
       }
     },
     "Relay": {
@@ -282,6 +283,13 @@
       "Failed": "Could not apply the Recover split. See the console for details.",
       "Summary": "{name} recovers {health} health and {focus} focus (rolled {total}).",
       "SummaryWasted": "{name} recovers {health} health and {focus} focus (rolled {total}, {wasted} left unused)."
+    },
+    "SceneUses": {
+      "Button": "Reset per-scene uses of selected tokens",
+      "GMOnly": "Only a GM can reset per-scene uses.",
+      "NoneSelected": "Select at least one token first.",
+      "ResetSelected": "Reset {items} per-scene use(s) on {actors} character(s).",
+      "ResetActor": "Reset {items} per-scene use(s) on {name}."
     }
   }
 }
