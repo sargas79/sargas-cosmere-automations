@@ -50,7 +50,8 @@
         "disoriented": "Disoriented: Perception disadvantage",
         "empowered": "Empowered: advantage, Investiture refill, ends with the scene",
         "enhanced": "Enhanced: attribute bonus",
-        "exhausted": "Exhausted: penalty on tests, eased by long rests"
+        "exhausted": "Exhausted: penalty on tests, eased by long rests",
+        "focused": "Focused: focus costs 1 less"
       }
     },
     "Relay": {
@@ -156,6 +157,9 @@
         "RollLabel": "Exhausted",
         "RestTitle": "Exhausted: {name}",
         "RestSummary": "A long rest reduces the Exhausted penalty by 1."
+      },
+      "Focused": {
+        "Label": "Focused (-1 focus)"
       }
     }
   }

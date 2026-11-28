@@ -420,3 +420,17 @@ await api.conditions.apply(actor, 'exhausted', { data: { penalty: 1 } });
 
 **Expect:** exactly as described.
 **Result:** [ ] pass  [ ] fail
+
+## #18 Focused
+
+**Needs:** a test character with an action that costs 2 focus (create one on the actor if needed: an action with a focus consumption of 2).
+**Steps:**
+1. Without Focused, use the action: the consume dialog lists 2 focus. Cancel.
+2. Toggle Focused on the token and use the action again: the dialog opens (it may redraw once) showing **1** focus, with a note "Modified by: Focused (-1 focus)". Continue: only 1 focus is spent.
+3. Cancel the dialog while Focused, remove Focused, use the action: the full cost of 2 shows (nothing stuck on the item).
+4. Try an action with a 1 focus cost: it costs 0. An action with a variable cost (min 1, max none): the minimum becomes 0.
+5. Set the feature to *Off*: full cost again.
+
+**Known limit:** the reduction only happens in the consume dialog. In this system version a use that skips the dialog consumes nothing at all, so there is no cost to reduce; focus paid by hand on the sheet is not changed.
+**Expect:** as described, no console errors. If the dialog does not redraw, report `Hooks.once('renderApplicationV2', (a) => console.log(a.constructor.name, Object.keys(a)))` output while the dialog opens.
+**Result:** [ ] pass  [ ] fail
