@@ -6,6 +6,7 @@ import { MODE_LIST, MODULE_ID } from '../constants.js';
 import { listFeatures } from '../core/feature-store.js';
 import { isModuleActive, localizeOr, moduleTitle } from '../core/env.js';
 import { groupFeatures } from '../rules/modes.js';
+import { showHandbookCheck } from '../core/handbook-check.js';
 import { getModeMap, resetModes, setModes } from '../core/modes.js';
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
@@ -36,6 +37,7 @@ export class AutomationSettingsApp extends HandlebarsApplicationMixin(Applicatio
     },
     actions: {
       reset: this.onReset,
+      checkIds: this.onCheckIds,
     },
   };
 
@@ -98,5 +100,10 @@ export class AutomationSettingsApp extends HandlebarsApplicationMixin(Applicatio
     await resetModes();
     ui.notifications.info('SARGAS_CA.Settings.Menu.WasReset', { localize: true });
     await this.render();
+  }
+
+  /** Runs the Handbook ID check and shows the report. */
+  static async onCheckIds() {
+    await showHandbookCheck();
   }
 }

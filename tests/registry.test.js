@@ -197,3 +197,27 @@ test('invalid, duplicate and unknown-hook descriptors are rejected at registrati
   registry.register({ id: 'dup', group: 'g' });
   assert.throws(() => registry.register({ id: 'dup', group: 'g' }), /already registered/);
 });
+
+test('a status feature runs only for actors that have the status and exposes the status effects', () => {
+  const { registry, hooks } = setup();
+  const seen = [];
+  registry.register({ id: 'cond.prone', group: 'conditions', match: { status: 'prone' }, hooks: { applyDamage: (c) => seen.push([c.actor.name, c.matched.length]) } });
+  const effect = { statuses: new Set(['prone']), disabled: false };
+  const prone = { name: 'Prone', items: [], effects: [effect], statuses: new Set(['prone']) };
+  const upright = { name: 'Upright', items: [], effects: [], statuses: new Set() };
+  hooks.fire('cosmere-rpg.applyDamage', prone, { calculated: 1 });
+  hooks.fire('cosmere-rpg.applyDamage', upright, { calculated: 1 });
+  assert.deepEqual(seen, [['Prone', 1]]);
+  prone.statuses = new Set();
+  prone.effects = [];
+  hooks.fire('cosmere-rpg.applyDamage', prone, { calculated: 1 });
+  assert.equal(seen.length, 1);
+});
+
+test('status features work for rollMods and targetRollMods collection', () => {
+  const { registry } = setup();
+  registry.register({ id: 'cond.prone', group: 'conditions', match: { status: 'prone' }, targetRollMods: () => ({ advantage: true }) });
+  const prone = { items: [], effects: [], statuses: new Set(['prone']) };
+  assert.equal(registry.collect('targetRollMods', prone).length, 1);
+  assert.equal(registry.collect('targetRollMods', { items: [], statuses: new Set() }).length, 0);
+});

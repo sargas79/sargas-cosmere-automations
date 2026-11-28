@@ -62,6 +62,9 @@ export const SYSTEM_HOOKS = Object.freeze({
   preItemRoll: `${SYSTEM_ID}.preItemRoll`,
   preAttackRoll: `${SYSTEM_ID}.preAttackRoll`,
   preAttackRollConfiguration: `${SYSTEM_ID}.preAttackRollConfiguration`,
+  skillRoll: `${SYSTEM_ID}.skillRoll`,
+  itemRoll: `${SYSTEM_ID}.itemRoll`,
+  attackRoll: `${SYSTEM_ID}.attackRoll`,
 });
 
 /** Modules this one cooperates with. */

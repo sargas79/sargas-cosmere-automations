@@ -4,9 +4,19 @@
  * when the developer setting is on.
  */
 import { devSample } from './dev-sample.js';
+import { afflicted } from './conditions/afflicted.js';
+import { determined } from './conditions/determined.js';
+import { disoriented } from './conditions/disoriented.js';
+import { empowered } from './conditions/empowered.js';
+import { enhanced } from './conditions/enhanced.js';
+import { exhausted } from './conditions/exhausted.js';
+import { focused } from './conditions/focused.js';
+import { unconscious } from './conditions/unconscious.js';
+import { stunned, surprised } from './conditions/stunned-surprised.js';
+import { immobilized, prone, restrained, slowed } from './conditions/movement.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [];
+export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];

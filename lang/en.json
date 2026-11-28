@@ -43,6 +43,22 @@
     "Features": {
       "dev": {
         "sample": "Developer sample"
+      },
+      "condition": {
+        "afflicted": "Afflicted: damage at the end of each turn",
+        "determined": "Determined: add an Opportunity to a failed test",
+        "disoriented": "Disoriented: Perception disadvantage",
+        "empowered": "Empowered: advantage, Investiture refill, ends with the scene",
+        "enhanced": "Enhanced: attribute bonus",
+        "exhausted": "Exhausted: penalty on tests, eased by long rests",
+        "focused": "Focused: focus costs 1 less",
+        "immobilized": "Immobilized: no movement",
+        "restrained": "Restrained: no movement, disadvantage",
+        "slowed": "Slowed: movement halved",
+        "prone": "Prone: Slowed, melee advantage, stand up",
+        "stunned": "Stunned: turn notice and reaction warning",
+        "surprised": "Surprised: notices, no fast turn, ends after the next turn",
+        "unconscious": "Unconscious: falls at 0 health, wakes"
       }
     },
     "Relay": {
@@ -80,6 +96,118 @@
       "SystemNewer": "Sargas Cosmere Automations is written for Cosmere RPG {supported}. This world runs {version}, which is newer and has not been checked, so some automations may not work.",
       "SystemUnknown": "Sargas Cosmere Automations could not read the Cosmere RPG version. It is written for {supported}.",
       "NoHandbook": "The Stormlight Handbook module is not installed or not enabled. Automations for its talents, surges and paths have nothing to match until it is."
+    },
+    "IdCheck": {
+      "Button": "Check Handbook IDs",
+      "Title": "Handbook ID check",
+      "NoHandbook": "The Stormlight Handbook module is not installed or not enabled, so there is nothing to check against.",
+      "Summary": "{found} of {checked} ids were found in the Handbook compendia.",
+      "Missing": "Not found in any pack",
+      "Ambiguous": "Match several items (add a power)",
+      "WithEffects": "Items that already carry effects",
+      "Unverified": "Ids without a real source yet",
+      "Copy": "Copy as JSON",
+      "Copied": "Report copied to the clipboard.",
+      "Close": "Close"
+    },
+    "Phase": {
+      "fastPC": "fast PC phase",
+      "fastNPC": "fast NPC phase",
+      "slowPC": "slow PC phase",
+      "slowNPC": "slow NPC phase"
+    },
+    "Conditions": {
+      "Until": "until round {round}, {phase}",
+      "NoCombat": "No combat is running, so the duration cannot be tracked. The condition was applied without an end.",
+      "Dialog": {
+        "Title": "{name}: {actor}",
+        "Apply": "Apply",
+        "Rounds": "Rounds (blank: until removed)",
+        "UntilTurnEnd": "Until the end of their next turn",
+        "Formula": "Damage formula",
+        "DamageType": "Damage type",
+        "Attribute": "Attribute",
+        "Bonus": "Bonus",
+        "Penalty": "Penalty"
+      },
+      "Errors": {
+        "BadRounds": "Rounds must be a whole number.",
+        "BadFormula": "That damage formula is not usable.",
+        "BadDamageType": "Pick a damage type.",
+        "BadEnhanced": "Pick an attribute and a bonus other than 0.",
+        "BadPenalty": "The penalty must be 1 or more."
+      },
+      "Afflicted": {
+        "Flavor": "Afflicted ({type})",
+        "NoFormula": "{name} is Afflicted but no damage is set. Shift-click the status in the token HUD to set a formula.",
+        "Title": "Afflicted: {name}",
+        "Summary": "Roll {formula} and apply it as {type} damage."
+      },
+      "Determined": {
+        "Button": "Add Opportunity (Determined)",
+        "Marked": "Opportunity added (Determined)"
+      },
+      "Disoriented": {
+        "RollLabel": "Disoriented (senses count as obscured)",
+        "Reaction": "{name} is Disoriented and cannot use reactions. The reaction is not blocked; the GM decides."
+      },
+      "Empowered": {
+        "RefillTitle": "Empowered: {name}",
+        "RefillSummary": "Refill Investiture to its maximum.",
+        "EndTitle": "Empowered ends: {name}",
+        "EndSummary": "The scene is over, so remove Empowered."
+      },
+      "Enhanced": {
+        "EffectName": "Enhanced [{bonus} {attribute}]"
+      },
+      "Exhausted": {
+        "RollLabel": "Exhausted",
+        "RestTitle": "Exhausted: {name}",
+        "RestSummary": "A long rest reduces the Exhausted penalty by 1."
+      },
+      "Focused": {
+        "Label": "Focused (-1 focus)"
+      },
+      "Movement": {
+        "Immobilized": "Immobilized",
+        "Restrained": "Restrained",
+        "Slowed": "Slowed (halved movement)",
+        "SlowedByProne": "Slowed (Prone)",
+        "EscapeTest": "This is a test to escape (no disadvantage)",
+        "ProneTarget": "Target is Prone (melee)",
+        "StandUp": "Stand up",
+        "StandUpPenalty": "Just stood up (-5 movement)",
+        "ProneTitle": "Prone: {name}",
+        "ProneSummary": "Standing up ends Prone and takes 5 feet off movement until your next turn starts.",
+        "Blocked": "{name} cannot move: {condition}.",
+        "GMOverride": "{name} is {condition}. You moved the token as GM."
+      },
+      "Stunned": {
+        "Title": "Stunned: {name}",
+        "Summary": "On this turn the character has two fewer actions and gets no reaction. This is a reminder; actions are not tracked.",
+        "Reaction": "{name} is Stunned and has no reactions. The reaction is not blocked; the GM decides."
+      },
+      "Surprised": {
+        "Title": "Surprised: {name}",
+        "Summary": "On this turn the character has one fewer action and gets no reaction. The condition ends after this turn. This is a reminder; actions are not tracked.",
+        "Reaction": "{name} is Surprised and has no reactions. The reaction is not blocked; the GM decides.",
+        "NoFast": "{name} is Surprised and cannot take a fast turn."
+      },
+      "Unconscious": {
+        "FallTitle": "Unconscious: {name}",
+        "FallSummary": "Health is 0. Apply Unconscious (the character also falls Prone and takes a slow turn).",
+        "WakeTitle": "Wakes up: {name}",
+        "WakeSummary": "Healed to 1 health or more: remove Unconscious.",
+        "RegainTitle": "Regain consciousness: {name}",
+        "RegainSummary": "The character may regain consciousness now (no action). At 0 health this also restores 1 health.",
+        "Regain": "Regain consciousness",
+        "Movement": "Unconscious (no movement)",
+        "NoFast": "{name} is Unconscious and always takes a slow turn."
+      }
+    },
+    "Cards": {
+      "DoneBy": "Done by {name}",
+      "Failed": "The action failed. See the console for details."
     }
   }
 }

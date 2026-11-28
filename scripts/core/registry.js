@@ -9,9 +9,9 @@
  */
 import { MODES, MODULE_HOOKS, SYSTEM_HOOKS } from '../constants.js';
 import { addFeature, getFeature, listFeatures, removeFeature } from './feature-store.js';
-import { actorHasMatch, findItems, itemMatchesAny } from './match.js';
+import { actorHasMatch, findMatched, itemMatchesAny } from './match.js';
 import { getMode } from './modes.js';
-import { isModuleActive } from './env.js';
+import { isActiveGM, isModuleActive } from './env.js';
 import { error as logError } from './log.js';
 
 /**
@@ -20,7 +20,7 @@ import { error as logError } from './log.js';
  *
  * Module hooks (turn, phase, round, scene) pass one payload object. Payloads carry either `actor` or `actors`.
  * @typedef {{ actor?: any, item?: any, [key: string]: any }} Subject
- * @typedef {{ event: string, pre: boolean, subjects: (args: any[]) => Subject[] }} HookAdapter
+ * @typedef {{ event: string, pre: boolean, gmOnly?: boolean, subjects: (args: any[]) => Subject[] }} HookAdapter
  */
 
 /** @param {any} payload @returns {Subject[]} */
@@ -72,6 +72,32 @@ export const HOOK_ADAPTERS = {
     pre: false,
     subjects: ([combat, options]) => combatActors(combat).map((actor) => ({ actor, combat, ...options })),
   },
+  // A status was added to an actor (any effect carrying statuses was created): (effect). Runs on the active GM client only,
+  // because every client receives the document event. One subject per status the effect carries.
+  statusApplied: {
+    event: 'createActiveEffect',
+    pre: false,
+    gmOnly: true,
+    subjects: ([effect]) => (effect?.parent?.documentName === 'Actor' ? Array.from(effect.statuses ?? []).map((status) => ({ actor: effect.parent, effect, status })) : []),
+  },
+  // A combatant is about to change (for example its turn speed): (combatant, changes, options, userId)
+  preUpdateCombatant: {
+    event: 'preUpdateCombatant',
+    pre: true,
+    subjects: ([combatant, changes, options, userId]) => [{ actor: combatant?.actor, combatant, changes, options, userId }],
+  },
+  // A token is about to move (a drag changes x or y): (token, changes, options, userId)
+  preMoveToken: {
+    event: 'preUpdateToken',
+    pre: true,
+    subjects: ([token, changes, options, userId]) => (changes && (Object.hasOwn(changes, 'x') || Object.hasOwn(changes, 'y')) ? [{ actor: token?.actor, token, changes, options, userId }] : []),
+  },
+  // A chat message was drawn: (message, html). The actor is the message's speaker.
+  renderChatMessage: {
+    event: 'renderChatMessageHTML',
+    pre: false,
+    subjects: ([message, html]) => [{ actor: message?.speakerActor ?? globalThis.ChatMessage?.getSpeakerActor?.(message?.speaker) ?? null, message, html }],
+  },
   // This module's timing hooks (fired on the active GM client): (payload)
   turnStart: { event: MODULE_HOOKS.turnStart, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   turnEnd: { event: MODULE_HOOKS.turnEnd, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
@@ -84,6 +110,7 @@ export const HOOK_ADAPTERS = {
  * @typedef {Object} RegistryDeps
  * @property {(id: string) => 'auto' | 'prompt' | 'off'} [getMode]
  * @property {(moduleId: string) => boolean} [isModuleActive]
+ * @property {() => boolean} [isActiveGM] Whether this client is the active GM (for hooks that only that client handles).
  * @property {{ on: (event: string, handler: (...args: any[]) => any) => unknown }} [hooks] Defaults to the global `Hooks`.
  * @property {(message: string, error: unknown) => void} [onError]
  * @property {(ctx: any) => void} [bindContext] Adds helpers (prompt, relay, effects...) to every handler context.
@@ -95,6 +122,7 @@ export const HOOK_ADAPTERS = {
 export function createRegistry(deps = {}) {
   const modeOf = deps.getMode ?? getMode;
   const moduleActive = deps.isModuleActive ?? isModuleActive;
+  const activeGM = deps.isActiveGM ?? isActiveGM;
   const onError = deps.onError ?? ((message, err) => logError(message, err));
   /** @type {(ctx: any) => void} */
   let bindContext = deps.bindContext ?? (() => {});
@@ -143,6 +171,7 @@ export function createRegistry(deps = {}) {
   function dispatch(key, args) {
     const adapter = HOOK_ADAPTERS[key];
     if (!adapter) return undefined;
+    if (adapter.gmOnly && !activeGM()) return undefined;
 
     /** @type {Subject[]} */
     let subjects;
@@ -166,7 +195,7 @@ export function createRegistry(deps = {}) {
           feature,
           hookKey: key,
           mode: modeOf(feature.id),
-          matched: findItems(actor, feature.match),
+          matched: findMatched(actor, feature.match),
           args,
         };
         try {
@@ -232,7 +261,7 @@ export function createRegistry(deps = {}) {
      * Calls a descriptor function (such as `rollMods`) on every active feature that applies to the actor, and
      * returns what each one returned as a flat list. Modes `auto` and `prompt` both count; `off` and skipped
      * features do not. A feature that throws is logged and contributes nothing.
-     * @param {'rollMods' | 'targetRollMods'} prop
+     * @param {'rollMods' | 'targetRollMods' | 'consumptionMods'} prop
      * @param {any} actor
      * @param {Record<string, any>} [extra] Added to the context the function receives.
      * @returns {Array<{ feature: import('./feature-store.js').Feature, modifier: any }>}
@@ -244,7 +273,7 @@ export function createRegistry(deps = {}) {
       for (const feature of listFeatures()) {
         const fn = feature[prop];
         if (typeof fn !== 'function' || !isActive(feature) || !actorHasMatch(actor, feature.match)) continue;
-        const ctx = { ...extra, feature, hookKey: prop, mode: modeOf(feature.id), actor, matched: findItems(actor, feature.match) };
+        const ctx = { ...extra, feature, hookKey: prop, mode: modeOf(feature.id), actor, matched: findMatched(actor, feature.match) };
         try {
           bindContext(ctx);
         } catch (err) {
@@ -256,6 +285,33 @@ export function createRegistry(deps = {}) {
         for (const modifier of Array.isArray(result) ? result : [result]) collected.push({ feature, modifier });
       }
       return collected;
+    },
+    /**
+     * The managed effects every feature with `effects` wants on this actor right now. A feature that is off, skipped
+     * or does not match the actor wants none (so its leftovers get removed).
+     * @param {any} actor
+     * @returns {Array<{ feature: import('./feature-store.js').Feature, specs: any[] }>}
+     */
+    effectsFor(actor) {
+      /** @type {Array<{ feature: import('./feature-store.js').Feature, specs: any[] }>} */
+      const out = [];
+      for (const feature of listFeatures()) {
+        if (feature.effects === undefined) continue;
+        /** @type {any[]} */
+        let specs = [];
+        if (actor && isActive(feature) && actorHasMatch(actor, feature.match)) {
+          const ctx = { feature, hookKey: 'effects', mode: modeOf(feature.id), actor, matched: findMatched(actor, feature.match) };
+          try {
+            bindContext(ctx);
+            const result = typeof feature.effects === 'function' ? safeCall(feature, 'effects', feature.effects, [ctx]) : feature.effects;
+            specs = result ? (Array.isArray(result) ? result : [result]) : [];
+          } catch (err) {
+            onError(`Feature "${feature.id}" effects failed`, err);
+          }
+        }
+        out.push({ feature, specs });
+      }
+      return out;
     },
     /** Sets the function that adds helpers to every handler context. @param {(ctx: any) => void} fn */
     setContextBinder(fn) {

@@ -107,3 +107,15 @@ export function reduce(state, event) {
       return { state, signals: [] };
   }
 }
+
+/**
+ * The phase a combat is in right now: the phase of the open turn, else the latest phase that started, else the first.
+ * Used to note where an effect with a duration begins.
+ * @param {TrackerState} state
+ * @returns {{ round: number | null, phase: Phase }}
+ */
+export function currentPhase(state) {
+  if (state.open) return { round: state.round, phase: state.open.phase };
+  const last = PHASES.filter((phase) => state.fired.includes(phase)).pop();
+  return { round: state.round, phase: last ?? PHASES[0] };
+}

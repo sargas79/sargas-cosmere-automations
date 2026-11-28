@@ -270,3 +270,218 @@ const api = game.modules.get('sargas-cosmere-automations').api;
 
 **Expect:** as described; no console errors.
 **Result:** [ ] pass  [ ] fail
+
+## #94 Status matching for condition features
+
+**Needs:** GM account, a test token (`actor` below) and developer sample features on (see #4).
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const actor = canvas.tokens.controlled[0].actor;
+api.addFeature({ id: 'dev.prone-watch', group: 'dev', defaultMode: 'auto', match: { status: 'prone' },
+  targetRollMods: () => ({ advantage: true, label: 'Target is Prone' }),
+  hooks: { applyDamage: (ctx) => console.log('prone feature ran', ctx.actor.name, ctx.matched.map(e => e.name)) } });
+```
+**Steps:**
+1. Without Prone, apply damage to the token (`await actor.applyDamage({ amount: 1, type: 'keen' })`): nothing is logged.
+2. Toggle Prone on the token HUD and apply damage again: one log line naming the Prone effect.
+3. Target the token with another character and attack: the attack dialog starts with advantage and the note says "Target is Prone".
+4. Remove Prone and repeat steps 1 and 3: nothing happens.
+5. `api.match.findStatusEffects(actor, { status: 'prone' })` lists the status effect while Prone and is empty after.
+
+**Expect:** the feature reacts only while the status is present, and stops at once when it is removed.
+**Result:** [ ] pass  [ ] fail
+
+## #95 Handbook item ids and the ID check
+
+**Needs:** GM account; the Stormlight Handbook module installed and enabled (and once without it).
+**Steps:**
+1. *Game Settings > Sargas Cosmere Automations > Automation settings*: press **Check Handbook IDs**.
+2. Read the dialog: counts, ids not found (with a suggested id), ids that match several items, items that already carry effects, and the list of unverified ids. Press **Copy as JSON** and paste it somewhere.
+3. Run `await game.modules.get('sargas-cosmere-automations').api.checkHandbookIds()` in the console: the same report as an object.
+4. Disable the Handbook module, reload, press the button again.
+5. Optional: `api.matchFor('talent.grv.flying-ace')` returns `{ type: 'talent', id: 'flying-ace', power: 'grv' }`.
+
+**Expect:** the verified ids (for example `vigilant-stance`, `flying-ace` with power `grv`, `binding-strike` with `adh`, `distant-abrasion`) are found; any "not found" line names the feature key to fix in `scripts/data/handbook-ids.js`; step 4 shows the warning that the Handbook module is missing instead of a dialog. Please paste the JSON into an issue so the unverified ids can be corrected.
+**Result:** [ ] pass  [ ] fail
+
+## #11 Condition durations
+
+**Needs:** GM account, a started combat with a PC (`pc`) and an adversary (`npc`), both with tokens.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const npc = canvas.tokens.placeables.find(t => t.name === 'Your Adversary').actor;
+```
+**Steps:**
+1. Activate the adversary (fast) in the tracker so the fast NPC phase is current. Run `await api.conditions.apply(npc, 'prone', { rounds: 1 })`. The effect is named "Prone (until round N+1, fast NPC phase)".
+2. Press *Next Round*, activate the fast PC, then the fast adversary again: the Prone effect disappears at the start of the fast NPC phase (as the adversary's turn starts), not earlier.
+3. Shift-click a status icon (for example Stunned) in the token HUD: a small dialog opens (the normal click still toggles). Enter 2 rounds, press Apply: the effect shows the end round.
+4. Shift-click Afflicted: the dialog also asks for a damage formula and type; the effect name shows `[1d4 vital]`. Shift-click Enhanced: attribute and bonus fields. Shift-click Exhausted: a penalty field.
+5. `await api.conditions.apply(npc, 'surprised', { untilEndOfNextTurn: true })` while it is not the adversary's turn: it disappears when the adversary's next turn ends.
+6. `await api.conditions.remove(npc, 'prone')` removes every Prone effect.
+7. With no combat running, apply a condition with `rounds: 1`: a warning says the duration cannot be tracked and the condition has no end.
+
+**Expect:** as described, no console errors. If Shift-click does nothing, report the HUD markup: `document.querySelector('#token-hud [data-status-id]')?.outerHTML`.
+**Result:** [ ] pass  [ ] fail
+
+## #12 Afflicted
+
+**Needs:** GM account, a started combat with a player-owned character (`pc`), ideally a player logged in.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const pc = canvas.tokens.controlled[0].actor;
+await api.conditions.apply(pc, 'afflicted', { data: { formula: '1d4', damageType: 'vital' } });
+await api.conditions.apply(pc, 'afflicted', { data: { formula: '2', damageType: 'keen' } });
+```
+**Steps:**
+1. Two Afflicted effects now exist on the actor (names show the bracket). Activate the PC in the tracker, then activate the next combatant (this ends the PC's turn).
+2. Two separate prompt cards appear for the PC's owner (or the GM), one per instance. Press **Apply** on the first: a damage roll is posted and health drops by the roll; the card changes to "Applied by ...".
+3. Press **Apply** on the second: its own roll and damage (2 keen, reduced by armor deflect).
+4. Press **Undo** on one card: that damage is given back.
+5. Set *Afflicted* to *Auto* in Automation settings and repeat: damage happens without a question, with Undo on the card.
+6. Toggle Afflicted from the token HUD (plain click, no formula) and end the turn: a warning says no damage is set (use Shift-click).
+
+**Expect:** each instance rolls and applies separately; Off produces nothing.
+**Result:** [ ] pass  [ ] fail
+
+## #13 Determined
+
+**Needs:** a player-owned character (`pc`) and a second user logged in as that player; an adversary token to attack.
+**Note on "failed":** the system has no difficulty for skill tests. The button therefore shows on every d20 test card of a Determined character except an attack that clearly hit (total at or above every target defense). On a skill test with no target the player decides whether it failed.
+**Steps:**
+1. Give the PC Determined (token HUD, plain click). Roll a skill test: the chat card shows **Add Opportunity (Determined)** under the roll, for the owner and the GM.
+2. Another player (not the owner) looks at the same card: no button.
+3. Target the adversary and make an attack that clearly beats all its defenses: no button. Make one that misses: the button shows.
+4. Press the button: the card gains a note with an Opportunity icon ("Opportunity added (Determined)"), the Determined status disappears from the token, and the button is gone. Reload the page: the note is still on the card.
+5. Without Determined, roll again: no button on new cards. Set the feature to *Off* and give Determined again: no button.
+
+**Expect:** as described; no console errors.
+**Result:** [ ] pass  [ ] fail
+
+## #14 Disoriented
+
+**Needs:** a test character with a reaction action (for example Reactive Strike) and a weapon.
+**Steps:**
+1. Toggle Disoriented on the token. Roll Perception from the sheet: the dialog opens with disadvantage set and the note "Modified by: Disoriented (senses count as obscured) (disadvantage)"; the card shows two d20 keep-lowest.
+2. Roll Athletics: no disadvantage, no note.
+3. Use the Reactive Strike action: a warning appears naming the character, and the action still goes ahead.
+4. Remove Disoriented, or set the feature to *Off*: no changes to rolls, no warning.
+
+**Expect:** only Perception is affected; reactions warn but are not blocked.
+**Result:** [ ] pass  [ ] fail
+
+## #15 Empowered
+
+**Needs:** a Radiant test character with Investiture below its maximum, a started combat. Test once with `sargas-cosmere-infusion` disabled and once enabled.
+**Steps:**
+1. Toggle Empowered on the token. Roll any skill test: advantage is set and the note says "Modified by: Empowered (advantage)".
+2. Infusion module off: activate the character in the tracker. Investiture jumps to its maximum and a short "Applied automatically" card with Undo appears. Press Undo: the old value returns.
+3. Infusion module on: activate the character: nothing is refilled by this module.
+4. Press *End scene* (token controls) or delete the combat: Empowered is removed (card "Applied automatically").
+5. Set the feature to *Prompt*: step 2 and step 4 show Apply/Skip cards instead.
+
+**Expect:** as described; the refill never happens while the infusion module is active.
+**Result:** [ ] pass  [ ] fail
+
+## #16 Enhanced
+
+**Needs:** a test character with Speed 3 (walk 30 ft is shown on the sheet), and the Handbook's Enhance action if you own it.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const actor = canvas.tokens.controlled[0].actor;
+const before = { phy: actor.system.defenses.phy.value, hp: actor.system.resources.hea.max.value, foc: actor.system.resources.foc.max.value, walk: actor.system.movement.walk.rate.value };
+await api.conditions.apply(actor, 'enhanced', { data: { attribute: 'spd', bonus: 2 } });
+```
+**Steps:**
+1. After a moment the actor has two effects: "Enhanced [+2 Speed]" (the instance, with the status icon) and a second managed effect with the same name that carries the change.
+2. Agility, Light Weaponry, Stealth and Thievery rolls have +2 in the formula. The walk rate moves up (30 to 40 for Speed 3 to 5). `actor.system.defenses.phy.value`, max health and max focus equal `before`.
+3. Apply a second instance (`attribute: 'spd', bonus: 1`) and one for `str`: the bonuses add up per attribute (`actor.system.attributes.spd.bonus` is 3).
+4. `api.conditions.enhancedBonus(actor, "spd")` returns 3 (talent features use it).
+5. Remove the Enhanced status (HUD): all Enhanced effects go and the values return. Set the feature to *Off*: the mechanical effects disappear while the instance stays.
+6. If you own the Handbook's Enhance action, use it and add an instance too: both work; the Handbook's own effect is not duplicated or removed by this module.
+
+**Expect:** as described, defenses and maxima never change.
+**Result:** [ ] pass  [ ] fail
+
+## #17 Exhausted
+
+**Needs:** a test character.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const actor = canvas.tokens.controlled[0].actor;
+await api.conditions.apply(actor, 'exhausted', { data: { penalty: 2 } });
+await api.conditions.apply(actor, 'exhausted', { data: { penalty: 1 } });
+```
+**Steps:**
+1. The token shows Exhausted with 3 stacks (`api.effects.getStatusStacks(actor, 'exhausted')` is 3).
+2. Roll any skill test: the formula has `- 3` and the note says "Modified by: Exhausted (-3)". Do it with the dialog and with the skip-dialog key; also an attack.
+3. To see the floor: lower the actor's skill so a roll can total under 0 (or apply 10 stacks and roll a low die): the card total shown by the chat roll never goes below 0. (The per-die breakdown in the card may still show the unfloored number; report if the headline total is negative.)
+4. Rest: use the sheet's long rest. An "Applied automatically" card appears and the stacks drop to 2; rest again to 1, and again: the status is removed at 0. Short rest does nothing.
+5. Press Undo on the rest card: the stack comes back.
+
+**Expect:** exactly as described.
+**Result:** [ ] pass  [ ] fail
+
+## #18 Focused
+
+**Needs:** a test character with an action that costs 2 focus (create one on the actor if needed: an action with a focus consumption of 2).
+**Steps:**
+1. Without Focused, use the action: the consume dialog lists 2 focus. Cancel.
+2. Toggle Focused on the token and use the action again: the dialog opens (it may redraw once) showing **1** focus, with a note "Modified by: Focused (-1 focus)". Continue: only 1 focus is spent.
+3. Cancel the dialog while Focused, remove Focused, use the action: the full cost of 2 shows (nothing stuck on the item).
+4. Try an action with a 1 focus cost: it costs 0. An action with a variable cost (min 1, max none): the minimum becomes 0.
+5. Set the feature to *Off*: full cost again.
+
+**Known limit:** the reduction only happens in the consume dialog. In this system version a use that skips the dialog consumes nothing at all, so there is no cost to reduce; focus paid by hand on the sheet is not changed.
+**Expect:** as described, no console errors. If the dialog does not redraw, report `Hooks.once('renderApplicationV2', (a) => console.log(a.constructor.name, Object.keys(a)))` output while the dialog opens.
+**Result:** [ ] pass  [ ] fail
+
+## #19 Movement conditions: Immobilized, Restrained, Slowed, Prone
+
+**Needs:** GM account and a player account that owns a test character `pc` (Speed 3: walk 30 ft on the sheet) with a token. A second character `foe` with a melee weapon and a ranged weapon. A started combat for the Prone part.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const pc = game.actors.getName('PC');
+const walk = () => pc.system.movement.walk.rate.value;
+```
+**Steps:**
+1. **Slowed.** Toggle Slowed on the token (HUD): after a moment `walk()` is 15. Remove it: 30 again. The managed effect "Slowed (halved movement)" appears and disappears.
+2. **Halving follows the base.** While Slowed, apply `api.conditions.apply(pc, 'enhanced', { data: { attribute: 'spd', bonus: 2 } })`: the walk base goes to 40 and `walk()` becomes 20, not stuck at 15.
+3. **Immobilized.** Toggle it: `walk()` is 0. Logged in as the player, drag the token: it does not move and a warning says the character cannot move. As the GM, drag it: it moves, with an info notice (the GM override). Remove it: `walk()` is 30 and the player can move.
+4. **Slowed and Immobilized together:** `walk()` is 0; remove Immobilized: 15.
+5. **Restrained.** Toggle it: `walk()` 0, dragging blocked as above. Roll a skill test with the dialog: it opens with disadvantage, the note "Modified by: Restrained (disadvantage)" and a checkbox "This is a test to escape". Tick it: the die returns to a single d20 and the note disappears; untick: disadvantage again. Rolling with the skip-dialog key keeps the disadvantage (no switch there).
+6. **Prone.** Toggle Prone: the token also gets Slowed (`walk()` 15) and a "Slowed (Prone)" effect. Attack the prone token with the melee weapon: the attack dialog starts with advantage and the note "Target is Prone (melee)". With the ranged weapon: no advantage.
+7. **Stand up.** In combat, activate the prone PC in the tracker: a card "Prone: PC" with **Stand up** appears for the player (and the GM). Press it: Prone and the Slowed from Prone vanish, `walk()` is 25 ("Just stood up (-5 movement)"). Activate the next combatant, then the PC again in the next round: the penalty disappears at the start of that turn (`walk()` 30). Also `api.conditions.standUp(pc)` does the same.
+8. Set a feature to *Off* (for example Slowed) and toggle the condition: nothing changes.
+
+**Expect:** each condition changes movement as described and removing it restores the value.
+**If dragging is not blocked:** report `Hooks.once('preUpdateToken', (...a) => console.log(a))` output while dragging (the module blocks through `preUpdateToken`).
+**Result:** [ ] pass  [ ] fail
+
+## #20 Stunned and Surprised
+
+**Needs:** GM account, a player-owned character `pc` (set to Slow in the tracker) and an adversary, in a started combat. A reaction action (for example Reactive Strike) on the PC.
+**Steps:**
+1. **Stunned.** Toggle Stunned on the PC. Activate the PC in the tracker: a card "Stunned: PC" appears for the player and the GM, saying the reduced actions and no reaction (a reminder; nothing is enforced). Use the Reactive Strike action: a warning appears and the action still happens.
+2. **Surprised, no fast turn.** Remove Stunned, toggle Surprised on the PC. In the combat tracker, press the PC's Fast/Slow toggle while it is Slow: a warning says a Surprised character cannot take a fast turn and the toggle does not change. Switching Fast to Slow still works.
+3. **Surprised ends after the next turn.** With Surprised still on, activate the PC: the notice card appears. Activate the next combatant (this ends the PC's turn): the Surprised status is removed. Check the console for no errors.
+4. **Applied mid-turn.** Activate the PC, then toggle Surprised on during its turn and end the turn: it is **not** removed. At its next turn's start the card appears again and it is removed when that turn ends.
+5. Set a feature to *Off*: no cards, no warnings, no blocking.
+
+**Expect:** as described. A Surprised PC cannot toggle to Fast and the condition is gone after their next turn.
+**Result:** [ ] pass  [ ] fail
+
+## #21 Unconscious
+
+**Needs:** GM account, a player-owned character `pc`, an adversary `npc`, a started combat. Put the PC on Fast in the tracker for step 3.
+**Steps:**
+1. **At 0 health.** Reduce the PC to 0 health with damage (`await pc.applyDamage({ amount: 999, type: 'keen' })`). A prompt card "Unconscious: PC" appears for the player (or GM). Press **Apply**: the PC gets Unconscious, then Prone (and Slowed from Prone), movement is 0, and the card offers Undo (which removes both). The same with *Auto* removes the question.
+2. **Gaining it another way.** Remove both, toggle Unconscious on the HUD: Prone appears as well.
+3. **Forced slow.** While the PC is Unconscious and was Fast, it switches to Slow by itself; pressing the Fast toggle in the tracker is refused with a warning.
+4. **Regain at turn end.** Activate the PC and then the next combatant: a card "Regain consciousness: PC" with a button appears for the player. At 0 health pressing it restores 1 health and removes Unconscious (Prone stays; use Stand up). It appears again at the end of every turn while still Unconscious.
+5. **Healed PC.** Heal the Unconscious PC through the system (`await pc.applyDamage({ amount: 5, type: 'healing' })`): the same Regain card appears (offered, not automatic). Pressing it removes Unconscious without touching health.
+6. **Adversary.** Reduce `npc` to 0 (prompt, Apply), then heal it to 1 or more: a prompt "Wakes up" appears; Apply removes Unconscious.
+7. As a non-owner player: the cards are not visible; as the GM, buttons work on any card.
+
+**Known limits:** healing that writes health directly (not through the system's damage application) is not noticed; the condition has no tracker effect for an adversary's death.
+**Expect:** a PC at 0 health becomes Unconscious and Prone and can wake at the end of their turn.
+**Result:** [ ] pass  [ ] fail

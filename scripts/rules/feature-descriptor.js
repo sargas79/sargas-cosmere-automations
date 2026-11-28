@@ -12,6 +12,7 @@
  * @property {string | string[]} [id] `system.id`; an array means any of.
  * @property {string | string[]} [power] `system.power`.
  * @property {string | string[]} [modality] `system.modality`, e.g. `stance`.
+ * @property {string | string[]} [status] A status id such as `prone`: the actor must have it. Alone it needs no item; mixed with item keys, both must hold.
  *
  * @typedef {Object} FeatureDescriptor
  * @property {string} id Unique, e.g. `stance.vigilant-stance`.
@@ -24,11 +25,14 @@
  * @property {Record<string, Function>} [hooks] Handlers keyed by hook key (see core/registry.js).
  * @property {Function} [rollMods] `(ctx) => modifier | modifier[]` for the roller.
  * @property {Function} [targetRollMods] `(ctx) => modifier | modifier[]` when this actor is the target of an attack.
- * @property {Array<unknown>} [effects] Managed effect definitions, used by features that need them.
+ * @property {Array<unknown> | Function} [effects] Managed effects that exist while the feature applies to an actor: a list of
+ *   effect specs, or `(ctx) => spec | spec[]` (`key`, `name`, `changes`, `statuses`, `data`; `feature` and `origin` are filled in).
+ *   core/status-sync.js keeps them in step with the actor and removes them when the feature stops applying.
+ * @property {Function} [consumptionMods] `(ctx) => { resource, delta, label? } | Array` changing what an item use costs in the consume dialog.
  */
 
 const MODES = ['auto', 'prompt', 'off'];
-const MATCH_KEYS = ['type', 'id', 'power', 'modality'];
+const MATCH_KEYS = ['type', 'id', 'power', 'modality', 'status'];
 const ID_PATTERN = /^[a-z0-9][a-z0-9._-]*$/;
 
 /**
@@ -79,7 +83,7 @@ export function validateDescriptor(descriptor, options = {}) {
     }
     for (const [key, value] of Object.entries(criteria)) {
       if (!MATCH_KEYS.includes(key)) {
-        errors.push(`match.${key} is not allowed: items are matched by ${MATCH_KEYS.join(', ')} only, never by name`);
+        errors.push(`match.${key} is not allowed: items are matched by type, id, power and modality, and actors by status, never by name`);
       } else if (!isStringOrStrings(value)) {
         errors.push(`match.${key} must be a non-empty string or array of strings`);
       }
@@ -97,7 +101,8 @@ export function validateDescriptor(descriptor, options = {}) {
       }
     }
   }
-  for (const key of ['rollMods', 'targetRollMods']) {
+  if (d.effects !== undefined && typeof d.effects !== 'function' && !Array.isArray(d.effects)) errors.push('effects must be a list or a function');
+  for (const key of ['rollMods', 'targetRollMods', 'consumptionMods']) {
     if (d[key] !== undefined && typeof d[key] !== 'function') errors.push(`${key} must be a function`);
   }
   return errors;

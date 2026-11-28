@@ -245,7 +245,8 @@ implemented the first time it appears and only verified later.
 | Create GitHub issues | **Haiku** | Labels (`m0`…, `feature`, `condition`, `stance`, `talent`, `triage`), milestones, one epic per milestone with task issues as sub-issues, copied from Opus' specs |
 | Implement | **Sonnet** | One branch and PR per issue (`feat/<issue>-<slug>`, "Closes #n"), with unit tests and TESTING.md steps |
 | Validate | **Opus** | Reviews each PR against the issue's acceptance criteria, the plan and the no-rules-text rule |
-| Test in Foundry and merge | **You** | Run the TESTING.md steps on your server and merge |
+| Merge | **Opus** | Merges each milestone PR after review and green CI (one PR per milestone, one commit per issue) |
+| Test in Foundry | **You** | Runs TESTING.md and the Handbook ID check in v13 once every milestone is in |
 
 Issues and PRs are written in our own words, with Handbook page numbers instead of quotes.
 
@@ -257,7 +258,7 @@ Issues and PRs are written in our own words, with Handbook page numbers instead 
 |---|---|---|
 | R1 | Fast-forward rolls skip `preRollConfiguration`, so modifiers would be lost | Apply the same modifiers in `preRoll` by editing the roll's options/terms; verify both paths |
 | R2 | Attribute `bonus` may feed derived defenses, which Enhanced must not change | Check derived data; if needed, apply Enhanced to skill and movement values instead of the attribute |
-| R3 | The premium module might already ship effects for some conditions or talents | Read its compendium (read-only, through your open Foundry tab) at each triage; never double-apply |
+| R3 | The premium module might already ship effects for some conditions or talents, and its ids can't be read during development | Ids are derived (slugged names, checked against the Luraneth export and sargas-cosmere-infusion) and kept in `scripts/data/handbook-ids.js`; the in-module *Handbook ID check* lists wrong ids and items that already carry effects, run once in v13 |
 | R4 | System updates change hooks or data paths | Compatibility pinned to cosmere-rpg 3.1.x; `compat.js` warns on unknown versions |
 | R5 | Overlap with the infusion module | Features list `skipIf: ['sargas-cosmere-infusion']`; checked in M1 for Empowered |
 | R6 | Action economy isn't tracked by the system, so Stunned/Surprised can only inform, not enforce | Turn-start notices and reaction warnings now; a full action tracker could be a later milestone |
@@ -266,6 +267,6 @@ Issues and PRs are written in our own words, with Handbook page numbers instead 
 
 ## 6. Open questions
 
-1. **Merging:** you test in Foundry and merge each PR yourself (as above), or Opus may merge after review once you've tested?
+1. ~~Merging~~: decided, Opus merges each milestone PR after its review passes and CI is green. The owner tests everything in v13 once all milestones are implemented.
 2. ~~Issue batches~~: decided, all milestones' issues are created up front; triage adds the per-talent specs later.
 3. **Action economy:** keep it out (notices only, as in R6), or add an action/reaction tracker milestone after M2?

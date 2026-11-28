@@ -210,7 +210,7 @@ export function adjustStatusStacks(actor, statusId, delta, options = {}) {
 /* --- Switching a feature off --- */
 
 /** Every actor in the world, plus the actors of unlinked tokens on any scene. */
-function allActors() {
+export function allActors() {
   /** @type {Map<string, any>} */
   const actors = new Map();
   for (const actor of game.actors) actors.set(actor.uuid, actor);
@@ -256,6 +256,10 @@ export async function sweepExpired(actors, event) {
 export function initEffects() {
   Hooks.on(MODULE_HOOKS.phaseStart, (/** @type {any} */ payload) => {
     sweepExpired(payload.combatActors ?? [], { type: 'phaseStart', round: payload.round, phase: payload.phase }).catch((err) => warn('Could not remove expired effects', err));
+  });
+  Hooks.on(MODULE_HOOKS.turnStart, (/** @type {any} */ payload) => {
+    if (!payload.actor) return;
+    sweepExpired([payload.actor], { type: 'turnStart', round: payload.round }).catch((err) => warn('Could not remove expired effects', err));
   });
   Hooks.on(MODULE_HOOKS.turnEnd, (/** @type {any} */ payload) => {
     if (!payload.actor) return;

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { actorHasMatch, findItem, findItems, itemMatches, itemMatchesAny } from '../scripts/core/match.js';
+import { actorHasMatch, findItem, findItems, findMatched, findStatusEffects, itemMatches, itemMatchesAny } from '../scripts/core/match.js';
 
 const vigilant = { type: 'talent', name: 'Vigilant Stance', system: { id: 'vigilant-stance', modality: 'stance' } };
 const flame = { type: 'talent', name: 'Flamestance', system: { id: 'flamestance', modality: 'stance' } };
@@ -72,4 +72,39 @@ test('itemMatchesAny treats an empty match as unrestricted', () => {
   assert.ok(itemMatchesAny(sword, null));
   assert.ok(itemMatchesAny(sword, [{ id: 'hardy' }, { type: 'weapon' }]));
   assert.ok(!itemMatchesAny(sword, { id: 'hardy' }));
+});
+
+const effectFor = (status, extra = {}) => ({ statuses: new Set([status]), disabled: false, ...extra });
+const withStatuses = (ids, effects = [], items = []) => ({ items, effects, statuses: new Set(ids) });
+
+test('status criteria hold only while the actor has the status', () => {
+  const prone = withStatuses(['prone'], [effectFor('prone')]);
+  assert.ok(actorHasMatch(prone, { status: 'prone' }));
+  assert.ok(!actorHasMatch(withStatuses([]), { status: 'prone' }));
+  assert.ok(actorHasMatch(prone, { status: ['slowed', 'prone'] }));
+  assert.ok(!actorHasMatch(null, { status: 'prone' }));
+});
+
+test('status mixed with item keys needs both', () => {
+  const both = withStatuses(['prone'], [], [hardy]);
+  assert.ok(actorHasMatch(both, { status: 'prone', id: 'hardy' }));
+  assert.ok(!actorHasMatch(withStatuses([], [], [hardy]), { status: 'prone', id: 'hardy' }));
+  assert.ok(!actorHasMatch(withStatuses(['prone']), { status: 'prone', id: 'hardy' }));
+  assert.deepEqual(findItems(both, { status: 'prone', id: 'hardy' }), [hardy]);
+  assert.deepEqual(findItems(withStatuses([], [], [hardy]), { status: 'prone', id: 'hardy' }), []);
+});
+
+test('a status-only criteria matches no item and an unknown key still fails closed', () => {
+  assert.ok(!itemMatches(hardy, { status: 'prone' }));
+  assert.ok(!actorHasMatch(withStatuses(['prone']), { status: 'prone', name: 'x' }));
+});
+
+test('status effects are exposed with stacks and flags, skipping disabled ones', () => {
+  const exhausted = effectFor('exhausted', { system: { stacks: 3 }, flags: { 'sargas-cosmere-automations': { effect: { data: { a: 1 } } } } });
+  const off = effectFor('exhausted', { disabled: true });
+  const other = effectFor('prone');
+  const actor = withStatuses(['exhausted'], [exhausted, off, other]);
+  assert.deepEqual(findStatusEffects(actor, { status: 'exhausted' }), [exhausted]);
+  assert.deepEqual(findMatched(actor, { status: 'exhausted' }), [exhausted]);
+  assert.deepEqual(findStatusEffects(withStatuses([], [exhausted]), { status: 'exhausted' }), []);
 });
