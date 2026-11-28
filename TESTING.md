@@ -368,3 +368,16 @@ await api.conditions.apply(pc, 'afflicted', { data: { formula: '2', damageType: 
 
 **Expect:** only Perception is affected; reactions warn but are not blocked.
 **Result:** [ ] pass  [ ] fail
+
+## #15 Empowered
+
+**Needs:** a Radiant test character with Investiture below its maximum, a started combat. Test once with `sargas-cosmere-infusion` disabled and once enabled.
+**Steps:**
+1. Toggle Empowered on the token. Roll any skill test: advantage is set and the note says "Modified by: Empowered (advantage)".
+2. Infusion module off: activate the character in the tracker. Investiture jumps to its maximum and a short "Applied automatically" card with Undo appears. Press Undo: the old value returns.
+3. Infusion module on: activate the character: nothing is refilled by this module.
+4. Press *End scene* (token controls) or delete the combat: Empowered is removed (card "Applied automatically").
+5. Set the feature to *Prompt*: step 2 and step 4 show Apply/Skip cards instead.
+
+**Expect:** as described; the refill never happens while the infusion module is active.
+**Result:** [ ] pass  [ ] fail
