@@ -19,9 +19,10 @@ import { vigilantStance } from './stances/vigilant.js';
 import { practicedKata } from './stances/practiced-kata.js';
 import { flamestance, ironstance, vinestance } from './stances/duelist.js';
 import { bloodstance, stonestance, windstance } from './stances/shardbearer.js';
+import { recoverSplit } from './recover/recover.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious, stanceFramework, vigilantStance, practicedKata, flamestance, ironstance, vinestance, stonestance, windstance, bloodstance];
+export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious, stanceFramework, vigilantStance, practicedKata, flamestance, ironstance, vinestance, stonestance, windstance, bloodstance, recoverSplit];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];

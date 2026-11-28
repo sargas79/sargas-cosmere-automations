@@ -547,3 +547,20 @@ const walk = () => pc.system.movement.walk.rate.value;
 **Expect:** Bloodstance changes the Opportunity range on attacks (through roll modifiers) and lowers all three defenses while active.
 **Known limits:** the reminders cover the position-based bonuses; they are not measured or enforced.
 **Result:** [ ] pass  [ ] fail
+
+## #26 Recover: split between health and focus
+
+**Needs:** a player-owned character `pc` with the Recover action (a basic action on every character) and its recovery die; set `pc` to 3 health below max and 5 focus below max (for example `await pc.update({'system.resources.hea.value': pc.system.resources.hea.max.value - 3, 'system.resources.foc.value': pc.system.resources.foc.max.value - 5})`). The system setting for chat apply buttons must be on (it is by default).
+**Steps:**
+1. **Roll.** Use the Recover action. A card with the recovery roll appears; nothing is applied by itself (that is the system's behaviour).
+2. **Dialog.** Press any of the damage or healing apply buttons on the card (hover the card to see them). The system does **not** heal; a dialog "Recover" opens with the roll, a Health field (starting at the missing health, up to it) and a Focus field (the rest, up to what is missing). Rolling 6 gives 3 and 3. Change Health to 1: Focus becomes 5. Change Focus to 2: Health becomes 3 (the most it can take) and the note says 1 is left unused. Values never exceed what is missing.
+3. **Apply.** Press *Recover*. Health and focus on the sheet change by those amounts, a chat line says "Kal recovers 1 health and 5 focus (rolled 6)", and no damage-taken card appears.
+4. **Once.** Press an apply button on the same card again: a warning says it was already applied and nothing changes.
+5. **Cancel.** On a new roll (use *Recover* again after resetting its uses, see #27) close the dialog: nothing changes and the card can still be applied.
+6. **Another actor's selection.** With another token selected, press apply: only the character that used Recover is healed.
+7. **Auto mode.** Set *Recover: split the roll between health and focus* to **Auto**: pressing apply applies health first, rest to focus, with no dialog. **Off**: the system's behaviour (everything to health, to the selected tokens).
+8. **Waking.** With an Unconscious character healed through Recover, check the Unconscious prompts of #21 still appear (the health goes in as healing damage).
+
+**Expect:** rolling 6 with 3 missing health and 5 missing focus can be split 3/3 or any valid mix.
+**If the dialog does not appear:** the apply button was not intercepted; run `Hooks.on('cosmere-rpg.chatMessageInteract', (m, e) => console.log(m, e.currentTarget.dataset))` and report the output.
+**Result:** [ ] pass  [ ] fail

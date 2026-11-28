@@ -70,6 +70,9 @@
         "stonestance": "Stonestance: deflect +1",
         "windstance": "Windstance: Agility advantage",
         "bloodstance": "Bloodstance: wider Opportunity range, all defenses -2"
+      },
+      "recover": {
+        "split": "Recover: split the roll between health and focus"
       }
     },
     "Relay": {
@@ -265,6 +268,20 @@
         "RollLabel": "Bloodstance",
         "EffectName": "Bloodstance: all defenses -2"
       }
+    },
+    "Recover": {
+      "DialogTitle": "Recover: {name}",
+      "Rolled": "{name} rolled {total} on the recovery die. Choose how much goes to health and how much to focus.",
+      "Health": "Health (missing {missing})",
+      "Focus": "Focus (missing {missing})",
+      "Unused": "{count} left unused",
+      "Apply": "Recover",
+      "Cancel": "Cancel",
+      "Invalid": "That split is not possible.",
+      "AlreadyApplied": "This Recover roll was already applied.",
+      "Failed": "Could not apply the Recover split. See the console for details.",
+      "Summary": "{name} recovers {health} health and {focus} focus (rolled {total}).",
+      "SummaryWasted": "{name} recovers {health} health and {focus} focus (rolled {total}, {wasted} left unused)."
     }
   }
 }

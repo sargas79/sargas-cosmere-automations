@@ -105,6 +105,13 @@ export const HOOK_ADAPTERS = {
     gmOnly: true,
     subjects: ([combat]) => combatActors(combat).map((actor) => ({ actor, combat })),
   },
+  // A chat card button was pressed (the system's `chatMessageInteract`): (message, event). The subject is the actor who
+  // made the card, `item` the item it came from (null for cards without one). A pre hook: return false to cancel the press.
+  messageInteract: {
+    event: SYSTEM_HOOKS.chatMessageInteract,
+    pre: true,
+    subjects: ([message, event]) => [{ actor: message?.actorSource ?? message?.speakerActor ?? null, item: message?.itemSource ?? null, message, event }],
+  },
   // An attack was resolved against a target (core/attack-outcome.js): `{ attacker, target, outcome, item, message }`.
   // `attackResolved` runs for features of the attacker, `attackResolvedAsTarget` for features of the target
   // ("when I am missed or hit"). `ctx.item` is the item that attacked.
