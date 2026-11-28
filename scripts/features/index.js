@@ -14,9 +14,10 @@ import { focused } from './conditions/focused.js';
 import { unconscious } from './conditions/unconscious.js';
 import { stunned, surprised } from './conditions/stunned-surprised.js';
 import { immobilized, prone, restrained, slowed } from './conditions/movement.js';
+import { stanceFramework } from './stances/framework.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious];
+export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious, stanceFramework];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];

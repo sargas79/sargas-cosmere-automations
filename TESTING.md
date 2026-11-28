@@ -485,3 +485,18 @@ const walk = () => pc.system.movement.walk.rate.value;
 **Known limits:** healing that writes health directly (not through the system's damage application) is not noticed; the condition has no tracker effect for an adversary's death.
 **Expect:** a PC at 0 health becomes Unconscious and Prone and can wake at the end of their turn.
 **Result:** [ ] pass  [ ] fail
+
+## #22 Stance framework
+
+**Needs:** GM account, a player-owned character `pc` with the Warrior path, Vigilant Stance and at least one more stance talent (for example Flamestance) from the Handbook module, a second stance for the switch test, and an adversary for a combat.
+**Steps:**
+1. **Out of combat, no Practiced Kata.** With no combat started, use the Vigilant Stance action on `pc`. A warning says a stance needs Practiced Kata and `pc.getFlag('cosmere-rpg', 'mode.stance')` stays empty.
+2. **In combat.** Add `pc` and the adversary to a combat and press *Start combat*. Use the Vigilant Stance action: the flag becomes `vigilant-stance` and a public chat line says the character enters the stance.
+3. **Switching.** Use another stance action (for example Flamestance): two chat lines appear (one for leaving, one for entering) and the flag changes. Any managed stance effect of the old stance on `pc` (see #24 and #25) is gone and the new one's is there after a moment, with no stray copies (look at the effects tab).
+4. **End Stance.** Use the End Stance action: the flag becomes `end-stance`, a "leaves" line is posted and all stance effects are gone.
+5. **Scene end.** Enter a stance in combat, then end the combat (or press *End scene* in the token controls). A card "Stance ends" appears (or applies by itself in *Auto*): the stance ends. Press **Undo** on the card if offered: the stance comes back.
+6. **No double effects.** Open a stance talent or its granted action in the compendium and note whether it carries effects. If it has an effect with the same change a feature of this module would add (for example a Physical defense bonus), activate that stance: the effects tab must show **one** copy of the bonus, not two, and the sheet must show the bonus once.
+7. Set *Stances: combat only, notes, end at scene end* to **Off**: out-of-combat entry is allowed again and no notes appear.
+
+**Expect:** as described. Stances are refused out of combat without Practiced Kata, noted in chat, ended at scene end, and switching never leaves two stances' effects behind.
+**Result:** [ ] pass  [ ] fail

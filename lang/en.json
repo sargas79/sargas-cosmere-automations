@@ -59,6 +59,9 @@
         "stunned": "Stunned: turn notice and reaction warning",
         "surprised": "Surprised: notices, no fast turn, ends after the next turn",
         "unconscious": "Unconscious: falls at 0 health, wakes"
+      },
+      "stance": {
+        "framework": "Stances: combat only, notes, end at scene end"
       }
     },
     "Relay": {
@@ -208,6 +211,14 @@
     "Cards": {
       "DoneBy": "Done by {name}",
       "Failed": "The action failed. See the console for details."
+    },
+    "Stances": {
+      "NeedsKata": "{name} cannot enter {stance} outside combat without Practiced Kata.",
+      "Started": "{name} enters {stance}.",
+      "Ended": "{name} leaves {stance}.",
+      "SceneEndTitle": "Stance ends: {name}",
+      "SceneEndSummary": "The scene is over, so the stance ends.",
+      "ReminderTitle": "{stance}: remember"
     }
   }
 }
