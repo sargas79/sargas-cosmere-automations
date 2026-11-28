@@ -4,9 +4,21 @@
  * and it only reacts to an actor that owns an action (or talent) whose `system.id` is `sargas-dev-sample`, so it cannot
  * disturb a real game. Later milestones extend it so each core service can be exercised from the console and the chat.
  */
+import { registerPromptHandler } from '../core/prompt.js';
 
 /** The `system.id` that switches the sample on. Create an action item with this id on a test actor. */
 export const DEV_SAMPLE_ID = 'sargas-dev-sample';
+
+// A named handler, so the card works no matter which user's browser clicks it.
+registerPromptHandler('dev.sample', {
+  apply({ actor, data }) {
+    ui.notifications.info(`Dev sample applied for ${actor?.name ?? '?'} (round ${data?.round ?? '-'}).`);
+    return { appliedAt: Date.now() };
+  },
+  undo({ actor, undoData }) {
+    ui.notifications.info(`Dev sample undone for ${actor?.name ?? '?'} (applied at ${undoData?.appliedAt ?? '-'}).`);
+  },
+});
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor} */
 export const devSample = {
@@ -14,14 +26,19 @@ export const devSample = {
   group: 'dev',
   labelKey: 'SARGAS_CA.Features.dev.sample',
   match: { type: ['action', 'talent'], id: DEV_SAMPLE_ID },
-  defaultMode: 'auto',
+  defaultMode: 'prompt',
   // Only react when the item that was used is the sample item itself.
   hookSubject: 'item',
   hooks: {
     useItem(ctx) {
       const message = `Dev sample reacted to useItem for "${ctx.item.name}" on "${ctx.actor.name}" (mode: ${ctx.mode}).`;
       console.log('sargas-cosmere-automations |', message);
-      ui.notifications.info(message);
+      return ctx.prompt({
+        title: 'Dev sample',
+        summary: `Pretend change for ${ctx.actor.name}. Apply, Skip and Undo only show notifications.`,
+        handler: 'dev.sample',
+        data: { round: game.combat?.round ?? null },
+      });
     },
   },
 };

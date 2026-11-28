@@ -8,17 +8,24 @@ import { api } from './api.js';
 import { snapshotModes } from './core/modes.js';
 import { registry } from './core/registry.js';
 import { initRelay } from './core/relay.js';
+import { initPrompt, prompt } from './core/prompt.js';
 import { DEV_FEATURES, FEATURES } from './features/index.js';
 import { error, log } from './core/log.js';
 
 Hooks.once('init', () => {
   registerSettings();
   initRelay();
+  initPrompt();
   const mod = game.modules.get(MODULE_ID);
   if (mod) mod.api = api;
 });
 
 Hooks.once('setup', () => {
+  // Every feature handler gets `ctx.prompt(...)` already bound to its feature and actor.
+  registry.setContextBinder((ctx) => {
+    ctx.prompt = (/** @type {object} */ options) => prompt({ ...options, featureId: ctx.feature.id, actor: ctx.actor });
+  });
+
   const descriptors = [...FEATURES];
   if (game.settings.get(MODULE_ID, SETTINGS.devFeatures)) descriptors.push(...DEV_FEATURES);
   for (const descriptor of descriptors) {

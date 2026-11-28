@@ -48,6 +48,20 @@
     "Relay": {
       "NoGM": "No GM is online, so this change cannot be made right now.",
       "GMDidNotAnswer": "The GM did not answer in time. Try again."
+    },
+    "Prompt": {
+      "Apply": "Apply",
+      "Skip": "Skip",
+      "Undo": "Undo",
+      "AppliedBy": "Applied by {name}",
+      "AppliedAuto": "Applied automatically",
+      "SkippedBy": "Skipped by {name}",
+      "UndoneBy": "Undone by {name}",
+      "Failed": "Could not apply: {error}",
+      "WaitingFor": "Waiting for {name}",
+      "NoRecipient": "Nobody is online to answer this prompt.",
+      "CannotRunHere": "This prompt was created in another browser session that is no longer available. Run the action again.",
+      "ActionFailed": "The automation failed. See the console for details."
     }
   }
 }

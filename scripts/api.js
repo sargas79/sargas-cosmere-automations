@@ -6,6 +6,7 @@
 import { registry } from './core/registry.js';
 import { findItem, findItems, actorHasMatch } from './core/match.js';
 import { run as relayRun, operationNames } from './core/relay.js';
+import { prompt, registerPromptHandler } from './core/prompt.js';
 import { getMode, getModeMap, resetModes, setMode, setModes } from './core/modes.js';
 
 export const api = {
@@ -17,6 +18,9 @@ export const api = {
   match: { findItem, findItems, actorHasMatch },
   /** GM relay: `relay.run('toggleStatus', { actorUuid, statusId, active })` runs locally or on the GM client. */
   relay: { run: relayRun, operations: operationNames },
+  /** Prompt cards: `prompt({ actor, featureId, title, summary, apply, undo })` and named handlers for cross-client cards. */
+  prompt,
+  registerPromptHandler,
   /** Automation modes. */
   getMode,
   getModeMap,

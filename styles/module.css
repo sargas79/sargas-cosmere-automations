@@ -48,3 +48,44 @@
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
+
+/* Prompt cards */
+.sargas-ca-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.sargas-ca-card .sargas-ca-card-title {
+  font-weight: bold;
+}
+
+.sargas-ca-card .sargas-ca-card-summary,
+.sargas-ca-card .sargas-ca-card-status {
+  margin: 0;
+}
+
+.sargas-ca-card .sargas-ca-card-status {
+  font-style: italic;
+  opacity: 0.8;
+}
+
+.sargas-ca-card .sargas-ca-card-buttons {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.sargas-ca-card .sargas-ca-card-buttons button {
+  flex: 1;
+  margin: 0;
+}
+
+.sargas-ca-card[data-status="skipped"],
+.sargas-ca-card[data-status="undone"] {
+  opacity: 0.7;
+}
+
+.sargas-ca-card[data-status="failed"] .sargas-ca-card-status {
+  color: var(--color-level-error, #b33);
+  opacity: 1;
+}

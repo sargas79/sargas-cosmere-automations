@@ -1,0 +1,16 @@
+<div class="sargas-ca-card" data-status="{{status}}">
+  <header class="sargas-ca-card-title">{{title}}</header>
+  {{#if summary}}<p class="sargas-ca-card-summary">{{summary}}</p>{{/if}}
+  {{#if showButtons}}
+    <div class="sargas-ca-card-buttons">
+      <button type="button" data-sargas-action="apply"><i class="fa-solid fa-check"></i> {{localize "SARGAS_CA.Prompt.Apply"}}</button>
+      <button type="button" data-sargas-action="skip"><i class="fa-solid fa-xmark"></i> {{localize "SARGAS_CA.Prompt.Skip"}}</button>
+    </div>
+  {{/if}}
+  {{#if statusText}}<p class="sargas-ca-card-status">{{statusText}}</p>{{/if}}
+  {{#if showUndo}}
+    <div class="sargas-ca-card-buttons">
+      <button type="button" data-sargas-action="undo"><i class="fa-solid fa-rotate-left"></i> {{localize "SARGAS_CA.Prompt.Undo"}}</button>
+    </div>
+  {{/if}}
+</div>
