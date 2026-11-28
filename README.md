@@ -29,7 +29,7 @@ handle them.
 - Baleful (Investigator): a social cost on resisting the character's influence, decided at the table.
 - Quick Analysis (Investigator): grants a restricted extra action, and action economy is not tracked.
 - Cover Story (Spy): a false identity and a cultural expertise, both character-building choices.
-- High Society Contacts (Spy): the expertise is a build choice and the paid bonus depends on the scene.
+- High Society Contacts (Spy, Diplomat): the expertise is a build choice and the paid bonus depends on the scene.
 - Mercurial Facade (Spy): a narrative disguise, with a consequence the GM decides.
 - Plausible Excuse (Spy): a narrative reaction when discovered.
 - Subtle Takedown (Spy): an Insight attack against Cognitive defense whose on-hit effects are resolved at the table.
@@ -38,6 +38,10 @@ handle them.
 - Shadow Step (Thief): hiding after Disengage is resolved by the GM.
 - Trickster's Hand (Thief): grants a restricted extra action, and action economy is not tracked.
 - Underworld Contacts (Thief): a situational social bonus.
+
+**Envoy**
+
+- Withering Retort (Diplomat): it has to be used before an attack is rolled against the character, which the module cannot catch reliably. Use Steadfast Challenge as a reaction by hand and raise deflect for that attack yourself.
 
 ## Requirements
 

@@ -54,6 +54,10 @@ export const MODULE_HOOKS = Object.freeze({
   determinedUsed: `${MODULE_ID}.determinedUsed`,
   /** `{ actor, targets, condition, source }`: the Envoy's Rousing Presence took effect on `targets` (actors); talents add riders (features/talents/envoy/rousing-presence.js). */
   rousingPresence: `${MODULE_ID}.rousingPresence`,
+  /** `{ actor, target }`: Steadfast Challenge left `target` Disoriented. */
+  steadfastLanded: `${MODULE_ID}.steadfastLanded`,
+  /** `{ actor, target }`: `actor` pacified `target` (marker `pacified`). */
+  pacified: `${MODULE_ID}.pacified`,
   /** `(featureId, newMode, oldMode)`, fired on every client when the mode map changes. */
   modeChanged: `${MODULE_ID}.modeChanged`,
 });

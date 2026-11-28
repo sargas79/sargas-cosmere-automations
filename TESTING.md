@@ -668,3 +668,22 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Expect:** Determined (or Focused) on each chosen ally until the scene ends; focus is charged only for extra targets.
 **Known limits:** the action id is assumed to equal the talent id (`rousing-presence`); if no prompt appears, check the id of the action the talent grants and run the Handbook ID check. Choosing the ally is by targeting a token (or the picker); "can influence" is left to the table.
 **Result:** [ ] pass  [ ] fail
+
+## #35 Envoy: Diplomat specialty
+
+**Needs:** a player-owned character `envoy` with Rousing Presence, Steadfast Challenge, Calm Appeal, Peaceful Solution, Practiced Oratory, Well Dressed and Collected (add them from the Handbook compendium), Discipline 3 and Persuasion 2, at least 6 focus; an ally token `ally` (friendly) and two hostile NPCs `guard` (rival) and `captain` (boss), all in a started combat. Scene units must be feet.
+**Steps:**
+1. **Steadfast Challenge, hit.** Target `guard` and use *Steadfast Challenge* (the item spends 1 focus). The card's hit or miss uses Spiritual defense. On a hit a prompt offers Disoriented. Apply: `guard` is Disoriented through the end of its next turn and is marked. Have `guard` attack `envoy` in that window: the attack dialog is pre-set to disadvantage and the note says "Steadfast Challenge". After `guard`'s next turn ends, the condition and the disadvantage are gone. An attack by `guard` on `ally` is not affected. Undo on the card removes both. Out of combat the prompt applies nothing and says why.
+2. **Steadfast Challenge, several targets.** Target `guard`, `captain` and `ally`; use it. Practiced Oratory offers to charge 1 focus for each extra target (up to Persuasion ranks, 2 here); with a fourth target a notice says it is not covered.
+3. **Calm Appeal, pacify.** After step 1 is applied, a second prompt offers to pacify `guard` for 1 focus. Apply: focus drops by 1 and `game.modules.get('sargas-cosmere-automations').api.markers.targets(game.actors.getName('envoy'), 'pacified')` lists `guard`. Undo removes the marker and refunds the focus. With 0 focus the card fails and nothing is marked.
+4. **Calm Appeal, resisted.** On a *miss* of Steadfast Challenge a prompt offers to drain `guard`'s focus by 3 (Discipline ranks), never below 0.
+5. **Scene end.** End the scene: the pacified marker is gone.
+6. **Peaceful Solution.** Pacify `guard` and then `captain`: when the last non-minion enemy is pacified a chat notice appears for the owner and the GM. Nothing appears while one non-minion enemy is not pacified, and minions are not counted.
+7. **Well Dressed.** Open `envoy`'s sheet: a shirt button in the window header opens *Outfit*. Without Presentable armor and without the *fashionable clothing* box, a Persuasion test has no advantage. Tick the box (or equip armor whose Presentable trait is active): the first Deception, Leadership or Persuasion test of the scene is pre-set to advantage (note "Well Dressed"); the next one is not. Other skills never get it. A cancelled roll dialog does not use it up. End the scene: it is back. Unequipping the armor (or unticking the box) removes the advantage.
+8. **Collected.** Cognitive and Spiritual defense are +2 each (shared with the Agent path, no second effect when the Handbook item has one).
+9. **Modes.** Set Steadfast Challenge, Calm Appeal and Practiced Oratory to **Auto**: effects apply without the card. **Off**: nothing happens.
+
+**Expect:** each talent acts only on its own trigger; Disoriented is the module's timed condition.
+**Known limits:** a pacified character does not stop being pacified when attacked: clear the marker by hand (`api.markers.clear`). The disadvantage covers attacks against `envoy`, not other kinds of test. The action id is assumed to equal the talent id (`steadfast-challenge`): if no prompt appears, check the id of the action the talent grants.
+**Manual talents of this issue:** Withering Retort, High Society Contacts (README).
+**Result:** [ ] pass  [ ] fail

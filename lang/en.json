@@ -89,7 +89,12 @@
         "cheap-shot": "Cheap Shot: Stunned on a hit",
         "double-down": "Double Down: a second Opportunist reroll",
         "surefooted": "Surefooted: movement +10 feet",
-        "rousing-presence": "Rousing Presence: Determined for an ally through the scene"
+        "rousing-presence": "Rousing Presence: Determined for an ally through the scene",
+        "steadfast-challenge": "Steadfast Challenge: Disoriented and a disadvantage against you",
+        "calm-appeal": "Calm Appeal: pacify a challenged target, drain focus on a resist",
+        "peaceful-solution": "Peaceful Solution: notice when every enemy is pacified",
+        "practiced-oratory": "Practiced Oratory: focus for extra targets",
+        "well-dressed": "Well Dressed: advantage on the first social test of the scene"
       }
     },
     "Relay": {
@@ -396,6 +401,33 @@
         "Cancelled": "Cancelled.",
         "NoFocus": "Not enough focus: {cost} needed.",
         "NotApplied": "Could not apply the condition to {name}."
+      },
+      "SteadfastChallenge": {
+        "Title": "Steadfast Challenge: {name} against {target}",
+        "Summary": "The challenge succeeded. Make {target} Disoriented through their next turn, with a disadvantage on attacks against you until then?",
+        "NeedsCombat": "{name} is not in a started combat, so Disoriented (through the next turn) was not applied.",
+        "RollLabel": "Steadfast Challenge"
+      },
+      "CalmAppeal": {
+        "Title": "Calm Appeal: {name} and {target}",
+        "Summary": "Pacify {target} until the end of the scene for {cost} focus?",
+        "NoFocus": "{name} needs 1 focus for Calm Appeal.",
+        "DrainTitle": "Calm Appeal: {target} resisted",
+        "DrainSummary": "{target} resisted the challenge and loses {ranks} focus (your Discipline ranks).",
+        "Drained": "{target} loses {lost} focus."
+      },
+      "PeacefulSolution": {
+        "Title": "Peaceful Solution: {name}",
+        "Summary": "Every non-minion enemy in this combat is pacified. If everyone else agrees to stand down, the combat can end as a conversation."
+      },
+      "PracticedOratory": {
+        "Title": "Practiced Oratory: {name}",
+        "Summary": "Pay {count} focus for the extra targets of this Steadfast Challenge?",
+        "Ignored": "Practiced Oratory pays for only so many extra targets: {count} target(s) are not covered.",
+        "NoFocus": "{name} needs {count} focus for the extra targets."
+      },
+      "WellDressed": {
+        "RollLabel": "Well Dressed"
       }
     },
     "AllyTests": {
