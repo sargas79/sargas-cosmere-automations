@@ -46,7 +46,8 @@
       },
       "condition": {
         "afflicted": "Afflicted: damage at the end of each turn",
-        "determined": "Determined: add an Opportunity to a failed test"
+        "determined": "Determined: add an Opportunity to a failed test",
+        "disoriented": "Disoriented: Perception disadvantage"
       }
     },
     "Relay": {
@@ -134,6 +135,10 @@
       "Determined": {
         "Button": "Add Opportunity (Determined)",
         "Marked": "Opportunity added (Determined)"
+      },
+      "Disoriented": {
+        "RollLabel": "Disoriented (senses count as obscured)",
+        "Reaction": "{name} is Disoriented and cannot use reactions. The reaction is not blocked; the GM decides."
       }
     }
   }

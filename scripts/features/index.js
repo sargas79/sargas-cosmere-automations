@@ -6,9 +6,10 @@
 import { devSample } from './dev-sample.js';
 import { afflicted } from './conditions/afflicted.js';
 import { determined } from './conditions/determined.js';
+import { disoriented } from './conditions/disoriented.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [afflicted, determined];
+export const FEATURES = [afflicted, determined, disoriented];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];

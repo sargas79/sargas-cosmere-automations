@@ -356,3 +356,15 @@ await api.conditions.apply(pc, 'afflicted', { data: { formula: '2', damageType: 
 
 **Expect:** as described; no console errors.
 **Result:** [ ] pass  [ ] fail
+
+## #14 Disoriented
+
+**Needs:** a test character with a reaction action (for example Reactive Strike) and a weapon.
+**Steps:**
+1. Toggle Disoriented on the token. Roll Perception from the sheet: the dialog opens with disadvantage set and the note "Modified by: Disoriented (senses count as obscured) (disadvantage)"; the card shows two d20 keep-lowest.
+2. Roll Athletics: no disadvantage, no note.
+3. Use the Reactive Strike action: a warning appears naming the character, and the action still goes ahead.
+4. Remove Disoriented, or set the feature to *Off*: no changes to rolls, no warning.
+
+**Expect:** only Perception is affected; reactions warn but are not blocked.
+**Result:** [ ] pass  [ ] fail
