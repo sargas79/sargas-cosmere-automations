@@ -109,3 +109,19 @@ export function devotedTargets(targets) {
  * @param {string} userUuid The ally who used Determined.
  */
 export const zealCandidates = (allies, userUuid) => allies.filter((ally) => ally.uuid !== userUuid);
+
+/** `system.id` of the basic Gain Advantage action (the system writes it with an underscore). */
+export const GAIN_ADVANTAGE_IDS = Object.freeze(['gain_advantage', 'gain-advantage']);
+
+/** The marker kind an ally holds for a target they have an advantage against (Guiding Oration). */
+export const GUIDED_ADVANTAGE = 'guided-advantage';
+
+/** Feet from the target within which Guiding Oration's ally must stand. */
+export const GUIDING_RANGE = 10;
+
+/**
+ * Health Rallying Shout restores to an Unconscious ally at 0 health: their recovery die plus the Envoy's Leadership ranks.
+ * @param {number} recoveryRoll
+ * @param {number} leadershipRanks
+ */
+export const rallyHeal = (recoveryRoll, leadershipRanks) => Math.max(0, Math.trunc(recoveryRoll) || 0) + Math.max(0, Math.trunc(leadershipRanks) || 0);

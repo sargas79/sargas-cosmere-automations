@@ -10,7 +10,7 @@
  *   Whether a pacified character stops being pacified (attacked, an ally hurt) is left to the table: clear the marker by hand.
  * - Peaceful Solution: once every non-minion enemy of the combat is pacified by the Envoy, posts a notice to the owner and GM.
  * - Practiced Oratory: charges 1 focus for each extra Steadfast Challenge target (Rousing Presence reads the same allowance).
- * - Well Dressed: advantage on the first Deception, Leadership or Persuasion test of the scene, while dressed for it.
+ * - Well Dressed: advantage on the earliest social test of a scene (Deception, Leadership, Persuasion) while dressed for it.
  *
  * Collected is shared with the Agent path (talents/agent/spy.js). Withering Retort and High Society Contacts are manual (see the README).
  */

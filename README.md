@@ -41,6 +41,7 @@ handle them.
 
 **Envoy**
 
+- Foresight (Mentor): grants an extra reaction, and action economy is not tracked.
 - Withering Retort (Diplomat): it has to be used before an attack is rolled against the character, which the module cannot catch reliably. Use Steadfast Challenge as a reaction by hand and raise deflect for that attack yourself.
 
 ## Requirements

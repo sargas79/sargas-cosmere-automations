@@ -706,3 +706,21 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** Stalwart Presence is charged 1 focus per target of the Rousing Presence (the talent speaks of one target). "Allies you can influence" and "can sense" are left to the table: the pickers list the scene's allies. The bonus from Customary Garb follows the outfit toggle, which the module cannot check against what the sheet shows. Aid is matched by the action id `aid`.
 **Shared talents:** Composed and Customary Garb are done here for every path that offers them; Collected and High Society Contacts were done with the Agent path.
 **Result:** [ ] pass  [ ] fail
+
+## #37 Envoy: Mentor specialty
+
+**Needs:** a player-owned character `envoy` with Rousing Presence, Instill Confidence, Lessons in Patience, Rallying Shout, Practical Demonstration, Sound Advice, Guiding Oration and Mighty (add them from the Handbook compendium), Leadership 3, at least 6 focus; allies `ally` and `friend` (friendly tokens, `friend` more than 10 feet from the enemy, `ally` within 10 feet) and a hostile NPC `guard`, in a started combat. Scene units must be feet.
+**Steps:**
+1. **Instill Confidence.** Target `ally`, use *Rousing Presence* and Apply: a dialog asks Determined or Focused. Choosing Focused makes `ally` Focused through the end of the scene. Without the talent no question is asked.
+2. **Lessons in Patience.** After a Rousing Presence is applied, `ally` recovers 1 focus (a short card, applied automatically; Applied Motivation adds to it when the Envoy has it). With the feature on **Prompt** a card asks first.
+3. **Rallying Shout.** Make `ally` Unconscious at 0 health, target them and use Rousing Presence: after Apply a second prompt offers to wake them. Apply: Unconscious is gone, their recovery die is rolled in chat and they heal that plus 3 (Leadership ranks). An Unconscious ally with health left is only woken. A conscious target offers nothing.
+4. **Practical Demonstration.** Hit `guard` with an attack, or succeed on a Gain Advantage test against `guard` (target it): a prompt offers a Rousing Presence with no action cost and no focus. Apply: a picker asks which ally, then the Rousing Presence applies as in the Rousing Presence section. A miss offers nothing; each card is offered once. Gain Advantage must have a target for the module to see its result.
+5. **Sound Advice.** As `envoy`'s player, with `envoy` selected or set as your character, have `ally` roll a skill test: a **Sound Advice for Ally (1 focus)** button appears on the card for `envoy` only (no button on `envoy`'s own tests, none with 0 focus, none on a test against targets that clearly succeeded). Press it: a prompt offers Rousing Presence on `ally` for 1 focus; Apply charges the focus and applies it. The button works once per card.
+6. **Guiding Oration.** Succeed on a Gain Advantage test against `guard`: a prompt offers to guide an ally. Apply: a dialog lists the allies within 10 feet of `guard` (not `friend`, not `envoy`); pick `ally`. `ally`'s next test with `guard` targeted is pre-set to advantage (note "Guiding Oration") and the marker is spent by that test (a second test has no advantage). If `ally` does not roll before the end of their next turn, the marker is gone. Undo on the card removes it.
+7. **Mighty.** Shared with the Agent path (see #31): hit with a weapon attack and the Mighty prompt appears for `envoy` too.
+8. **Modes.** Set Guiding Oration, Practical Demonstration and Sound Advice to **Auto**: the offers apply without a card (the pickers still ask). **Off**: nothing happens. The always-on entry *Guiding Oration: the marked ally's advantage* can be switched off on its own.
+
+**Expect:** each trigger fires once per card; focus is only charged for what was applied.
+**Known limits:** "can influence" and distance for Sound Advice are left to the table (any ally of the roller with a button); Guiding Oration measures 10 feet between tokens on the scene; Gain Advantage results are seen only when the roll has a target. The marker is spent by the next test with `guard` targeted, whichever skill it uses. Foresight is manual.
+**Manual talents of this issue:** Foresight (README). Mighty was done with the Agent path.
+**Result:** [ ] pass  [ ] fail
