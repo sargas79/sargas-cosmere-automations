@@ -11,9 +11,10 @@ import { empowered } from './conditions/empowered.js';
 import { enhanced } from './conditions/enhanced.js';
 import { exhausted } from './conditions/exhausted.js';
 import { focused } from './conditions/focused.js';
+import { immobilized, prone, restrained, slowed } from './conditions/movement.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused];
+export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];

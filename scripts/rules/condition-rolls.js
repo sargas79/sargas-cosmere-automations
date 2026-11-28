@@ -47,3 +47,13 @@ export function exhaustedMod(stacks, label) {
  * @param {number} total
  */
 export const floorAtZero = (total) => Math.max(0, total);
+
+/**
+ * Is this item a melee attack? The attack type lives on the weapon (or on the item itself); an item with no attack data
+ * counts as melee, which is the system's default attack type.
+ * @param {any} item
+ */
+export function isMeleeAttack(item) {
+  const type = item?.system?.attack?.type ?? item?.parent?.system?.attack?.type;
+  return type === undefined || type === 'melee';
+}

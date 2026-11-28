@@ -434,3 +434,25 @@ await api.conditions.apply(actor, 'exhausted', { data: { penalty: 1 } });
 **Known limit:** the reduction only happens in the consume dialog. In this system version a use that skips the dialog consumes nothing at all, so there is no cost to reduce; focus paid by hand on the sheet is not changed.
 **Expect:** as described, no console errors. If the dialog does not redraw, report `Hooks.once('renderApplicationV2', (a) => console.log(a.constructor.name, Object.keys(a)))` output while the dialog opens.
 **Result:** [ ] pass  [ ] fail
+
+## #19 Movement conditions: Immobilized, Restrained, Slowed, Prone
+
+**Needs:** GM account and a player account that owns a test character `pc` (Speed 3: walk 30 ft on the sheet) with a token. A second character `foe` with a melee weapon and a ranged weapon. A started combat for the Prone part.
+```js
+const api = game.modules.get('sargas-cosmere-automations').api;
+const pc = game.actors.getName('PC');
+const walk = () => pc.system.movement.walk.rate.value;
+```
+**Steps:**
+1. **Slowed.** Toggle Slowed on the token (HUD): after a moment `walk()` is 15. Remove it: 30 again. The managed effect "Slowed (halved movement)" appears and disappears.
+2. **Halving follows the base.** While Slowed, apply `api.conditions.apply(pc, 'enhanced', { data: { attribute: 'spd', bonus: 2 } })`: the walk base goes to 40 and `walk()` becomes 20, not stuck at 15.
+3. **Immobilized.** Toggle it: `walk()` is 0. Logged in as the player, drag the token: it does not move and a warning says the character cannot move. As the GM, drag it: it moves, with an info notice (the GM override). Remove it: `walk()` is 30 and the player can move.
+4. **Slowed and Immobilized together:** `walk()` is 0; remove Immobilized: 15.
+5. **Restrained.** Toggle it: `walk()` 0, dragging blocked as above. Roll a skill test with the dialog: it opens with disadvantage, the note "Modified by: Restrained (disadvantage)" and a checkbox "This is a test to escape". Tick it: the die returns to a single d20 and the note disappears; untick: disadvantage again. Rolling with the skip-dialog key keeps the disadvantage (no switch there).
+6. **Prone.** Toggle Prone: the token also gets Slowed (`walk()` 15) and a "Slowed (Prone)" effect. Attack the prone token with the melee weapon: the attack dialog starts with advantage and the note "Target is Prone (melee)". With the ranged weapon: no advantage.
+7. **Stand up.** In combat, activate the prone PC in the tracker: a card "Prone: PC" with **Stand up** appears for the player (and the GM). Press it: Prone and the Slowed from Prone vanish, `walk()` is 25 ("Just stood up (-5 movement)"). Activate the next combatant, then the PC again in the next round: the penalty disappears at the start of that turn (`walk()` 30). Also `api.conditions.standUp(pc)` does the same.
+8. Set a feature to *Off* (for example Slowed) and toggle the condition: nothing changes.
+
+**Expect:** each condition changes movement as described and removing it restores the value.
+**If dragging is not blocked:** report `Hooks.once('preUpdateToken', (...a) => console.log(a))` output while dragging (the module blocks through `preUpdateToken`).
+**Result:** [ ] pass  [ ] fail

@@ -51,7 +51,11 @@
         "empowered": "Empowered: advantage, Investiture refill, ends with the scene",
         "enhanced": "Enhanced: attribute bonus",
         "exhausted": "Exhausted: penalty on tests, eased by long rests",
-        "focused": "Focused: focus costs 1 less"
+        "focused": "Focused: focus costs 1 less",
+        "immobilized": "Immobilized: no movement",
+        "restrained": "Restrained: no movement, disadvantage",
+        "slowed": "Slowed: movement halved",
+        "prone": "Prone: Slowed, melee advantage, stand up"
       }
     },
     "Relay": {
@@ -160,7 +164,25 @@
       },
       "Focused": {
         "Label": "Focused (-1 focus)"
+      },
+      "Movement": {
+        "Immobilized": "Immobilized",
+        "Restrained": "Restrained",
+        "Slowed": "Slowed (halved movement)",
+        "SlowedByProne": "Slowed (Prone)",
+        "EscapeTest": "This is a test to escape (no disadvantage)",
+        "ProneTarget": "Target is Prone (melee)",
+        "StandUp": "Stand up",
+        "StandUpPenalty": "Just stood up (-5 movement)",
+        "ProneTitle": "Prone: {name}",
+        "ProneSummary": "Standing up ends Prone and takes 5 feet off movement until your next turn starts.",
+        "Blocked": "{name} cannot move: {condition}.",
+        "GMOverride": "{name} is {condition}. You moved the token as GM."
       }
+    },
+    "Cards": {
+      "DoneBy": "Done by {name}",
+      "Failed": "The action failed. See the console for details."
     }
   }
 }

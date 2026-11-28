@@ -12,6 +12,7 @@ import { initPrompt, prompt } from './core/prompt.js';
 import { initEffects } from './core/effects.js';
 import { initTiming } from './core/timing.js';
 import { initRollMods } from './core/roll-mods.js';
+import { initConditionCards } from './core/condition-cards.js';
 import { initConsumption } from './core/consumption.js';
 import { initChatNotes } from './core/chat-notes.js';
 import { initStatusSync } from './core/status-sync.js';
@@ -30,6 +31,7 @@ Hooks.once('init', () => {
   initStatusSync();
   initChatNotes();
   initConsumption();
+  initConditionCards();
   initConditionDialog();
   const mod = game.modules.get(MODULE_ID);
   if (mod) mod.api = api;

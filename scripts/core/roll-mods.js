@@ -52,7 +52,8 @@ function gather({ actor, context, item, skillId, attributeId, base }) {
       entries.push({ featureId: feature.id, featureLabel: featureLabel(feature), modifier });
     }
   }
-  return entries.length ? combineModifiers(entries, base) : null;
+  // `entries` and `base` stay with the result so the roll dialog can recompute it when the player switches a modifier off.
+  return entries.length ? { ...combineModifiers(entries, base), entries, base } : null;
 }
 
 /**
@@ -123,7 +124,7 @@ function onPreRoll(roll, source, config) {
 
     if (combined.changed) applyToRoll(roll, combined);
     roll.options[MODULE_ID] = { applied: true, notes: combined.notes };
-    if (data && typeof data === 'object') forDialog.set(data, combined);
+    if (data && typeof data === 'object') forDialog.set(data, { ...combined, roll });
   } catch (err) {
     error('Roll modifiers failed on a roll; the roll goes ahead unchanged', err);
   }
@@ -196,6 +197,36 @@ function notesText(notes) {
 }
 
 /**
+ * Checkboxes for modifiers the player may switch off for this test (Restrained's escape test). Switching one off
+ * recomputes the advantage the dialog starts from; the note on the roll is rewritten to match.
+ * @param {any} app
+ * @param {any} combined The record kept for this roll (combined modifiers plus entries, base and the roll).
+ */
+function buildToggles(app, combined) {
+  const disabled = (app._sargasDisabled ??= new Set());
+  const box = document.createElement('div');
+  box.className = 'sargas-ca-dialog-toggles';
+  for (const toggle of combined.toggles) {
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'checkbox';
+    input.checked = disabled.has(toggle.id);
+    input.addEventListener('change', () => {
+      if (input.checked) disabled.add(toggle.id);
+      else disabled.delete(toggle.id);
+      const next = combineModifiers(combined.entries, combined.base, { disabled });
+      app.data.skillTest.advantageMode = next.advantageMode;
+      if (combined.roll?.options?.[MODULE_ID]) combined.roll.options[MODULE_ID].notes = next.notes;
+      combined.notes = next.notes;
+      void app.render();
+    });
+    label.append(input, ` ${toggle.label}`);
+    box.append(label);
+  }
+  return box;
+}
+
+/**
  * The roll configuration dialog opened for a roll we modified: pre-fill its advantage and show what changed.
  * Works for any ApplicationV2 that carries `data.skillTest.data`; the attack dialog does not match (its data is
  * a different object), which is right because attacks are handled in the configuration hook.
@@ -217,12 +248,14 @@ function onRenderDialog(app, element) {
         return;
       }
     }
+    for (const old of element.querySelectorAll('.sargas-ca-dialog-note, .sargas-ca-dialog-toggles')) old.remove();
+    const form = element.querySelector('form') ?? element;
+    if (combined.toggles?.length) form.append(buildToggles(app, combined));
     if (!combined.notes.length) return;
-    for (const old of element.querySelectorAll('.sargas-ca-dialog-note')) old.remove();
     const note = document.createElement('div');
     note.className = 'sargas-ca-dialog-note';
     note.textContent = `${game.i18n.localize('SARGAS_CA.RollMods.AppliedBy')} ${notesText(combined.notes)}`;
-    (element.querySelector('form') ?? element).append(note);
+    form.append(note);
   } catch (err) {
     error('Could not add roll modifier notes to the roll dialog', err);
   }

@@ -9,6 +9,8 @@
  *   { bonus: 2 }                   flat bonus (negative for a penalty)
  *   { opportunity: 2 }             widen the Opportunity range by 2 (Opportunity on 18 and up instead of 20)
  *   { label: 'text' }              optional label for the roll note; defaults to the feature's name
+ *   { optional: { id, label } }    the player may switch this modifier off for one test in the roll dialog
+ *                                  (advantage and disadvantage only; flat bonuses are already on the roll)
  *
  * Advantage and disadvantage cancel one for one: the net count decides, and it never stacks beyond a single
  * extra d20, exactly as the system's own roll dialog works.
@@ -23,6 +25,7 @@
  * @property {number} [bonus]
  * @property {number} [opportunity] How many points to widen the Opportunity range by.
  * @property {string} [label]
+ * @property {{ id: string, label: string }} [optional]
  *
  * @typedef {Object} ModEntry One feature's modifier, as collected by the registry.
  * @property {string} featureId
@@ -39,6 +42,7 @@
  * @property {number | undefined} opportunity The new Opportunity threshold, when widened.
  * @property {Note[]} notes What each feature did, for the roll note.
  * @property {boolean} changed Whether anything about the roll differs from before.
+ * @property {Array<{ id: string, label: string, featureId: string }>} toggles Modifiers the player may switch off in the dialog.
  */
 
 /** The d20 result at or above which an Opportunity happens unless something changes it. */
@@ -59,14 +63,16 @@ function count(value) {
 /**
  * Cleans one modifier into numbers. Unknown keys are dropped.
  * @param {unknown} raw
- * @returns {{ advantage: number, disadvantage: number, bonus: number, opportunity: number, label?: string }}
+ * @returns {{ advantage: number, disadvantage: number, bonus: number, opportunity: number, label?: string, optional?: { id: string, label: string } }}
  */
 export function normalizeModifier(raw) {
   const m = /** @type {Record<string, unknown>} */ (raw && typeof raw === 'object' ? raw : {});
   const bonus = typeof m.bonus === 'number' && Number.isFinite(m.bonus) ? Math.trunc(m.bonus) : 0;
   const widen = typeof m.opportunity === 'number' && Number.isFinite(m.opportunity) ? Math.max(0, Math.trunc(m.opportunity)) : 0;
   const out = { advantage: count(m.advantage), disadvantage: count(m.disadvantage), bonus, opportunity: widen };
-  return typeof m.label === 'string' && m.label ? { ...out, label: m.label } : out;
+  const optional = m.optional && typeof m.optional === 'object' ? /** @type {any} */ (m.optional) : null;
+  const withLabel = typeof m.label === 'string' && m.label ? { ...out, label: m.label } : out;
+  return optional && typeof optional.id === 'string' ? { ...withLabel, optional: { id: optional.id, label: String(optional.label ?? optional.id) } } : withLabel;
 }
 
 /**
@@ -97,9 +103,13 @@ export function netAdvantage(advantageSources, disadvantageSources) {
  * @param {ModEntry[]} entries
  * @param {{ advantageMode?: AdvantageMode | string, opportunity?: number }} [base] The roll's mode (for example from a
  *   fast-forward key) and Opportunity threshold before any modifier. A held advantage key counts as one source.
+ * @param {{ disabled?: Iterable<string> }} [options] Ids of optional modifiers the player switched off.
  * @returns {Combined}
  */
-export function combineModifiers(entries, base = {}) {
+export function combineModifiers(entries, base = {}, options = {}) {
+  const disabled = new Set(options.disabled ?? []);
+  /** @type {Combined['toggles']} */
+  const toggles = [];
   let advantage = Math.max(0, modeScore(base.advantageMode));
   let disadvantage = Math.max(0, -modeScore(base.advantageMode));
   let bonus = 0;
@@ -109,6 +119,10 @@ export function combineModifiers(entries, base = {}) {
 
   for (const entry of entries) {
     const m = normalizeModifier(entry.modifier);
+    if (m.optional) {
+      toggles.push({ id: m.optional.id, label: m.optional.label, featureId: entry.featureId });
+      if (disabled.has(m.optional.id)) continue;
+    }
     advantage += m.advantage;
     disadvantage += m.disadvantage;
     bonus += m.bonus;
@@ -134,6 +148,7 @@ export function combineModifiers(entries, base = {}) {
     opportunityWiden: widen,
     opportunity,
     notes,
+    toggles,
     changed: advantageMode !== startingMode || bonus !== 0 || (opportunity !== undefined && opportunity !== startingThreshold),
   };
 }

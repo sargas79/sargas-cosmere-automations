@@ -72,6 +72,12 @@ export const HOOK_ADAPTERS = {
     pre: false,
     subjects: ([combat, options]) => combatActors(combat).map((actor) => ({ actor, combat, ...options })),
   },
+  // A token is about to move (a drag changes x or y): (token, changes, options, userId)
+  preMoveToken: {
+    event: 'preUpdateToken',
+    pre: true,
+    subjects: ([token, changes, options, userId]) => (changes && (Object.hasOwn(changes, 'x') || Object.hasOwn(changes, 'y')) ? [{ actor: token?.actor, token, changes, options, userId }] : []),
+  },
   // A chat message was drawn: (message, html). The actor is the message's speaker.
   renderChatMessage: {
     event: 'renderChatMessageHTML',
