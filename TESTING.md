@@ -121,6 +121,8 @@ The sample feature `dev.sample` defaults to *Prompt*; its card says "Dev sample"
 10. *Off.* Set it to *Off*: using the item produces no card and no notification.
 11. Double click **Apply** very fast on a fresh card.
 
+12. *GM-created prompt for a player-owned actor.* With the player online, as the **GM** use the sample action on the player-owned character (an actor with the sample item that the player owns; use the GM client's sheet or `actor.useItem`). The card is whispered to the player. As the player press **Apply**: it works and the notification appears in the **GM's** browser (the closure runs on the GM client). Press **Undo**: also works. Then create another card the same way, reload the GM browser, and press Apply as the player: the card shows "Could not apply: The browser that created this prompt is no longer available." and the warning appears.
+
 **Expect:** each step behaves as described; state survives the reload; step 7 shows the card only to its recipient; step 11 applies exactly once (one notification).
 **Result:** [ ] pass  [ ] fail
 

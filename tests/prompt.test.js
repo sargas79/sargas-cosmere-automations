@@ -1,7 +1,7 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { prompt, registerPromptHandler } from '../scripts/core/prompt.js';
-import { handleQuery } from '../scripts/core/relay.js';
+import { _testing, handleRunPrompt, pendingCount, prompt, registerPromptHandler } from '../scripts/core/prompt.js';
+import { QUERY_NAME, handleQuery } from '../scripts/core/relay.js';
 
 const MOD = 'sargas-cosmere-automations';
 
@@ -30,6 +30,8 @@ function install({ me = 'p1', users } = {}) {
     settings: { get: () => sendAllToGM },
   };
   globalThis.ui = { notifications: { warn: (key) => warnings.push(key), error: () => {} } };
+  globalThis.game.i18n = { localize: (k) => k };
+  globalThis.CONFIG = { queries: {} };
   globalThis.foundry = { utils: { randomID: (() => { let n = 0; return () => `id${++n}`; })() } };
   globalThis.ChatMessage = {
     getSpeaker: ({ actor }) => ({ alias: actor?.name }),
@@ -44,7 +46,11 @@ function install({ me = 'p1', users } = {}) {
         getFlag: (scope, key) => message.flags[scope]?.[key],
         canUserModify: () => true,
         async setFlag(scope, key, value) {
-          message.flags[scope][key] = { ...message.flags[scope][key], ...value };
+          const path = key.split('.');
+          const last = path.pop();
+          let node = message.flags[scope];
+          for (const part of path) node = node[part] ??= {};
+          node[last] = path.length || typeof value !== 'object' || value === null ? value : { ...node[last], ...value };
         },
       };
       created.push(message);
@@ -63,7 +69,7 @@ const actorOf = (...ownerIds) => ({
 
 beforeEach(() => install());
 afterEach(() => {
-  for (const key of ['game', 'ui', 'foundry', 'ChatMessage', 'fromUuid']) delete globalThis[key];
+  for (const key of ['game', 'ui', 'foundry', 'ChatMessage', 'fromUuid', 'CONFIG']) delete globalThis[key];
 });
 
 test('mode off does nothing', async () => {
@@ -200,4 +206,128 @@ test('claiming: skip, then nothing else; undo only after apply', async () => {
   assert.equal((await claim('p1', 'apply', second)).result.status, 'applied');
   assert.equal((await claim('p1', 'undo', second)).result.status, 'undone');
   assert.equal(created[1].flags[MOD].prompt.undoneBy, 'p1');
+});
+
+/* Forwarding to the origin client: a closure created on the GM client, clicked by the owning player. */
+
+/** Makes user `id` answer queries as that user's own client would. */
+// Both "clients" share this process, so give the clicking client an empty closure map and the origin its own.
+let originClosures = new Map();
+
+function serveQueries(id, { runPrompt = handleRunPrompt } = {}) {
+  const user = globalThis.game.users.get(id);
+  user.query = async (name, data) => {
+    const saved = globalThis.game.user;
+    const clickerClosures = new Map(_testing.pending);
+    globalThis.game.user = user;
+    _testing.pending.clear();
+    for (const [k, v] of originClosures) _testing.pending.set(k, v);
+    try {
+      return name === QUERY_NAME ? await handleQuery(data) : await runPrompt(data);
+    } finally {
+      originClosures = new Map(_testing.pending);
+      _testing.pending.clear();
+      for (const [k, v] of clickerClosures) _testing.pending.set(k, v);
+      globalThis.game.user = saved;
+    }
+  };
+}
+
+const click = async (as, action, message) => {
+  const saved = globalThis.game.user;
+  globalThis.game.user = globalThis.game.users.get(as);
+  try {
+    await _testing.onAction(message, action);
+  } finally {
+    globalThis.game.user = saved;
+  }
+};
+
+/** Creates a card as the GM client, then moves its closures out of the way so the clicker's client has none. */
+async function gmCard(extra = {}) {
+  globalThis.game.user = globalThis.game.users.get('gm1');
+  serveQueries('gm1');
+  const ran = [];
+  await prompt({ actor: actorOf('p1'), featureId: 'f', title: 'T', apply: () => { ran.push(['apply', globalThis.game.user.id]); return { was: 1 }; }, undo: () => { ran.push(['undo', globalThis.game.user.id]); }, mode: 'prompt', preferUserId: 'p1', ...extra });
+  const id = created.at(-1).flags[MOD].prompt.id;
+  originClosures.set(id, _testing.pending.get(id));
+  _testing.pending.delete(id);
+  return { ran, message: created.at(-1) };
+}
+
+beforeEach(() => { originClosures = new Map(); _testing.pending.clear(); });
+
+test('the player clicks a card the GM client created: the closure runs on the GM client', async () => {
+  const { ran, message } = await gmCard();
+  assert.equal(message.flags[MOD].prompt.recipientId, 'p1');
+  await click('p1', 'apply', message);
+  assert.deepEqual(ran, [['apply', 'gm1']]);
+  const state = message.flags[MOD].prompt;
+  assert.equal(state.status, 'applied');
+  assert.equal(state.appliedBy, 'p1');
+  assert.deepEqual(state.undoData, { was: 1 });
+  await click('p1', 'undo', message);
+  assert.deepEqual(ran.at(-1), ['undo', 'gm1']);
+  assert.equal(message.flags[MOD].prompt.status, 'undone');
+});
+
+test('origin offline: the card fails with a clear error and the warning shows', async () => {
+  const { ran, message } = await gmCard();
+  globalThis.game.users.get('gm1').active = false;
+  await click('p1', 'apply', message);
+  assert.deepEqual(ran, []);
+  assert.ok(warnings.includes('SARGAS_CA.Prompt.CannotRunHere'));
+  const state = message.flags[MOD].prompt;
+  assert.equal(state.status, 'failed');
+  assert.equal(state.error, 'SARGAS_CA.Prompt.OriginGone');
+});
+
+test('origin reloaded (runner gone): claimed, then failed with an error', async () => {
+  const { message } = await gmCard();
+  serveQueries('gm1', { runPrompt: async () => ({ ok: false, error: 'runner-gone' }) });
+  await click('p1', 'apply', message);
+  assert.ok(warnings.includes('SARGAS_CA.Prompt.CannotRunHere'));
+  assert.equal(message.flags[MOD].prompt.status, 'failed');
+  assert.equal(message.flags[MOD].prompt.error, 'SARGAS_CA.Prompt.OriginGone');
+});
+
+test('closures are dropped once a card reaches a final state', async () => {
+  const origin = () => originClosures.size;
+  originClosures = new Map();
+  const settle = (message) => {
+    // The creating client draws the updated card, which drops the closures.
+    _testing.pending.clear();
+    for (const [k, v] of originClosures) _testing.pending.set(k, v);
+    _testing.settleCard(message.flags[MOD].prompt);
+    originClosures = new Map(_testing.pending);
+    _testing.pending.clear();
+  };
+  // Skipped by the player: the creator cleans up when it draws the card.
+  const a = await gmCard();
+  assert.equal(origin(), 1);
+  await click('p1', 'skip', a.message);
+  settle(a.message);
+  assert.equal(origin(), 0);
+  // Applied with undo: kept until undone.
+  const b = await gmCard();
+  await click('p1', 'apply', b.message);
+  settle(b.message);
+  assert.equal(origin(), 1);
+  await click('p1', 'undo', b.message);
+  assert.equal(origin(), 0);
+  // Applied without undo, and failed.
+  const c = await gmCard({ undo: undefined });
+  await click('p1', 'apply', c.message);
+  settle(c.message);
+  assert.equal(origin(), 0);
+  const d = await gmCard({ apply: () => { throw new Error('x'); } });
+  await click('p1', 'apply', d.message);
+  assert.equal(d.message.flags[MOD].prompt.status, 'failed');
+  settle(d.message);
+  assert.equal(origin(), 0);
+  // Same-client use and auto mode.
+  const base = pendingCount();
+  globalThis.game.user = globalThis.game.users.get('gm1');
+  await prompt({ actor: actorOf('p1'), featureId: 'f', title: 'T', apply: () => {}, mode: 'auto' });
+  assert.equal(pendingCount(), base);
 });

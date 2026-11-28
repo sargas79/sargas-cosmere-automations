@@ -61,7 +61,8 @@
       "WaitingFor": "Waiting for {name}",
       "NoRecipient": "Nobody is online to answer this prompt.",
       "CannotRunHere": "This prompt was created in another browser session that is no longer available. Run the action again.",
-      "ActionFailed": "The automation failed. See the console for details."
+      "ActionFailed": "The automation failed. See the console for details.",
+      "OriginGone": "The browser that created this prompt is no longer available."
     },
     "Timing": {
       "EndScene": "End scene",

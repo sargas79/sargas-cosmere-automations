@@ -11,6 +11,10 @@
  * That is enough when the person who clicks is on the same client. For a card another user may click (a prompt
  * created on the GM client for a player), register a named handler once with `registerPromptHandler` and pass
  * `handler` plus JSON `data`; every client has the handler, so any allowed user can run it.
+ * Preferred pattern: for any prompt created outside the clicker's client (everything raised from the timing hooks,
+ * which fire only on the active GM client), use a registered handler plus JSON `data`. A closure is a convenience:
+ * when another user clicks, the action is forwarded to the creating client, which must still be online with the
+ * page not reloaded; otherwise the card ends as failed.
  * `apply` may return JSON data; it is stored on the card and handed to `undo` as `undoData`.
  */
 import { FLAGS, MODES, MODULE_ID } from '../constants.js';
@@ -176,10 +180,69 @@ export async function prompt(options) {
     whisper: [recipientId],
     flags: { [MODULE_ID]: { [FLAGS.prompt]: state } },
   });
+  // An auto card without undo, or a failed one, never needs its closures again.
+  if (mode === MODES.AUTO && (!hasUndo || state.status === 'failed')) pending.delete(id);
   return { status: /** @type {'pending' | 'applied' | 'failed'} */ (state.status), messageId: message?.id };
 }
 
 /* --- Clicking buttons --- */
+
+const RUN_QUERY = `${MODULE_ID}.runPrompt`;
+const RUN_TIMEOUT = 20000;
+
+/** Number of cards whose closures this client still holds (for tests). */
+export function pendingCount() {
+  return pending.size;
+}
+
+/**
+ * @param {any} message
+ * @param {string} key
+ * @param {unknown} value
+ */
+const setCardFlag = (message, key, value) => relayRun('setFlag', { uuid: message.uuid, scope: MODULE_ID, key: `${FLAGS.prompt}.${key}`, value });
+
+/**
+ * Runs an already claimed action and records the outcome on the card. Returns the outcome.
+ * @param {any} message
+ * @param {any} state
+ * @param {'apply' | 'undo'} action
+ * @param {PromptRunner} runner
+ * @param {any} user
+ * @returns {Promise<{ ok: boolean, error?: string }>}
+ */
+async function execute(message, state, action, runner, user) {
+  try {
+    const actor = state.actorUuid ? await fromUuid(state.actorUuid) : null;
+    const out = await runner({ actor, data: state.data, undoData: state.undoData, message, state, user });
+    if (action === 'apply' && state.hasUndo && out !== undefined && isJsonSafe(out)) await setCardFlag(message, 'undoData', out);
+    // The closures are no longer needed once the card cannot change any more.
+    if (action === 'undo' || !state.hasUndo) pending.delete(state.id);
+    return { ok: true };
+  } catch (err) {
+    error(`Prompt action "${action}" for "${state.featureId}" failed`, err);
+    const message_ = err instanceof Error ? err.message : String(err);
+    // A failed Undo leaves the change in place, so the card goes back to applied; a failed Apply is final.
+    await setCardFlag(message, 'status', action === 'undo' ? 'applied' : 'failed');
+    await setCardFlag(message, 'error', message_);
+    if (action === 'apply') pending.delete(state.id);
+    return { ok: false, error: message_ };
+  }
+}
+
+/**
+ * Query handler on the origin client: run the closure of a card this client created, on behalf of another user.
+ * @param {{ messageUuid?: string, action?: 'apply' | 'undo', by?: string }} data
+ * @returns {Promise<{ ok: boolean, error?: string }>}
+ */
+export async function handleRunPrompt(data) {
+  const message = data?.messageUuid ? await fromUuid(data.messageUuid) : null;
+  const state = message?.getFlag(MODULE_ID, FLAGS.prompt);
+  if (!state || state.originUserId !== game.user.id || (data.action !== 'apply' && data.action !== 'undo')) return { ok: false, error: 'not-found' };
+  const runner = runnerFor(state, data.action);
+  if (!runner) return { ok: false, error: 'runner-gone' };
+  return execute(message, state, data.action, runner, game.users.get(data.by ?? '') ?? game.user);
+}
 
 /**
  * @param {any} message
@@ -190,31 +253,60 @@ async function onAction(message, action) {
   if (!state) return;
   if (!canAct({ userId: game.user.id, recipientId: state.recipientId, isGM: game.user.isGM })) return;
 
-  // Check that this client can run the action before claiming it, so a click never ends in a half-applied card.
-  const runner = action === 'skip' ? null : runnerFor(state, action);
-  if (action !== 'skip' && !runner) {
-    ui.notifications.warn('SARGAS_CA.Prompt.CannotRunHere', { localize: true });
+  const claim = () => relayRun('claimPrompt', { messageUuid: message.uuid, action, by: game.user.id });
+
+  if (action === 'skip') {
+    const result = await claim();
+    if (result.ok && result.result?.claimed) pending.delete(state.id);
     return;
   }
 
-  const claim = await relayRun('claimPrompt', { messageUuid: message.uuid, action, by: game.user.id });
-  if (!claim.ok || !claim.result?.claimed) return;
-  if (!runner) return;
-
-  const flagKey = (/** @type {string} */ key) => `${FLAGS.prompt}.${key}`;
-  const setFlag = (/** @type {string} */ key, /** @type {unknown} */ value) => relayRun('setFlag', { uuid: message.uuid, scope: MODULE_ID, key: flagKey(key), value });
-
-  try {
-    const actor = state.actorUuid ? await fromUuid(state.actorUuid) : null;
-    const out = await runner({ actor, data: state.data, undoData: state.undoData, message, state, user: game.user });
-    if (action === 'apply' && state.hasUndo && out !== undefined && isJsonSafe(out)) await setFlag('undoData', out);
-  } catch (err) {
-    error(`Prompt action "${action}" for "${state.featureId}" failed`, err);
-    ui.notifications.error('SARGAS_CA.Prompt.ActionFailed', { localize: true });
-    // A failed Undo leaves the change in place, so the card goes back to applied; a failed Apply is final.
-    await setFlag('status', action === 'undo' ? 'applied' : 'failed');
-    await setFlag('error', err instanceof Error ? err.message : String(err));
+  const runner = runnerFor(state, action);
+  if (runner) {
+    const result = await claim();
+    if (!result.ok || !result.result?.claimed) return;
+    await execute(message, state, action, runner, game.user);
+    return;
   }
+
+  // No closure or handler here: the card may have been created on another client that still holds its closure.
+  const origin = game.users.get(state.originUserId);
+  if (!origin?.active || origin.id === game.user.id) {
+    ui.notifications.warn('SARGAS_CA.Prompt.CannotRunHere', { localize: true });
+    // Nothing can ever run this card, so a pending Apply ends as failed; an applied card stays applied.
+    if (action === 'apply') {
+      await setCardFlag(message, 'status', 'failed');
+      await setCardFlag(message, 'error', game.i18n.localize('SARGAS_CA.Prompt.OriginGone'));
+    }
+    return;
+  }
+  const claimed = await claim();
+  if (!claimed.ok || !claimed.result?.claimed) return;
+  /** @type {{ ok: boolean, error?: string }} */
+  let reply;
+  try {
+    reply = await origin.query(RUN_QUERY, { messageUuid: message.uuid, action, by: game.user.id }, { timeout: RUN_TIMEOUT });
+  } catch {
+    reply = { ok: false, error: 'runner-gone' };
+  }
+  if (!reply?.ok && (reply?.error === 'runner-gone' || reply?.error === 'not-found' || reply?.error === undefined)) {
+    // The origin could not run it (reloaded, closed, or timed out); execute() did not record anything.
+    ui.notifications.warn('SARGAS_CA.Prompt.CannotRunHere', { localize: true });
+    await setCardFlag(message, 'status', action === 'undo' ? 'applied' : 'failed');
+    await setCardFlag(message, 'error', game.i18n.localize('SARGAS_CA.Prompt.OriginGone'));
+  } else if (!reply.ok) {
+    ui.notifications.error('SARGAS_CA.Prompt.ActionFailed', { localize: true });
+  }
+}
+
+/**
+ * Drops the closures of a card that can no longer change. Any client that draws the card does this, so the creating
+ * client is cleaned up even when somebody else pressed the button.
+ * @param {any} state
+ */
+function settleCard(state) {
+  const final = ['skipped', 'undone', 'failed'].includes(state.status) || (state.status === 'applied' && !state.hasUndo);
+  if (final) pending.delete(state.id);
 }
 
 /** @param {string} userId */
@@ -227,6 +319,7 @@ const userName = (userId) => game.users.get(userId)?.name ?? userId;
  */
 async function renderCard(message, html) {
   const state = message.getFlag(MODULE_ID, FLAGS.prompt);
+  settleCard(state);
   const container = /** @type {HTMLElement} */ (html.querySelector('.message-content') ?? html);
   const view = viewOf(state, { userId: game.user.id, isGM: game.user.isGM });
   const i18n = game.i18n;
@@ -261,8 +354,12 @@ async function renderCard(message, html) {
 
 /** Draws prompt cards whenever a chat message renders. Call once from the `init` hook. */
 export function initPrompt() {
+  CONFIG.queries[RUN_QUERY] = handleRunPrompt;
   Hooks.on('renderChatMessageHTML', (/** @type {any} */ message, /** @type {HTMLElement} */ html) => {
     if (!message.getFlag(MODULE_ID, FLAGS.prompt)) return;
     renderCard(message, html).catch((err) => warn('Could not draw a prompt card', err));
   });
 }
+
+/** Exposed for tests only. */
+export const _testing = { onAction, pending, settleCard };
