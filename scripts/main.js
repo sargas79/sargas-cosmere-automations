@@ -11,6 +11,7 @@ import { initRelay } from './core/relay.js';
 import { initPrompt, prompt } from './core/prompt.js';
 import { initEffects } from './core/effects.js';
 import { initTiming } from './core/timing.js';
+import { initRollMods } from './core/roll-mods.js';
 import { DEV_FEATURES, FEATURES } from './features/index.js';
 import { error, log } from './core/log.js';
 
@@ -20,6 +21,7 @@ Hooks.once('init', () => {
   initPrompt();
   initEffects();
   initTiming();
+  initRollMods();
   const mod = game.modules.get(MODULE_ID);
   if (mod) mod.api = api;
 });

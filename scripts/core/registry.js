@@ -228,6 +228,35 @@ export function createRegistry(deps = {}) {
      * @param {any[]} args
      */
     safeCall,
+    /**
+     * Calls a descriptor function (such as `rollMods`) on every active feature that applies to the actor, and
+     * returns what each one returned as a flat list. Modes `auto` and `prompt` both count; `off` and skipped
+     * features do not. A feature that throws is logged and contributes nothing.
+     * @param {'rollMods' | 'targetRollMods'} prop
+     * @param {any} actor
+     * @param {Record<string, any>} [extra] Added to the context the function receives.
+     * @returns {Array<{ feature: import('./feature-store.js').Feature, modifier: any }>}
+     */
+    collect(prop, actor, extra = {}) {
+      /** @type {Array<{ feature: import('./feature-store.js').Feature, modifier: any }>} */
+      const collected = [];
+      if (!actor) return collected;
+      for (const feature of listFeatures()) {
+        const fn = feature[prop];
+        if (typeof fn !== 'function' || !isActive(feature) || !actorHasMatch(actor, feature.match)) continue;
+        const ctx = { ...extra, feature, hookKey: prop, mode: modeOf(feature.id), actor, matched: findItems(actor, feature.match) };
+        try {
+          bindContext(ctx);
+        } catch (err) {
+          onError(`Feature "${feature.id}" context setup failed`, err);
+          continue;
+        }
+        const result = safeCall(feature, prop, fn, [ctx]);
+        if (result === undefined || result === null || result === false) continue;
+        for (const modifier of Array.isArray(result) ? result : [result]) collected.push({ feature, modifier });
+      }
+      return collected;
+    },
     /** Sets the function that adds helpers to every handler context. @param {(ctx: any) => void} fn */
     setContextBinder(fn) {
       bindContext = fn;

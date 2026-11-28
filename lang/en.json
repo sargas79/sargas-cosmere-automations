@@ -67,6 +67,12 @@
       "EndScene": "End scene",
       "SceneEnded": "Scene ended: end-of-scene effects were signalled.",
       "GMOnly": "Only a GM can end the scene."
+    },
+    "RollMods": {
+      "AppliedBy": "Modified by:",
+      "Advantage": "advantage",
+      "Disadvantage": "disadvantage",
+      "Opportunity": "Opportunity range +{value}"
     }
   }
 }

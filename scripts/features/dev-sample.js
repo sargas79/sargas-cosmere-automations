@@ -29,6 +29,25 @@ export const devSample = {
   defaultMode: 'prompt',
   // Only react when the item that was used is the sample item itself.
   hookSubject: 'item',
+  // Roll modifiers, one visible effect per kind of test so each path can be checked by eye:
+  // a skill test gets +2, a test from an item without damage gets +1 and advantage,
+  // an attack gets advantage and an Opportunity range of 19 and up.
+  rollMods(ctx) {
+    switch (ctx.context) {
+      case 'Skill':
+        return { bonus: 2 };
+      case 'Item':
+        return [{ bonus: 1 }, { advantage: true }];
+      case 'Attack':
+        return { advantage: true, opportunity: 1 };
+      default:
+        return null;
+    }
+  },
+  // When an attack targets an actor with the sample item, the attacker takes -1.
+  targetRollMods(ctx) {
+    return ctx.isAttack ? { bonus: -1, label: 'Dev sample (target)' } : null;
+  },
   hooks: {
     useItem(ctx) {
       const message = `Dev sample reacted to useItem for "${ctx.item.name}" on "${ctx.actor.name}" (mode: ${ctx.mode}).`;

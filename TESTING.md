@@ -212,3 +212,38 @@ await api.effects.apply(actor, { feature: 'dev.sample', origin: 'timing-test', n
   expires: api.timing.expiryAfter({ round: game.combat.round, phase: 'fastPC' }, 1) });
 ```
 Advance to the next round and activate someone in the fast PC phase: the effect disappears at that `phaseStart`.
+
+## #9 Roll modifier pipeline (spike R1)
+
+Background and the exact source references are in `docs/spike-roll-hooks.md`; its "Verify in Foundry" list is the longer
+version of this section. Please report any step that does not match.
+
+**Needs:** developer sample features on (see #4). A test character that owns the sample action
+(`system.id` = `sargas-dev-sample`, see #4), with at least one weapon, and a second token (any adversary).
+Create a test action for a test without damage:
+```js
+const actor = canvas.tokens.controlled[0].actor;
+await actor.createEmbeddedDocuments('Item', [
+  { name: 'Dev test (no damage)', type: 'action', system: { id: 'sargas-dev-test', activation: { type: 'skill_test' }, skillTest: { skill: 'ath' } } },
+]);
+```
+The sample feature changes rolls like this (so you can see it by eye):
+
+| Test | What the sample does |
+|---|---|
+| Skill test (sheet skill) | +2 |
+| Test from an item without damage | +1 and advantage |
+| Attack | advantage and Opportunity on 19 and 20 |
+| Attack against a token whose actor also owns the sample | attacker -1 (note "Dev sample (target)") |
+
+**Steps (do each with the roll dialog, then again holding the skip-dialog key, Shift by default):**
+1. Skill test: click Athletics on the sheet. Dialog: formula bar unchanged, a note "Modified by: Developer sample (+2)" at the bottom. After rolling: chat card has the note and the formula shows `+ 2`.
+2. Item test without damage: use `Dev test (no damage)`. Dialog opens with the advantage die already highlighted; after rolling the card shows two d20 (keep highest) and `+ 1`, plus the note. In the dialog, click the die to remove the advantage and roll: it must roll one d20 (your choice wins).
+3. Attack: target the second token, attack with the weapon. Attack dialog opens with advantage on, and the formula shows the extra part. The card shows advantage and a note. A natural 19 counts as an Opportunity.
+4. Attack where the target has the sample: give the second token's actor the sample action, attack it. The note adds "Dev sample (target)" and the total is 1 lower.
+5. Cancel test: make a second feature give disadvantage, `game.modules.get('sargas-cosmere-automations').api.addFeature({ id: 'dev.dis', group: 'dev', defaultMode: 'auto', match: { id: 'sargas-dev-sample' }, rollMods: () => ({ disadvantage: true }) })`, then do step 2 again: advantage and disadvantage cancel, one d20, and the note names both features.
+6. Set `dev.sample` to *Off*: no rolls change, no notes.
+7. Reload the page: notes on earlier chat cards are still there.
+
+**Expect:** as described; no console errors; modifiers never apply twice (in particular the attack dialog path shows one note and one bonus).
+**Result:** [ ] pass  [ ] fail
