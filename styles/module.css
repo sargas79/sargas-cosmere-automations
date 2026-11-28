@@ -98,3 +98,17 @@
   font-style: italic;
   opacity: 0.8;
 }
+
+/* Plot die buttons on roll cards */
+.sargas-ca-plot-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-top: 0.35rem;
+}
+
+.sargas-ca-plot-actions button {
+  flex: 1 1 auto;
+  width: auto;
+  line-height: 1.4;
+}

@@ -39,7 +39,9 @@ const featureLabel = (feature) => localizeOr(feature.labelKey, feature.id);
  */
 function gather({ actor, context, item, skillId, attributeId, base }) {
   const isAttack = context === 'Attack';
-  const targets = isAttack ? Array.from(game.user?.targets ?? []).map((/** @type {any} */ t) => t.actor).filter(Boolean) : [];
+  // Whoever the roller has targeted, for any kind of test: features such as Sleuth's Instincts care about the target of a
+  // plain skill test. Only attacks also ask the targets for their own modifiers (`targetRollMods`).
+  const targets = Array.from(game.user?.targets ?? []).map((/** @type {any} */ t) => t.actor).filter(Boolean);
   const common = { context, item, skillId, attributeId, targets, isAttack };
 
   /** @type {import('../rules/roll-mods.js').ModEntry[]} */
@@ -47,7 +49,7 @@ function gather({ actor, context, item, skillId, attributeId, base }) {
   for (const { feature, modifier } of registry.collect('rollMods', actor, common)) {
     entries.push({ featureId: feature.id, featureLabel: featureLabel(feature), modifier });
   }
-  for (const target of targets) {
+  for (const target of isAttack ? targets : []) {
     for (const { feature, modifier } of registry.collect('targetRollMods', target, { ...common, attacker: actor, target })) {
       entries.push({ featureId: feature.id, featureLabel: featureLabel(feature), modifier });
     }

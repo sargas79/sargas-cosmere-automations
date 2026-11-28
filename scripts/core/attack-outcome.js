@@ -15,16 +15,22 @@
  *   goes to, once per target. So a missed target can report `miss` first and `graze` later; features that treat both
  *   alike should de-duplicate (`firstTime` in rules/stances.js).
  *
+ * It also fires `testResolved` for a d20 test with targets that is not an attack (a `hit` there means the total reached the
+ * defense the test aims at: the item's `defense` flag, else the talent list in rules/attack-outcome.js, else the group of
+ * the test's attribute). Talents such as Get 'Em Talking, which have no damage, are resolved this way too.
+ *
  * Limits: the system has no field for the defense an attack tests (its cards show all three), so Physical is assumed
- * unless the item carries `flags.sargas-cosmere-automations.defense`. Attacks rolled without an action card (the bare
+ * unless the item carries `flags.sargas-cosmere-automations.defense` or is in the talent list. Attacks rolled without an action card (the bare
  * `rollAttack` helper) carry no targets and are not reported.
  */
 import { MODULE_HOOKS, MODULE_ID, SYSTEM_HOOKS, SYSTEM_ID } from '../constants.js';
-import { defenseTypeFor, finalOutcome, grazedTargets, isAttackMessage, isDamageApplication, reportOnce, resolveTargets } from '../rules/attack-outcome.js';
+import { defenseForTest, defenseTypeFor, finalOutcome, grazedTargets, isAttackMessage, isDamageApplication, isListedTestItem, isTestMessage, reportOnce, resolveTargets } from '../rules/attack-outcome.js';
 import { error } from './log.js';
 
 /** @type {Set<string>} */
 const reported = new Set();
+/** @type {Set<string>} */
+const reportedTests = new Set();
 
 /** @param {any} message */
 function itemOf(message) {
@@ -56,7 +62,8 @@ function factsOf(message) {
     d20Total: typeof d20?.total === 'number' ? d20.total : null,
     damageRolls,
     targets: message.getFlag?.(SYSTEM_ID, 'message.targets') ?? [],
-    hasAttackItem: !!item?.hasAttack?.(),
+    hasAttackItem: !!item?.hasAttack?.() || isListedTestItem(item?.system?.id),
+    attributeId: d20?.data?.skill?.attribute ?? d20?.options?.data?.skill?.attribute ?? null,
     item,
   };
 }
@@ -76,6 +83,21 @@ function report(message, item, targetUuid, outcome) {
 }
 
 /**
+ * Reports the result of a d20 test against one target (attack or not), measured against the defense the test aims at.
+ * @param {any} message
+ * @param {{ item: any, attributeId: string | null }} facts
+ * @param {string} targetUuid
+ * @param {'hit' | 'miss'} outcome
+ */
+function reportTest(message, facts, targetUuid, outcome) {
+  if (!reportOnce(reportedTests, message.id ?? message.uuid, targetUuid, outcome)) return;
+  const target = fromUuidSync(targetUuid, { strict: false });
+  const attacker = attackerOf(message);
+  if (!target || !attacker) return;
+  Hooks.callAll(MODULE_HOOKS.testResolved, { attacker, target, outcome, item: facts.item, message, attributeId: facts.attributeId });
+}
+
+/**
  * A new chat message: report the hit or miss of an attack made by this client's user.
  * @param {any} message
  * @param {any} _options
@@ -85,8 +107,17 @@ function onCreateMessage(message, _options, userId) {
   try {
     if (userId !== game.user.id) return;
     const facts = factsOf(message);
-    if (!isAttackMessage(facts)) return;
-    const defenseType = defenseTypeFor(facts.item?.getFlag?.(MODULE_ID, 'defense'));
+    const override = facts.item?.getFlag?.(MODULE_ID, 'defense');
+    const itemId = facts.item?.system?.id;
+    if (!isAttackMessage(facts)) {
+      if (!isTestMessage(facts)) return;
+      const testDefense = defenseForTest(override, itemId, facts.attributeId);
+      for (const { uuid, outcome } of resolveTargets({ total: /** @type {number} */ (facts.d20Total), targets: facts.targets, defenseType: testDefense })) {
+        reportTest(message, facts, uuid, outcome);
+      }
+      return;
+    }
+    const defenseType = defenseTypeFor(override, itemId);
     for (const { uuid, outcome } of resolveTargets({ total: /** @type {number} */ (facts.d20Total), targets: facts.targets, defenseType })) {
       report(message, facts.item, uuid, finalOutcome(outcome, false));
     }
@@ -123,4 +154,4 @@ export function initAttackOutcome() {
 }
 
 /** Exposed for tests only. */
-export const _testing = { onCreateMessage, onInteract, reported, factsOf };
+export const _testing = { onCreateMessage, onInteract, reported, reportedTests, factsOf };

@@ -290,6 +290,22 @@
       "NoneSelected": "Select at least one token first.",
       "ResetSelected": "Reset {items} per-scene use(s) on {actors} character(s).",
       "ResetActor": "Reset {items} per-scene use(s) on {name}."
+    },
+    "Dialogs": {
+      "Ok": "OK"
+    },
+    "PlotDie": {
+      "Face": {
+        "complication": "Complication",
+        "blank": "Blank",
+        "opportunity": "Opportunity"
+      },
+      "NoteReroll": "{name} rerolled the plot die: {from} became {to}.",
+      "NoteSet": "{name} set the plot die: {from} became {to}.",
+      "Failed": "The plot die could not be changed. See the console for details."
+    },
+    "Riders": {
+      "Note": "{label}: +{amount} damage added to this card."
     }
   }
 }
