@@ -1,0 +1,1074 @@
+{
+  "labels": [
+    {
+      "name": "type:infra",
+      "color": "0e8a16",
+      "description": "Module foundation, tooling, CI"
+    },
+    {
+      "name": "type:feature",
+      "color": "1d76db",
+      "description": "Automation feature"
+    },
+    {
+      "name": "triage",
+      "color": "fbca04",
+      "description": "Opus: classify talents before implementation"
+    },
+    {
+      "name": "area:conditions",
+      "color": "c5def5",
+      "description": "Conditions"
+    },
+    {
+      "name": "area:stances",
+      "color": "c5def5",
+      "description": "Stances"
+    },
+    {
+      "name": "area:recover",
+      "color": "c5def5",
+      "description": "Recover and per-scene uses"
+    },
+    {
+      "name": "area:talents",
+      "color": "c5def5",
+      "description": "Heroic path talents"
+    },
+    {
+      "name": "area:radiant",
+      "color": "c5def5",
+      "description": "Radiant orders and bond talents"
+    },
+    {
+      "name": "area:surges",
+      "color": "c5def5",
+      "description": "Surges and surge talents"
+    },
+    {
+      "name": "area:ancestry",
+      "color": "c5def5",
+      "description": "Singer ancestry talents"
+    },
+    {
+      "name": "infusion-overlap",
+      "color": "d93f0b",
+      "description": "Partly covered by sargas-cosmere-infusion: automate only what it doesn't"
+    },
+    {
+      "name": "spike",
+      "color": "5319e7",
+      "description": "Investigation; findings written to docs/"
+    },
+    {
+      "name": "agent:opus",
+      "color": "bfd4f2",
+      "description": "Done by Opus (plan, triage, review)"
+    },
+    {
+      "name": "agent:sonnet",
+      "color": "bfd4f2",
+      "description": "Implemented by Sonnet"
+    }
+  ],
+  "milestones": [
+    {
+      "title": "M0 Foundation",
+      "description": "Scaffold, core services, CI/release, roll-hook spike. Ends with an installable v0.1.0."
+    },
+    {
+      "title": "M1 Conditions",
+      "description": "Mechanics for the Handbook conditions (pp. 293–295) and phase-based durations."
+    },
+    {
+      "title": "M2 Stances and Recover",
+      "description": "Stance framework, Warrior stances, Recover health/focus split, per-scene use reset."
+    },
+    {
+      "title": "M3 Agent talents",
+      "description": "Agent heroic path (Handbook pp. 73–81): key talent and three specialties."
+    },
+    {
+      "title": "M4 Envoy talents",
+      "description": "Envoy heroic path (Handbook pp. 82–89): key talent and three specialties."
+    },
+    {
+      "title": "M5 Hunter talents",
+      "description": "Hunter heroic path (Handbook pp. 90–97): key talent and three specialties."
+    },
+    {
+      "title": "M6 Leader talents",
+      "description": "Leader heroic path (Handbook pp. 98–105): key talent and three specialties."
+    },
+    {
+      "title": "M7 Scholar talents",
+      "description": "Scholar heroic path (Handbook pp. 106–113): key talent and three specialties."
+    },
+    {
+      "title": "M8 Warrior talents",
+      "description": "Warrior heroic path (Handbook pp. 114–121): key talent and three specialties."
+    },
+    {
+      "title": "M9 Radiant core",
+      "description": "Mechanics shared by every Radiant order, before the per-order milestones."
+    },
+    {
+      "title": "M10 Dustbringer",
+      "description": "Dustbringer order (Handbook pp. 131–138): Ashspren bond talents and the surges first covered here."
+    },
+    {
+      "title": "M11 Edgedancer",
+      "description": "Edgedancer order (Handbook pp. 139–146): Cultivationspren bond talents and the surges first covered here."
+    },
+    {
+      "title": "M12 Elsecaller",
+      "description": "Elsecaller order (Handbook pp. 147–154): Inkspren bond talents and the surges first covered here."
+    },
+    {
+      "title": "M13 Lightweaver",
+      "description": "Lightweaver order (Handbook pp. 155–163): Cryptic bond talents and the surges first covered here."
+    },
+    {
+      "title": "M14 Skybreaker",
+      "description": "Skybreaker order (Handbook pp. 164–171): Highspren bond talents and the surges first covered here."
+    },
+    {
+      "title": "M15 Stoneward",
+      "description": "Stoneward order (Handbook pp. 172–178): Peakspren bond talents and the surges first covered here."
+    },
+    {
+      "title": "M16 Truthwatcher",
+      "description": "Truthwatcher order (Handbook pp. 179–189): Mistspren bond talents and the surges first covered here."
+    },
+    {
+      "title": "M17 Willshaper",
+      "description": "Willshaper order (Handbook pp. 190–196): Lightspren bond talents and the surges first covered here."
+    },
+    {
+      "title": "M18 Windrunner",
+      "description": "Windrunner order (Handbook pp. 197–204): Honorspren bond talents and the surges first covered here."
+    },
+    {
+      "title": "M19 Singer ancestry",
+      "description": "Singer key talent, forms and ancestry talents (Handbook pp. 31–37)."
+    }
+  ],
+  "issues": [
+    {
+      "milestone": "M0 Foundation",
+      "title": "Scaffold the module (plain JS ES modules)",
+      "labels": [
+        "type:infra",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nAn empty but loadable Foundry v13 module that later features plug into.\n\n## Scope\n- [ ] `module.json`: id `sargas-cosmere-automations`, compatibility min 13.346 / verified 13.351 / max 13, `relationships.systems` cosmere-rpg >= 3.1.0, `recommends` `cosmere-rpg-stormlight-handbook` and `sargas-cosmere-infusion`, `esmodules: [scripts/main.js]`, `styles`, `languages`, manifest/download URLs on GitHub releases\n- [ ] Folder layout from PLAN.md §2: `scripts/{main,constants,settings}.js`, `scripts/core/`, `scripts/rules/`, `scripts/features/`, `templates/`, `styles/module.css`, `lang/en.json`, `tests/`\n- [ ] `// @ts-check` + JSDoc in every file; `package.json` with dev tools only (ESLint flat config, `node --test`); no build step\n- [ ] README: what it does, install via manifest URL, unofficial fan-module disclaimer, requires the Stormlight Handbook module\n- [ ] `TESTING.md` skeleton with a section template\n- [ ] `.gitignore` (node_modules, *.zip)\n\n## Acceptance criteria\n- Linking the repo folder into `Data/modules/` and enabling the module in a cosmere-rpg 3.1.2 world logs one `ready` line and no errors.\n- `npm run lint` and `npm test` pass (with a placeholder test).\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M0 Foundation",
+      "title": "CI and release workflow",
+      "labels": [
+        "type:infra",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nEvery PR is linted and tested; pushing a `v*` tag publishes an installable release.\n\n## Scope\n- [ ] `.github/workflows/ci.yml`: on PR and push to main, run `npm ci`, `npm run lint`, `npm test`\n- [ ] `.github/workflows/release.yml`: on tag `v*`, write the version, `manifest` and `download` URLs into `module.json`, zip the runtime files only (module.json, scripts, templates, styles, lang, assets, README, LICENSE), attach `module.json` and `module.zip` to the GitHub release\n\n## Acceptance criteria\n- A test tag produces a release whose manifest URL `https://github.com/sargas79/sargas-cosmere-automations/releases/latest/download/module.json` installs in Foundry.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M0 Foundation",
+      "title": "Settings and the Automation settings menu",
+      "labels": [
+        "type:infra",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nThe GM can set every feature to **Auto**, **Prompt** or **Off** from one menu.\n\n## Scope\n- [ ] `scripts/settings.js`: register a world setting holding `{{ [featureId]: 'auto' | 'prompt' | 'off' }}`, filled from each feature's `defaultMode`\n- [ ] ApplicationV2 menu listing features grouped by `group` (conditions, stances, recover, talents per path, surges...) with a mode selector per row and *Reset to defaults*\n- [ ] World setting *Send all prompts to the GM* (default off)\n- [ ] Helper `getMode(featureId)` used by the registry\n\n## Acceptance criteria\n- Changing a mode takes effect without reload.\n- Features added later appear in the menu automatically.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M0 Foundation",
+      "title": "Feature registry and item matcher",
+      "labels": [
+        "type:infra",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nOne small descriptor file per automation (shape in PLAN.md §2), loaded and dispatched by a registry.\n\n## Scope\n- [ ] `scripts/core/match.js`: find items on an actor by `type`, `system.id`, `system.power`, `system.modality`; never by name\n- [ ] `scripts/core/registry.js`: register descriptors, bind each Foundry/system hook once, dispatch only to features whose `match` hits the actor and whose mode isn't *off*\n- [ ] `skipIf`: a feature is skipped when one of the listed modules is active (e.g. `sargas-cosmere-infusion`)\n- [ ] Error isolation: a failing feature logs and doesn't break other features or the system\n- [ ] Unit tests for `match.js` with plain-object fixtures\n\n## Acceptance criteria\n- A sample descriptor (dev-only) reacts to `cosmere-rpg.useItem` for a matching item and ignores others.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M0 Foundation",
+      "title": "Prompt card: Prompt, then apply",
+      "labels": [
+        "type:infra",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nThe default automation mode: a chat card asks before anything changes.\n\n## Scope\n- [ ] `scripts/core/prompt.js`: `prompt({{ actor, featureId, title, summary, apply, undo? }})`\n- [ ] Recipient: the owning player who is online, else the GM; everyone to the GM when that setting is on. Whispered card\n- [ ] Buttons **Apply** / **Skip**; only the recipient or a GM can click; state in message flags so it survives reloads\n- [ ] After use the card shows *Applied by X* or *Skipped by X*; **Undo** when the feature provides `undo`\n- [ ] Mode *auto* runs `apply` directly and posts a short summary card (with Undo); mode *off* does nothing\n\n## Acceptance criteria\n- Works for a player-owned actor (player clicks) and for an adversary (GM clicks).\n- Reloading the page keeps the card's state.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M0 Foundation",
+      "title": "GM relay via Foundry v13 queries",
+      "labels": [
+        "type:infra",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nPlayers can trigger changes on documents they don't own (e.g. applying a condition to an enemy).\n\n## Scope\n- [ ] `scripts/core/relay.js`: register a handler in `CONFIG.queries` and call it with `User#query` on the active GM\n- [ ] Whitelisted operations only: update actor, create/update/delete embedded effect, toggle status, `applyDamage`, set flag\n- [ ] Run locally when the user already has permission\n- [ ] Clear notification when no GM is online\n\n## Acceptance criteria\n- A player applies a status to an adversary token through the relay; a non-whitelisted operation is refused.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M0 Foundation",
+      "title": "Managed active effects helper",
+      "labels": [
+        "type:infra",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nFeatures create effects that the module can find, update and remove safely.\n\n## Scope\n- [ ] `scripts/core/effects.js`: create/update/remove ActiveEffects flagged with `{{ feature, origin }}`\n- [ ] Idempotent: applying twice doesn't duplicate\n- [ ] Stackable statuses use the system's `isStackable` / `count`\n- [ ] Remove all of a feature's effects when the feature is set to *off*\n\n## Acceptance criteria\n- Unit-testable pieces (change building) are pure and tested.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M0 Foundation",
+      "title": "Turn, phase and scene timing",
+      "labels": [
+        "type:infra",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nReliable \"turn start / turn end / phase start / scene end\" signals for every feature.\n\n## Scope\n- [ ] `scripts/core/timing.js`: turn start = combatant `flags.cosmere-rpg.activated` turns true; turn end = the next activation or round end; bosses have two turns\n- [ ] Phase of a combatant: fast PC, fast NPC, slow PC, slow NPC (from turn speed and actor type)\n- [ ] Scene end = combat deleted (plus a GM button *End scene* for non-combat scenes)\n- [ ] Module hooks: `sargas-cosmere-automations.turnStart`, `.turnEnd`, `.phaseStart`, `.roundStart`, `.sceneEnd`; fired once, on the GM client\n- [ ] `scripts/rules/duration.js` (pure): given a start phase and N rounds, decide when an effect expires; unit tests\n\n## Acceptance criteria\n- In a test combat with PCs, adversaries and a boss, the hooks fire once per turn in the right order.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M0 Foundation",
+      "title": "Roll modifier pipeline (spike R1)",
+      "labels": [
+        "type:infra",
+        "spike",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nFeatures add advantage, disadvantage, flat bonuses/penalties and Opportunity range changes to tests, with or without the roll dialog.\n\n## Scope\n- [ ] `scripts/core/roll-mods.js`: collect modifiers from features for the roller (source) and, for attacks, the targeted tokens\n- [ ] Apply them in `cosmere-rpg.pre<Context>RollConfiguration` (dialog path: `advantageMode`, `parts`, `opportunity`)\n- [ ] Spike: fast-forward rolls skip that hook; apply the same modifiers in `cosmere-rpg.pre<Context>Roll` and confirm it works\n- [ ] Advantage and disadvantage cancel one for one, as the system does\n- [ ] Show which features changed the roll (a small note on the roll card)\n- [ ] Write findings to `docs/spike-roll-hooks.md`\n\n## Acceptance criteria\n- A sample modifier changes a skill test, an attack and a damage-free test, both with the dialog and with fast-forward.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M0 Foundation",
+      "title": "Compatibility checks and data spike (R2, R3)",
+      "labels": [
+        "type:infra",
+        "spike",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nKnow the data paths before conditions are built.\n\n## Scope\n- [ ] `scripts/core/compat.js`: warn the GM once when cosmere-rpg isn't 3.1.x, when the Stormlight Handbook module is missing, and log whether sargas-cosmere-infusion is active\n- [ ] R2: check whether `system.attributes.<x>.bonus` changes derived defenses and max health/focus/Investiture; propose how Enhanced should apply (attribute bonus vs skill + movement bonuses)\n- [ ] Check how movement rates are stored and whether active effects can halve or zero them\n- [ ] Check how focus costs are stored on actions (`activation.consumption`) so Focused and stances can reduce them in `preUseItem`\n- [ ] Write findings to `docs/spike-findings.md`\n\n## Acceptance criteria\n- Findings doc answers each point with the data path and a recommendation.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Condition durations",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 293, 295\n\n## Scope\n- [ ] API `applyCondition(actor, status, {{ rounds, untilEndOfNextTurn, data }})` and `removeCondition`\n- [ ] Shift-click on a status in the token HUD opens a small dialog for duration and bracket data\n- [ ] Store the start phase; expire at the start of the same phase next round (timing + `rules/duration.js`)\n- [ ] *Until the end of your next turn* expires when that character's next turn ends\n- [ ] Duration shown on the effect\n\n## Acceptance criteria\n- A 1-round condition applied during the fast NPC phase ends at the start of the next fast NPC phase.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Afflicted",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 293\n\n## Scope\n- [ ] Stackable; each instance stores a damage formula and type (from the duration dialog or API)\n- [ ] At the end of the affected character's turn: roll each instance and apply its damage (prompt by default)\n\n## Acceptance criteria\n- Two Afflicted instances roll and apply separately.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Determined",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 293\n\n## Scope\n- [ ] On a failed test by a Determined character, the roll card shows *Add Opportunity (Determined)*\n- [ ] Using it marks the Opportunity on the card and removes the condition\n\n## Acceptance criteria\n- The button only appears on failed tests and only for the owner/GM.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Disoriented",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 293\n\n## Scope\n- [ ] Disadvantage on Perception tests (roll-mods)\n- [ ] Using a reaction while Disoriented shows a warning (reactions are not blocked)\n- [ ] Reminder that senses count as obscured\n\n## Acceptance criteria\n- Perception test gets disadvantage; other skills don't.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Empowered",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 293\n\n## Scope\n- [ ] Advantage on all tests (roll-mods)\n- [ ] Refill Investiture to max at the start of each of the character's turns, **only when sargas-cosmere-infusion is not active**\n- [ ] Remove at scene end\n\n## Acceptance criteria\n- With the infusion module active, Investiture refill is left to it.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Enhanced",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 294\n\n## Scope\n- [ ] Stackable per attribute, with the bonus from the bracket data\n- [ ] Bonus to tests using that attribute, to talents that use it (where the talent feature reads it) and to movement for Speed\n- [ ] Must not change defenses or max health/focus/Investiture (follow the R2 findings)\n- [ ] Coexist with Enhanced effects already applied by the Handbook's Enhance action\n\n## Acceptance criteria\n- Enhanced [+2 Speed] raises Agility tests by 2 and movement as the rule says, defenses unchanged.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Exhausted",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 294\n\n## Scope\n- [ ] Cumulative penalty on all tests (applied after the result, before resolution; a negative flat part is fine)\n- [ ] A new instance adds its penalty to the existing one\n- [ ] After each long rest (`cosmere-rpg.rest`), reduce the penalty by 1; remove at 0\n- [ ] Test results never go below 0\n\n## Acceptance criteria\n- Exhausted [-2] then [-1] gives -3 on every test; one long rest leaves -2.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Focused",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 294\n\n## Scope\n- [ ] When using an item that costs focus, reduce the cost by 1 (min 0) in `preUseItem`\n\n## Acceptance criteria\n- A 2-focus action costs 1 while Focused.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Movement conditions: Immobilized, Restrained, Slowed, Prone",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 294–295\n\n## Scope\n- [ ] Immobilized and Restrained: movement 0; token drag blocked with a GM override\n- [ ] Restrained: disadvantage on all tests, with an *escape test* toggle in the roll dialog\n- [ ] Slowed: movement halved\n- [ ] Prone: applies Slowed while Prone; melee attacks against a Prone target gain advantage (target-based roll-mods); *Stand up* button that removes Prone and reduces movement by 5 until the character's next turn starts\n\n## Acceptance criteria\n- Each condition changes movement as described and removing it restores the value.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Stunned and Surprised",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 295\n\n## Scope\n- [ ] Stunned: turn-start notice of the reduced actions and no reaction; reaction use shows a warning\n- [ ] Surprised: same notices; switching to a fast turn is blocked in the combat tracker; removed after the character's next turn\n- [ ] The system doesn't track actions, so these inform, they don't enforce (PLAN.md R6)\n\n## Acceptance criteria\n- A Surprised PC can't toggle to fast; the condition is gone after their next turn.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M1 Conditions",
+      "title": "Unconscious",
+      "labels": [
+        "type:feature",
+        "area:conditions",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 295\n\n## Scope\n- [ ] At 0 health (`cosmere-rpg.applyDamage`), apply Unconscious and Prone (prompt by default)\n- [ ] Force slow turn while Unconscious\n- [ ] PCs: *Regain consciousness* button at the end of each of their turns; at 0 health it also restores 1 health\n- [ ] NPCs: remove Unconscious when healed to 1+ health; PCs healed to 1+ get the button\n\n## Acceptance criteria\n- A PC at 0 health becomes Unconscious and Prone and can wake at the end of their turn.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M2 Stances and Recover",
+      "title": "Stance framework",
+      "labels": [
+        "type:feature",
+        "area:stances",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 115–121 (stance rules with Vigilant Stance, p. 115)\n\n## Scope\n- [ ] Listen to `cosmere-rpg.modeActivateItem` / `modeDeactivateItem` for items with `system.modality === 'stance'` (active stance in actor flag `mode.stance`)\n- [ ] Stance descriptors declare managed effects, roll-mods and triggers; applied while the stance is active, removed when it ends\n- [ ] End the stance at scene end\n- [ ] Out of combat, entering a stance is refused with a notice unless the character has Practiced Kata\n- [ ] Chat note when a stance starts and ends\n\n## Acceptance criteria\n- Switching stances removes the old stance's effects and applies the new one's in one step.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M2 Stances and Recover",
+      "title": "Vigilant Stance and Practiced Kata",
+      "labels": [
+        "type:feature",
+        "area:stances",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 115, 118\n\n## Scope\n- [ ] Vigilant Stance: Dodge and Reactive Strike cost 1 less focus (`preUseItem`); note that other stances can be entered for less\n- [ ] Practiced Kata: allow stances in conversation and endeavor scenes, entering mid-scene costs 1 focus\n- [ ] Practiced Kata: at scene start, offer to enter Vigilant Stance unless the character is Surprised\n\n## Acceptance criteria\n- Dodge costs 1 less focus in Vigilant Stance and full cost outside it.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M2 Stances and Recover",
+      "title": "Duelist stances: Flamestance, Ironstance, Vinestance",
+      "labels": [
+        "type:feature",
+        "area:stances",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\np. 118\n\n## Scope\n- [ ] Flamestance: advantage on Intimidation tests; reminder for the single-enemy bonus\n- [ ] Ironstance: advantage on Insight tests; when an attacker within reach misses or grazes the character, prompt a Reactive Strike\n- [ ] Vinestance: Physical and Cognitive defense +1; after being hit or grazed in melee, prompt the Athletics response\n\n## Acceptance criteria\n- Each stance's bonuses appear only while that stance is active.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M2 Stances and Recover",
+      "title": "Shardbearer stances: Stonestance, Windstance, Bloodstance",
+      "labels": [
+        "type:feature",
+        "area:stances",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 119–121\n\n## Scope\n- [ ] Stonestance: deflect +1; reminder for the extra cost enemies pay to attack allies\n- [ ] Windstance: advantage on Agility tests; reminder for the multi-enemy bonus\n- [ ] Bloodstance: Opportunity range +2 on attack tests and physical tests; Physical, Cognitive and Spiritual defense -2\n\n## Acceptance criteria\n- Bloodstance changes the Opportunity range on attacks (roll-mods) and lowers all three defenses while active.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M2 Stances and Recover",
+      "title": "Recover: split between health and focus",
+      "labels": [
+        "type:feature",
+        "area:recover",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\np. 304 (Recover action, chapter 10)\n\n## Scope\n- [ ] When the `recover` action is used, catch the recovery roll before it is applied all to health\n- [ ] Dialog: split the total between health and focus (default: health up to max, rest to focus; capped by each max)\n- [ ] Apply through the relay; chat summary of the split\n\n## Acceptance criteria\n- Rolling 6 with 3 missing health and 5 missing focus can be split 3/3 or any valid mix.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M2 Stances and Recover",
+      "title": "Reset per-scene uses at scene end",
+      "labels": [
+        "type:feature",
+        "area:recover",
+        "agent:sonnet"
+      ],
+      "body": "## Goal\nThe system never recharges `per_scene` uses, so Recover stays spent.\n\n## Scope\n- [ ] On scene end, reset `activation.uses` with recharge `per_scene` on every actor in the combat (setting to turn off)\n- [ ] GM button to reset per-scene uses for selected tokens\n\n## Acceptance criteria\n- After combat ends, Recover can be used again.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M3 Agent talents",
+      "title": "Triage: Agent talents",
+      "labels": [
+        "triage",
+        "area:talents",
+        "agent:opus"
+      ],
+      "body": "## Goal\nBefore Sonnet starts, classify every Agent talent so each implementation issue has a clear spec.\n\n## Handbook\npp. 73–81\n\n## Steps\n- [ ] Read each talent in the Handbook and its item in the premium compendium (read-only, through the owner's Foundry)\n- [ ] Record `system.id` / `system.power` / `system.modality` for each\n- [ ] Note anything the system or premium module already automates\n- [ ] Classify each talent: passive, roll modifier, reaction/trigger, action rider, resource, narrative (PLAN.md §3)\n- [ ] Add a short mechanics spec, in our own words, as a comment on each implementation issue of this milestone\n- [ ] Set the default mode (Auto/Prompt) per talent\n\nTalents: Opportunist, Baleful, Close the Case, Gather Evidence, Get 'Em Talking, Hardy, Quick Analysis, Sleuth's Instincts, Watchful Eye, Collected, Cover Story, High Society Contacts, Mercurial Facade, Mighty, Plausible Excuse, Subtle Takedown, Sure Outcome, Cheap Shot, Double Down, Fast Talker, Risky Behavior, Shadow Step, Surefooted, Trickster's Hand, Underworld Contacts.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M3 Agent talents",
+      "title": "Agent key talent: Opportunist",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\np. 75\n\n## Talent\n- [ ] **Opportunist** (p. 75)\n\n\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Agent talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M3 Agent talents",
+      "title": "Agent · Investigator talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 78–79\n\n## Talents\n- [ ] **Baleful** (p. 78)\n- [ ] **Close the Case** (p. 78)\n- [ ] **Gather Evidence** (p. 78)\n- [ ] **Get 'Em Talking** (p. 79)\n- [ ] **Hardy** (p. 79)\n- [ ] **Quick Analysis** (p. 79)\n- [ ] **Sleuth's Instincts** (p. 79)\n- [ ] **Watchful Eye** (p. 79)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Agent talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M3 Agent talents",
+      "title": "Agent · Spy talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 79–80\n\n## Talents\n- [ ] **Collected** (p. 79)\n- [ ] **Cover Story** (p. 79)\n- [ ] **High Society Contacts** (p. 79)\n- [ ] **Mercurial Facade** (p. 80)\n- [ ] **Mighty** (p. 80)\n- [ ] **Plausible Excuse** (p. 80)\n- [ ] **Subtle Takedown** (p. 80)\n- [ ] **Sure Outcome** (p. 80)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Agent talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M3 Agent talents",
+      "title": "Agent · Thief talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 80–81\n\n## Talents\n- [ ] **Cheap Shot** (p. 80)\n- [ ] **Double Down** (p. 81)\n- [ ] **Fast Talker** (p. 81)\n- [ ] **Risky Behavior** (p. 81)\n- [ ] **Shadow Step** (p. 81)\n- [ ] **Surefooted** (p. 81)\n- [ ] **Trickster's Hand** (p. 81)\n- [ ] **Underworld Contacts** (p. 81)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Agent talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M4 Envoy talents",
+      "title": "Triage: Envoy talents",
+      "labels": [
+        "triage",
+        "area:talents",
+        "agent:opus"
+      ],
+      "body": "## Goal\nBefore Sonnet starts, classify every Envoy talent so each implementation issue has a clear spec.\n\n## Handbook\npp. 82–89\n\n## Steps\n- [ ] Read each talent in the Handbook and its item in the premium compendium (read-only, through the owner's Foundry)\n- [ ] Record `system.id` / `system.power` / `system.modality` for each\n- [ ] Note anything the system or premium module already automates\n- [ ] Classify each talent: passive, roll modifier, reaction/trigger, action rider, resource, narrative (PLAN.md §3)\n- [ ] Add a short mechanics spec, in our own words, as a comment on each implementation issue of this milestone\n- [ ] Set the default mode (Auto/Prompt) per talent\n\nTalents: Rousing Presence, Calm Appeal, Collected, High Society Contacts, Peaceful Solution, Practiced Oratory, Steadfast Challenge, Well Dressed, Withering Retort, Applied Motivation, Composed, Customary Garb, Devoted Presence, Galvanize, Inspired Zeal, Sage Counsel, Stalwart Presence, Foresight, Guiding Oration, Instill Confidence, Lessons in Patience, Mighty, Practical Demonstration, Rallying Shout, Sound Advice.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M4 Envoy talents",
+      "title": "Envoy key talent: Rousing Presence",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\np. 83\n\n## Talent\n- [ ] **Rousing Presence** (p. 83)\n\n\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Envoy talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M4 Envoy talents",
+      "title": "Envoy · Diplomat talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 86–87\n\n## Talents\n- [ ] **Calm Appeal** (p. 86)\n- [ ] **Collected** (p. 86) — shared talent, implemented in M3 Agent · Spy: verify it matches here, no new code\n- [ ] **High Society Contacts** (p. 86) — shared talent, implemented in M3 Agent · Spy: verify it matches here, no new code\n- [ ] **Peaceful Solution** (p. 86)\n- [ ] **Practiced Oratory** (p. 87)\n- [ ] **Steadfast Challenge** (p. 87)\n- [ ] **Well Dressed** (p. 87)\n- [ ] **Withering Retort** (p. 87)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Envoy talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M4 Envoy talents",
+      "title": "Envoy · Faithful talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 87–88\n\n## Talents\n- [ ] **Applied Motivation** (p. 87)\n- [ ] **Composed** (p. 87)\n- [ ] **Customary Garb** (p. 87)\n- [ ] **Devoted Presence** (p. 87)\n- [ ] **Galvanize** (p. 88)\n- [ ] **Inspired Zeal** (p. 88)\n- [ ] **Sage Counsel** (p. 88)\n- [ ] **Stalwart Presence** (p. 88)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Envoy talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M4 Envoy talents",
+      "title": "Envoy · Mentor talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 88–89\n\n## Talents\n- [ ] **Foresight** (p. 88)\n- [ ] **Guiding Oration** (p. 88)\n- [ ] **Instill Confidence** (p. 88)\n- [ ] **Lessons in Patience** (p. 89)\n- [ ] **Mighty** (p. 89) — shared talent, implemented in M3 Agent · Spy: verify it matches here, no new code\n- [ ] **Practical Demonstration** (p. 89)\n- [ ] **Rallying Shout** (p. 89)\n- [ ] **Sound Advice** (p. 89)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Envoy talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M5 Hunter talents",
+      "title": "Triage: Hunter talents",
+      "labels": [
+        "triage",
+        "area:talents",
+        "agent:opus"
+      ],
+      "body": "## Goal\nBefore Sonnet starts, classify every Hunter talent so each implementation issue has a clear spec.\n\n## Handbook\npp. 90–97\n\n## Steps\n- [ ] Read each talent in the Handbook and its item in the premium compendium (read-only, through the owner's Foundry)\n- [ ] Record `system.id` / `system.power` / `system.modality` for each\n- [ ] Note anything the system or premium module already automates\n- [ ] Classify each talent: passive, roll modifier, reaction/trigger, action rider, resource, narrative (PLAN.md §3)\n- [ ] Add a short mechanics spec, in our own words, as a comment on each implementation issue of this milestone\n- [ ] Set the default mode (Auto/Prompt) per talent\n\nTalents: Seek Quarry, Backstep, Combat Training, Exploit Weakness, Hardy, Sharp Eye, Steady Aim, Tagging Shot, Unrelenting Salvo, Cold Eyes, Fatal Thrust, Killing Edge, Mighty, Shadowing, Sidestep, Startling Blow, Swift Strikes, Animal Bond, Deadly Trap, Experienced Trapper, Feral Connection, Hunter's Edge, Pack Hunting, Protective Bond, Surefooted.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M5 Hunter talents",
+      "title": "Hunter key talent: Seek Quarry",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\np. 91\n\n## Talent\n- [ ] **Seek Quarry** (p. 91)\n\n\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Hunter talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M5 Hunter talents",
+      "title": "Hunter · Archer talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 94–94\n\n## Talents\n- [ ] **Backstep** (p. 94)\n- [ ] **Combat Training** (p. 94)\n- [ ] **Exploit Weakness** (p. 94)\n- [ ] **Hardy** (p. 94) — shared talent, implemented in M3 Agent · Investigator: verify it matches here, no new code\n- [ ] **Sharp Eye** (p. 94)\n- [ ] **Steady Aim** (p. 94)\n- [ ] **Tagging Shot** (p. 94)\n- [ ] **Unrelenting Salvo** (p. 94)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Hunter talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M5 Hunter talents",
+      "title": "Hunter · Assassin talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 95–96\n\n## Talents\n- [ ] **Cold Eyes** (p. 95)\n- [ ] **Fatal Thrust** (p. 95)\n- [ ] **Killing Edge** (p. 95)\n- [ ] **Mighty** (p. 95) — shared talent, implemented in M3 Agent · Spy: verify it matches here, no new code\n- [ ] **Shadowing** (p. 95)\n- [ ] **Sidestep** (p. 95)\n- [ ] **Startling Blow** (p. 95)\n- [ ] **Swift Strikes** (p. 96)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Hunter talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M5 Hunter talents",
+      "title": "Hunter · Tracker talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 96–97\n\n## Talents\n- [ ] **Animal Bond** (p. 96)\n- [ ] **Deadly Trap** (p. 96)\n- [ ] **Experienced Trapper** (p. 96)\n- [ ] **Feral Connection** (p. 97)\n- [ ] **Hunter's Edge** (p. 97)\n- [ ] **Pack Hunting** (p. 97)\n- [ ] **Protective Bond** (p. 97)\n- [ ] **Surefooted** (p. 97) — shared talent, implemented in M3 Agent · Thief: verify it matches here, no new code\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Hunter talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M6 Leader talents",
+      "title": "Triage: Leader talents",
+      "labels": [
+        "triage",
+        "area:talents",
+        "agent:opus"
+      ],
+      "body": "## Goal\nBefore Sonnet starts, classify every Leader talent so each implementation issue has a clear spec.\n\n## Handbook\npp. 98–105\n\n## Steps\n- [ ] Read each talent in the Handbook and its item in the premium compendium (read-only, through the owner's Foundry)\n- [ ] Record `system.id` / `system.power` / `system.modality` for each\n- [ ] Note anything the system or premium module already automates\n- [ ] Classify each talent: passive, roll modifier, reaction/trigger, action rider, resource, narrative (PLAN.md §3)\n- [ ] Add a short mechanics spec, in our own words, as a comment on each implementation issue of this milestone\n- [ ] Set the default mode (Auto/Prompt) per talent\n\nTalents: Decisive Command, Combat Coordination, Demonstrative Command, Hardy, Imposing Posture, Mighty, Resilient Hero, Resolute Stand, Valiant Intervention, Authority, Composed, Confident Command, Customary Garb, Relentless March, Synchronized Assault, Through the Fray, Well Supplied, Baleful, Cutthroat Tactics, Grand Deception, Rumormonger, Set at Odds, Shrewd Command, Tactical Ploy, Well Dressed.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M6 Leader talents",
+      "title": "Leader key talent: Decisive Command",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\np. 99\n\n## Talent\n- [ ] **Decisive Command** (p. 99)\n\n\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Leader talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M6 Leader talents",
+      "title": "Leader · Champion talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 102–103\n\n## Talents\n- [ ] **Combat Coordination** (p. 102)\n- [ ] **Demonstrative Command** (p. 102)\n- [ ] **Hardy** (p. 102) — shared talent, implemented in M3 Agent · Investigator: verify it matches here, no new code\n- [ ] **Imposing Posture** (p. 102)\n- [ ] **Mighty** (p. 102) — shared talent, implemented in M3 Agent · Spy: verify it matches here, no new code\n- [ ] **Resilient Hero** (p. 102)\n- [ ] **Resolute Stand** (p. 103)\n- [ ] **Valiant Intervention** (p. 103)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Leader talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M6 Leader talents",
+      "title": "Leader · Officer talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 103–104\n\n## Talents\n- [ ] **Authority** (p. 103)\n- [ ] **Composed** (p. 103) — shared talent, implemented in M4 Envoy · Faithful: verify it matches here, no new code\n- [ ] **Confident Command** (p. 103)\n- [ ] **Customary Garb** (p. 103) — shared talent, implemented in M4 Envoy · Faithful: verify it matches here, no new code\n- [ ] **Relentless March** (p. 104)\n- [ ] **Synchronized Assault** (p. 104)\n- [ ] **Through the Fray** (p. 104)\n- [ ] **Well Supplied** (p. 104)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Leader talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M6 Leader talents",
+      "title": "Leader · Politico talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 104–105\n\n## Talents\n- [ ] **Baleful** (p. 104) — shared talent, implemented in M3 Agent · Investigator: verify it matches here, no new code\n- [ ] **Cutthroat Tactics** (p. 104)\n- [ ] **Grand Deception** (p. 104)\n- [ ] **Rumormonger** (p. 105)\n- [ ] **Set at Odds** (p. 105)\n- [ ] **Shrewd Command** (p. 105)\n- [ ] **Tactical Ploy** (p. 105)\n- [ ] **Well Dressed** (p. 105) — shared talent, implemented in M4 Envoy · Diplomat: verify it matches here, no new code\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Leader talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M7 Scholar talents",
+      "title": "Triage: Scholar talents",
+      "labels": [
+        "triage",
+        "area:talents",
+        "agent:opus"
+      ],
+      "body": "## Goal\nBefore Sonnet starts, classify every Scholar talent so each implementation issue has a clear spec.\n\n## Handbook\npp. 106–113\n\n## Steps\n- [ ] Read each talent in the Handbook and its item in the premium compendium (read-only, through the owner's Foundry)\n- [ ] Record `system.id` / `system.power` / `system.modality` for each\n- [ ] Note anything the system or premium module already automates\n- [ ] Classify each talent: passive, roll modifier, reaction/trigger, action rider, resource, narrative (PLAN.md §3)\n- [ ] Add a short mechanics spec, in our own words, as a comment on each implementation issue of this milestone\n- [ ] Set the default mode (Auto/Prompt) per talent\n\nTalents: Erudition, Deep Study, Efficient Engineer, Experimental Tinkering, Fine Handiwork, Inventive Design, Overcharge, Overwhelm With Detail, Prized Acquisition, Composed, Contingency, Deep Contemplation, Keen Insight, Know Your Moment, Mind and Body, Strategize, Turning Point, Anatomical Insight, Applied Medicine, Collected, Emotional Intelligence, Field Medicine, Ongoing Care, Resuscitation, Swift Healer.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M7 Scholar talents",
+      "title": "Scholar key talent: Erudition",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\np. 107\n\n## Talent\n- [ ] **Erudition** (p. 107)\n\nThe system already ships an Erudition dialog macro (`utils/macros/talents/erudition`): only automate what it leaves out.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Scholar talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M7 Scholar talents",
+      "title": "Scholar · Artifabrian talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 108–109\n\n## Talents\n- [ ] **Deep Study** (p. 108)\n- [ ] **Efficient Engineer** (p. 108)\n- [ ] **Experimental Tinkering** (p. 108)\n- [ ] **Fine Handiwork** (p. 109)\n- [ ] **Inventive Design** (p. 109)\n- [ ] **Overcharge** (p. 109)\n- [ ] **Overwhelm With Detail** (p. 109)\n- [ ] **Prized Acquisition** (p. 109)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Scholar talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M7 Scholar talents",
+      "title": "Scholar · Strategist talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 112–112\n\n## Talents\n- [ ] **Composed** (p. 112) — shared talent, implemented in M4 Envoy · Faithful: verify it matches here, no new code\n- [ ] **Contingency** (p. 112)\n- [ ] **Deep Contemplation** (p. 112)\n- [ ] **Keen Insight** (p. 112)\n- [ ] **Know Your Moment** (p. 112)\n- [ ] **Mind and Body** (p. 112)\n- [ ] **Strategize** (p. 112)\n- [ ] **Turning Point** (p. 112)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Scholar talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M7 Scholar talents",
+      "title": "Scholar · Surgeon talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 112–113\n\n## Talents\n- [ ] **Anatomical Insight** (p. 112)\n- [ ] **Applied Medicine** (p. 113) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Collected** (p. 113) — shared talent, implemented in M3 Agent · Spy: verify it matches here, no new code\n- [ ] **Emotional Intelligence** (p. 113)\n- [ ] **Field Medicine** (p. 113)\n- [ ] **Ongoing Care** (p. 113)\n- [ ] **Resuscitation** (p. 113)\n- [ ] **Swift Healer** (p. 113) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Scholar talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M8 Warrior talents",
+      "title": "Triage: Warrior talents",
+      "labels": [
+        "triage",
+        "area:talents",
+        "agent:opus"
+      ],
+      "body": "## Goal\nBefore Sonnet starts, classify every Warrior talent so each implementation issue has a clear spec.\n\n## Handbook\npp. 114–121\n\n## Steps\n- [ ] Read each talent in the Handbook and its item in the premium compendium (read-only, through the owner's Foundry)\n- [ ] Record `system.id` / `system.power` / `system.modality` for each\n- [ ] Note anything the system or premium module already automates\n- [ ] Classify each talent: passive, roll modifier, reaction/trigger, action rider, resource, narrative (PLAN.md §3)\n- [ ] Add a short mechanics spec, in our own words, as a comment on each implementation issue of this milestone\n- [ ] Set the default mode (Auto/Prompt) per talent\n\nTalents: Vigilant Stance, Feinting Strike, Signature Weapon, Surefooted, Wit's End, Meteoric Leap, Mighty, Precise Parry, Shard Training, Shattering Blow, Cautious Advance, Combat Training, Defensive Position, Devastating Blow, Formation Drills, Hardy, Swift Strikes, Wary.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M8 Warrior talents",
+      "title": "Warrior · Duelist talents (non-stance)",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 118–119\n\n## Talents\n- [ ] **Feinting Strike** (p. 118)\n- [ ] **Signature Weapon** (p. 118)\n- [ ] **Surefooted** (p. 118) — shared talent, implemented in M3 Agent · Thief: verify it matches here, no new code\n- [ ] **Wit's End** (p. 119)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Warrior talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M8 Warrior talents",
+      "title": "Warrior · Shardbearer talents (non-stance)",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 119–120\n\n## Talents\n- [ ] **Meteoric Leap** (p. 119)\n- [ ] **Mighty** (p. 120) — shared talent, implemented in M3 Agent · Spy: verify it matches here, no new code\n- [ ] **Precise Parry** (p. 120)\n- [ ] **Shard Training** (p. 120)\n- [ ] **Shattering Blow** (p. 120)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Warrior talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M8 Warrior talents",
+      "title": "Warrior · Soldier talents",
+      "labels": [
+        "type:feature",
+        "area:talents",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 121–121\n\n## Talents\n- [ ] **Cautious Advance** (p. 121)\n- [ ] **Combat Training** (p. 121) — shared talent, implemented in M5 Hunter · Archer: verify it matches here, no new code\n- [ ] **Defensive Position** (p. 121)\n- [ ] **Devastating Blow** (p. 121)\n- [ ] **Formation Drills** (p. 121)\n- [ ] **Hardy** (p. 121) — shared talent, implemented in M3 Agent · Investigator: verify it matches here, no new code\n- [ ] **Swift Strikes** (p. 121) — shared talent, implemented in M5 Hunter · Assassin: verify it matches here, no new code\n- [ ] **Wary** (p. 121)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Warrior talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M9 Radiant core",
+      "title": "Triage: shared Radiant talents and actions",
+      "labels": [
+        "triage",
+        "area:radiant",
+        "agent:opus"
+      ],
+      "body": "## Goal\nClassify what all orders share, and fix the split with sargas-cosmere-infusion.\n\n## Handbook\nChapter 5 (pp. 123–204), chapter 6 introduction (pp. 206–211)\n\n## Steps\n- [ ] Compare the shared bond talents across orders: Invested, Deepened Bond, Take Squire, Wound Regeneration, the Ideals\n- [ ] List what sargas-cosmere-infusion already covers (Regenerate, Enhance upkeep, Breathe Stormlight spheres, infusions)\n- [ ] Record `system.id`s from the premium compendium and write specs as comments on the M9 issues\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M9 Radiant core",
+      "title": "Shared bond talents: Invested, Deepened Bond, Take Squire, Wound Regeneration",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Talents\n- [ ] **Invested**\n- [ ] **Deepened Bond**\n- [ ] **Take Squire** (squire actors: which features follow the Radiant)\n- [ ] **Wound Regeneration**\n\nOne descriptor per talent, matched by `system.id`, reused by every order (the items share ids across orders, to be confirmed in triage).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M9 Radiant core",
+      "title": "Swearing an Ideal: Empowered and Investiture",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet"
+      ],
+      "body": "## Scope\n- [ ] When an Ideal goal completes (`cosmere-rpg.completeGoal` on the Ideal goal items), prompt to apply Empowered (M1) until scene end\n- [ ] Check Investiture max after the Ideal's effects apply; nothing to write if the premium module's effect already handles it\n\n## Acceptance criteria\n- Completing *Speak the First Ideal* offers Empowered.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M10 Dustbringer",
+      "title": "Triage: Dustbringer",
+      "labels": [
+        "triage",
+        "area:radiant",
+        "agent:opus"
+      ],
+      "body": "## Goal\nClassify the Dustbringer bond talents and surge talents before implementation.\n\n## Handbook\npp. 131–138; surges: Abrasion (this milestone), Division (this milestone)\n\n## Steps\n- [ ] Read each talent and its premium compendium item; record `system.id` / `system.power`\n- [ ] Mark what sargas-cosmere-infusion already handles (talents flagged ⚠ in the issues)\n- [ ] Classify each talent and comment a short spec on each implementation issue of this milestone\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M10 Dustbringer",
+      "title": "Dustbringer bond talents (Ashspren)",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 131–138\n\n## Talents\n- [ ] **First Ideal (Dustbringer, key)** (p. 131–138)\n- [ ] **Second Ideal (Dustbringer)** (p. 131–138)\n- [ ] **Third Ideal (Dustbringer)** (p. 131–138)\n- [ ] **Fourth Ideal (Dustbringer)** (p. 131–138)\n- [ ] **Searing Dust Storm** (p. 131–138) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n\nShared bond talents (Invested, Deepened Bond, Take Squire, Wound Regeneration) are done in M9: verify only.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Dustbringer*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M10 Dustbringer",
+      "title": "Abrasion surge and talents",
+      "labels": [
+        "type:feature",
+        "area:surges",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 212–214 (surge `abr`)\n\n## Surge action\n- [ ] **Abrasion** base surge action: non-infusion parts only (rolls, damage, conditions, movement). Infusion tracking belongs to sargas-cosmere-infusion.\n\n## Talents\n- [ ] **Distant Surgebinding** (p. 212–214) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Frictionless Motion** (p. 212–214) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Graceful Skating** (p. 212–214) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Reverse Abrasion** (p. 212–214)\n- [ ] **Slick Combatant** (p. 212–214)\n- [ ] **Slippery Target** (p. 212–214)\n- [ ] **Smooth Operator** (p. 212–214) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Stormlight Reclamation** (p. 212–214) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n\nSurge talents are matched by `(system.power, system.id)`: some ids repeat across surges (e.g. `stormlight-reclamation`, `distant-surgebinding`).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Dustbringer*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M10 Dustbringer",
+      "title": "Division surge and talents",
+      "labels": [
+        "type:feature",
+        "area:surges",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 220–222 (surge `dvs`)\n\n## Surge action\n- [ ] **Division** base surge action: non-infusion parts only (rolls, damage, conditions, movement). Infusion tracking belongs to sargas-cosmere-infusion.\n\n## Talents\n- [ ] **Bodily Decay** (p. 220–222)\n- [ ] **Devastating Division** (p. 220–222)\n- [ ] **Eroding Escape** (p. 220–222)\n- [ ] **Gout of Flame** (p. 220–222)\n- [ ] **Igniting Division** (p. 220–222) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Inescapable Spark** (p. 220–222)\n- [ ] **Spark Sending** (p. 220–222)\n- [ ] **Unleashed Entropy** (p. 220–222)\n\nSurge talents are matched by `(system.power, system.id)`: some ids repeat across surges (e.g. `stormlight-reclamation`, `distant-surgebinding`).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Dustbringer*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M11 Edgedancer",
+      "title": "Triage: Edgedancer",
+      "labels": [
+        "triage",
+        "area:radiant",
+        "agent:opus"
+      ],
+      "body": "## Goal\nClassify the Edgedancer bond talents and surge talents before implementation.\n\n## Handbook\npp. 139–146; surges: Abrasion (M10 Dustbringer), Progression (this milestone)\n\n## Steps\n- [ ] Read each talent and its premium compendium item; record `system.id` / `system.power`\n- [ ] Mark what sargas-cosmere-infusion already handles (talents flagged ⚠ in the issues)\n- [ ] Classify each talent and comment a short spec on each implementation issue of this milestone\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M11 Edgedancer",
+      "title": "Edgedancer bond talents (Cultivationspren)",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 139–146\n\n## Talents\n- [ ] **First Ideal (Edgedancer, key)** (p. 139–146)\n- [ ] **Second Ideal (Edgedancer)** (p. 139–146)\n- [ ] **Third Ideal (Edgedancer)** (p. 139–146)\n- [ ] **Fourth Ideal (Edgedancer)** (p. 139–146)\n- [ ] **Edgedancer's Grace** (p. 139–146)\n\nShared bond talents (Invested, Deepened Bond, Take Squire, Wound Regeneration) are done in M9: verify only.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Edgedancer*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M11 Edgedancer",
+      "title": "Progression surge and talents",
+      "labels": [
+        "type:feature",
+        "area:surges",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 229–230 (surge `prg`)\n\n## Surge action\n- [ ] **Progression** base surge action: non-infusion parts only (rolls, damage, conditions, movement). Infusion tracking belongs to sargas-cosmere-infusion.\n\n## Talents\n- [ ] **Explosive Growth** (p. 229–230)\n- [ ] **Extended Regrowth** (p. 229–230) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Font of Life** (p. 229–230)\n- [ ] **From the Brink** (p. 229–230)\n- [ ] **Injury Regrowth** (p. 229–230)\n- [ ] **Overgrowth** (p. 229–230)\n- [ ] **Reliable Progression** (p. 229–230)\n- [ ] **Swift Regeneration** (p. 229–230) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n\nSurge talents are matched by `(system.power, system.id)`: some ids repeat across surges (e.g. `stormlight-reclamation`, `distant-surgebinding`).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Edgedancer*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M12 Elsecaller",
+      "title": "Triage: Elsecaller",
+      "labels": [
+        "triage",
+        "area:radiant",
+        "agent:opus"
+      ],
+      "body": "## Goal\nClassify the Elsecaller bond talents and surge talents before implementation.\n\n## Handbook\npp. 147–154; surges: Transformation (this milestone), Transportation (this milestone)\n\n## Steps\n- [ ] Read each talent and its premium compendium item; record `system.id` / `system.power`\n- [ ] Mark what sargas-cosmere-infusion already handles (talents flagged ⚠ in the issues)\n- [ ] Classify each talent and comment a short spec on each implementation issue of this milestone\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M12 Elsecaller",
+      "title": "Elsecaller bond talents (Inkspren)",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 147–154\n\n## Talents\n- [ ] **First Ideal (Elsecaller, key)** (p. 147–154)\n- [ ] **Second Ideal (Elsecaller)** (p. 147–154)\n- [ ] **Third Ideal (Elsecaller)** (p. 147–154)\n- [ ] **Fourth Ideal (Elsecaller)** (p. 147–154)\n- [ ] **Elsecaller's Perspicacity** (p. 147–154)\n\nShared bond talents (Invested, Deepened Bond, Take Squire, Wound Regeneration) are done in M9: verify only.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Elsecaller*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M12 Elsecaller",
+      "title": "Transformation surge and talents",
+      "labels": [
+        "type:feature",
+        "area:surges",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 234–236 (surge `trs`)\n\n## Surge action\n- [ ] **Transformation** base surge action: non-infusion parts only (rolls, damage, conditions, movement). Infusion tracking belongs to sargas-cosmere-infusion.\n\n## Talents\n- [ ] **Bloodcasting** (p. 234–236)\n- [ ] **Distant Surgebinding** (p. 234–236) — shared talent, implemented in M10 Dustbringer (Abrasion): verify it matches here, no new code; ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Expansive Transmuter** (p. 234–236)\n- [ ] **Flamecasting** (p. 234–236)\n- [ ] **Living Soulcasting** (p. 234–236)\n- [ ] **Persistent Transformation** (p. 234–236)\n- [ ] **Soulcast Defense** (p. 234–236)\n- [ ] **Soulcast Parry** (p. 234–236)\n\nSurge talents are matched by `(system.power, system.id)`: some ids repeat across surges (e.g. `stormlight-reclamation`, `distant-surgebinding`).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Elsecaller*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M12 Elsecaller",
+      "title": "Transportation surge and talents",
+      "labels": [
+        "type:feature",
+        "area:surges",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 237–239 (surge `trp`)\n\n## Surge action\n- [ ] **Transportation** base surge action: non-infusion parts only (rolls, damage, conditions, movement). Infusion tracking belongs to sargas-cosmere-infusion.\n\n## Talents\n- [ ] **Cognitive Farsight** (p. 237–239)\n- [ ] **Cognitive Vision** (p. 237–239)\n- [ ] **Elsecalling** (p. 237–239)\n- [ ] **Elsegate** (p. 237–239)\n- [ ] **Realmic Evasion** (p. 237–239)\n- [ ] **Realmic Step** (p. 237–239)\n- [ ] **Realmwalker** (p. 237–239)\n- [ ] **Shared Transportation** (p. 237–239)\n\nSurge talents are matched by `(system.power, system.id)`: some ids repeat across surges (e.g. `stormlight-reclamation`, `distant-surgebinding`).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Elsecaller*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M13 Lightweaver",
+      "title": "Triage: Lightweaver",
+      "labels": [
+        "triage",
+        "area:radiant",
+        "agent:opus"
+      ],
+      "body": "## Goal\nClassify the Lightweaver bond talents and surge talents before implementation.\n\n## Handbook\npp. 155–163; surges: Illumination (this milestone), Transformation (M12 Elsecaller)\n\n## Steps\n- [ ] Read each talent and its premium compendium item; record `system.id` / `system.power`\n- [ ] Mark what sargas-cosmere-infusion already handles (talents flagged ⚠ in the issues)\n- [ ] Classify each talent and comment a short spec on each implementation issue of this milestone\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M13 Lightweaver",
+      "title": "Lightweaver bond talents (Cryptic)",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 155–163\n\n## Talents\n- [ ] **First Ideal (Lightweaver, key)** (p. 155–163)\n- [ ] **Second Ideal (Lightweaver)** (p. 155–163)\n- [ ] **Third Ideal (Lightweaver)** (p. 155–163)\n- [ ] **Fourth Ideal (Lightweaver)** (p. 155–163)\n- [ ] **Physical Illusion** (p. 155–163) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n\nShared bond talents (Invested, Deepened Bond, Take Squire, Wound Regeneration) are done in M9: verify only.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Lightweaver*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M13 Lightweaver",
+      "title": "Illumination surge and talents",
+      "labels": [
+        "type:feature",
+        "area:surges",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 226–228 (surge `ill`)\n\n## Surge action\n- [ ] **Illumination** base surge action: non-infusion parts only (rolls, damage, conditions, movement). Infusion tracking belongs to sargas-cosmere-infusion.\n\n## Talents\n- [ ] **Disorienting Flash** (p. 226–228)\n- [ ] **Distracting Illusion** (p. 226–228)\n- [ ] **Endless Illusions** (p. 226–228) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Lingering Lightweavings** (p. 226–228) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Multiplicative Lightweaving** (p. 226–228) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Painful Truth** (p. 226–228)\n- [ ] **Spiritual Illumination** (p. 226–228)\n- [ ] **Stormlight Reclamation** (p. 226–228) — shared talent, implemented in M10 Dustbringer (Abrasion): verify it matches here, no new code; ⚠ infusion-overlap: check sargas-cosmere-infusion first\n\nSurge talents are matched by `(system.power, system.id)`: some ids repeat across surges (e.g. `stormlight-reclamation`, `distant-surgebinding`).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Lightweaver*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M14 Skybreaker",
+      "title": "Triage: Skybreaker",
+      "labels": [
+        "triage",
+        "area:radiant",
+        "agent:opus"
+      ],
+      "body": "## Goal\nClassify the Skybreaker bond talents and surge talents before implementation.\n\n## Handbook\npp. 164–171; surges: Division (M10 Dustbringer), Gravitation (this milestone)\n\n## Steps\n- [ ] Read each talent and its premium compendium item; record `system.id` / `system.power`\n- [ ] Mark what sargas-cosmere-infusion already handles (talents flagged ⚠ in the issues)\n- [ ] Classify each talent and comment a short spec on each implementation issue of this milestone\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M14 Skybreaker",
+      "title": "Skybreaker bond talents (Highspren)",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 164–171\n\n## Talents\n- [ ] **First Ideal (Skybreaker, key)** (p. 164–171)\n- [ ] **Second Ideal (Skybreaker)** (p. 164–171)\n- [ ] **Third Ideal (Skybreaker)** (p. 164–171)\n- [ ] **Fourth Ideal (Skybreaker)** (p. 164–171)\n- [ ] **Soaring Destruction** (p. 164–171)\n\nShared bond talents (Invested, Deepened Bond, Take Squire, Wound Regeneration) are done in M9: verify only.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Skybreaker*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M14 Skybreaker",
+      "title": "Gravitation surge and talents",
+      "labels": [
+        "type:feature",
+        "area:surges",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 223–225 (surge `grv`)\n\n## Surge action\n- [ ] **Gravitation** base surge action: non-infusion parts only (rolls, damage, conditions, movement). Infusion tracking belongs to sargas-cosmere-infusion.\n\n## Talents\n- [ ] **Aerial Squadron** (p. 223–225) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Flying Ace** (p. 223–225) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Gravitational Slam** (p. 223–225)\n- [ ] **Group Flight** (p. 223–225) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Lashing Shot** (p. 223–225)\n- [ ] **Master of the Skies** (p. 223–225) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Multiple Lashings** (p. 223–225) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Stable Flight** (p. 223–225)\n\nSurge talents are matched by `(system.power, system.id)`: some ids repeat across surges (e.g. `stormlight-reclamation`, `distant-surgebinding`).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Skybreaker*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M15 Stoneward",
+      "title": "Triage: Stoneward",
+      "labels": [
+        "triage",
+        "area:radiant",
+        "agent:opus"
+      ],
+      "body": "## Goal\nClassify the Stoneward bond talents and surge talents before implementation.\n\n## Handbook\npp. 172–178; surges: Cohesion (this milestone), Tension (this milestone)\n\n## Steps\n- [ ] Read each talent and its premium compendium item; record `system.id` / `system.power`\n- [ ] Mark what sargas-cosmere-infusion already handles (talents flagged ⚠ in the issues)\n- [ ] Classify each talent and comment a short spec on each implementation issue of this milestone\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M15 Stoneward",
+      "title": "Stoneward bond talents (Peakspren)",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 172–178\n\n## Talents\n- [ ] **First Ideal (Stoneward, key)** (p. 172–178)\n- [ ] **Second Ideal (Stoneward)** (p. 172–178)\n- [ ] **Third Ideal (Stoneward)** (p. 172–178)\n- [ ] **Fourth Ideal (Stoneward)** (p. 172–178)\n- [ ] **Cohesive Teamwork** (p. 172–178)\n\nShared bond talents (Invested, Deepened Bond, Take Squire, Wound Regeneration) are done in M9: verify only.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Stoneward*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M15 Stoneward",
+      "title": "Cohesion surge and talents",
+      "labels": [
+        "type:feature",
+        "area:surges",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 218–219 (surge `chs`)\n\n## Surge action\n- [ ] **Cohesion** base surge action: non-infusion parts only (rolls, damage, conditions, movement). Infusion tracking belongs to sargas-cosmere-infusion.\n\n## Talents\n- [ ] **Flowing Earth** (p. 218–219)\n- [ ] **Memories of Stone** (p. 218–219)\n- [ ] **Sinkhole** (p. 218–219)\n- [ ] **Stone Spear** (p. 218–219)\n- [ ] **Through the Stone** (p. 218–219) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **True Stoneshaping** (p. 218–219)\n- [ ] **Tunneling** (p. 218–219) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Unbound Cohesion** (p. 218–219)\n\nSurge talents are matched by `(system.power, system.id)`: some ids repeat across surges (e.g. `stormlight-reclamation`, `distant-surgebinding`).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Stoneward*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M15 Stoneward",
+      "title": "Tension surge and talents",
+      "labels": [
+        "type:feature",
+        "area:surges",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 231–233 (surge `tsn`)\n\n## Surge action\n- [ ] **Tension** base surge action: non-infusion parts only (rolls, damage, conditions, movement). Infusion tracking belongs to sargas-cosmere-infusion.\n\n## Talents\n- [ ] **Cloth Mastery** (p. 231–233)\n- [ ] **Clothsmith** (p. 231–233) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Extended Tension** (p. 231–233) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Fine Control** (p. 231–233) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Rigged Weaponry** (p. 231–233) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Stormlight Reclamation** (p. 231–233) — shared talent, implemented in M10 Dustbringer (Abrasion): verify it matches here, no new code; ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Surface Tension** (p. 231–233)\n- [ ] **Tension Parry** (p. 231–233) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n\nSurge talents are matched by `(system.power, system.id)`: some ids repeat across surges (e.g. `stormlight-reclamation`, `distant-surgebinding`).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Stoneward*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M16 Truthwatcher",
+      "title": "Triage: Truthwatcher",
+      "labels": [
+        "triage",
+        "area:radiant",
+        "agent:opus"
+      ],
+      "body": "## Goal\nClassify the Truthwatcher bond talents before implementation.\n\n## Handbook\npp. 179–189; surges: Illumination (M13 Lightweaver), Progression (M11 Edgedancer)\n\n## Steps\n- [ ] Read each talent and its premium compendium item; record `system.id` / `system.power`\n- [ ] Mark what sargas-cosmere-infusion already handles (talents flagged ⚠ in the issues)\n- [ ] Classify each talent and comment a short spec on each implementation issue of this milestone\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M16 Truthwatcher",
+      "title": "Truthwatcher bond talents (Mistspren)",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 179–189\n\n## Talents\n- [ ] **First Ideal (Truthwatcher, key)** (p. 179–189)\n- [ ] **Second Ideal (Truthwatcher)** (p. 179–189)\n- [ ] **Third Ideal (Truthwatcher)** (p. 179–189)\n- [ ] **Fourth Ideal (Truthwatcher)** (p. 179–189)\n- [ ] **Spiritual Healing** (p. 179–189)\n\nShared bond talents (Invested, Deepened Bond, Take Squire, Wound Regeneration) are done in M9: verify only.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Truthwatcher*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M16 Truthwatcher",
+      "title": "Enlightened talents",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 188–189\n\n## Talents\n- [ ] **Future Sight (key)** (p. 188–189)\n- [ ] **Alter Fortune** (p. 188–189)\n- [ ] **Glimpse the Future** (p. 188–189)\n- [ ] **Search the Past** (p. 188–189)\n- [ ] **Vision Void** (p. 188–189)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Truthwatcher*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M17 Willshaper",
+      "title": "Triage: Willshaper",
+      "labels": [
+        "triage",
+        "area:radiant",
+        "agent:opus"
+      ],
+      "body": "## Goal\nClassify the Willshaper bond talents before implementation.\n\n## Handbook\npp. 190–196; surges: Cohesion (M15 Stoneward), Transportation (M12 Elsecaller)\n\n## Steps\n- [ ] Read each talent and its premium compendium item; record `system.id` / `system.power`\n- [ ] Mark what sargas-cosmere-infusion already handles (talents flagged ⚠ in the issues)\n- [ ] Classify each talent and comment a short spec on each implementation issue of this milestone\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M17 Willshaper",
+      "title": "Willshaper bond talents (Lightspren)",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 190–196\n\n## Talents\n- [ ] **First Ideal (Willshaper, key)** (p. 190–196)\n- [ ] **Second Ideal (Willshaper)** (p. 190–196)\n- [ ] **Third Ideal (Willshaper)** (p. 190–196)\n- [ ] **Fourth Ideal (Willshaper)** (p. 190–196)\n- [ ] **Spiritual Cohesion** (p. 190–196)\n\nShared bond talents (Invested, Deepened Bond, Take Squire, Wound Regeneration) are done in M9: verify only.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Willshaper*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M18 Windrunner",
+      "title": "Triage: Windrunner",
+      "labels": [
+        "triage",
+        "area:radiant",
+        "agent:opus"
+      ],
+      "body": "## Goal\nClassify the Windrunner bond talents and surge talents before implementation.\n\n## Handbook\npp. 197–204; surges: Adhesion (this milestone), Gravitation (M14 Skybreaker)\n\n## Steps\n- [ ] Read each talent and its premium compendium item; record `system.id` / `system.power`\n- [ ] Mark what sargas-cosmere-infusion already handles (talents flagged ⚠ in the issues)\n- [ ] Classify each talent and comment a short spec on each implementation issue of this milestone\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M18 Windrunner",
+      "title": "Windrunner bond talents (Honorspren)",
+      "labels": [
+        "type:feature",
+        "area:radiant",
+        "agent:sonnet"
+      ],
+      "body": "## Handbook\npp. 197–204\n\n## Talents\n- [ ] **First Ideal (Windrunner, key)** (p. 197–204)\n- [ ] **Second Ideal (Windrunner)** (p. 197–204)\n- [ ] **Third Ideal (Windrunner)** (p. 197–204)\n- [ ] **Fourth Ideal (Windrunner)** (p. 197–204)\n- [ ] **Reverse Lashing** (p. 197–204)\n\nShared bond talents (Invested, Deepened Bond, Take Squire, Wound Regeneration) are done in M9: verify only.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Windrunner*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M18 Windrunner",
+      "title": "Adhesion surge and talents",
+      "labels": [
+        "type:feature",
+        "area:surges",
+        "agent:sonnet",
+        "infusion-overlap"
+      ],
+      "body": "## Handbook\npp. 215–217 (surge `adh`)\n\n## Surge action\n- [ ] **Adhesion** base surge action: non-infusion parts only (rolls, damage, conditions, movement). Infusion tracking belongs to sargas-cosmere-infusion.\n\n## Talents\n- [ ] **Adhesive Trap** (p. 215–217) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Binding Shot** (p. 215–217) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Binding Strike** (p. 215–217) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Distant Surgebinding** (p. 215–217) — shared talent, implemented in M10 Dustbringer (Abrasion): verify it matches here, no new code; ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Extended Adhesion** (p. 215–217) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Living Adhesion** (p. 215–217) — ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Stormlight Reclamation** (p. 215–217) — shared talent, implemented in M10 Dustbringer (Abrasion): verify it matches here, no new code; ⚠ infusion-overlap: check sargas-cosmere-infusion first\n- [ ] **Superior Bond** (p. 215–217)\n\nSurge talents are matched by `(system.power, system.id)`: some ids repeat across surges (e.g. `stormlight-reclamation`, `distant-surgebinding`).\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Windrunner*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M19 Singer ancestry",
+      "title": "Triage: Singer talents",
+      "labels": [
+        "triage",
+        "area:ancestry",
+        "agent:opus"
+      ],
+      "body": "## Steps\n- [ ] Read Change Form, each Forms talent and Ambitious Mind, and their premium compendium items (forms may be modality items like stances)\n- [ ] Check what the premium module already does when a form changes\n- [ ] Comment a short spec on each implementation issue\n\n## Handbook\npp. 31–37\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M19 Singer ancestry",
+      "title": "Change Form and singer forms",
+      "labels": [
+        "type:feature",
+        "area:ancestry",
+        "agent:sonnet"
+      ],
+      "body": "## Talents\n- [ ] **Change Form (key)** (p. 31–32)\n- [ ] **Forms of Finesse** (p. 33)\n- [ ] **Forms of Resolve** (p. 33)\n- [ ] **Forms of Wisdom** (p. 34)\n- [ ] **Forms of Destruction** (p. 35)\n- [ ] **Forms of Expansion** (p. 36)\n- [ ] **Forms of Mystery** (p. 37)\n\nLikely reuses the stance framework (one active form, effects while active). Confirm in triage.\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Singer talents*, *Stance framework*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    },
+    {
+      "milestone": "M19 Singer ancestry",
+      "title": "Ambitious Mind",
+      "labels": [
+        "type:feature",
+        "area:ancestry",
+        "agent:sonnet"
+      ],
+      "body": "## Talents\n- [ ] **Ambitious Mind** (p. 32)\n\nFor each talent:\n1. Find the item in the premium compendium (`cosmere-rpg-stormlight-handbook`) and note its `system.id` (and `system.power` / `system.modality` when set).\n2. Check what the system or premium module already automates (active effects, events). Never double-apply.\n3. Implement as one feature descriptor in `scripts/features/...`, matched by `system.id`, default mode *Prompt* unless the triage says otherwise.\n4. Talents that are purely narrative or character-build only are listed in the README as *manual* and get no code.\n5. Add a TESTING.md section for every automated talent.\n\nDepends on: *Triage: Singer talents*.\n\n---\nPlan: `PLAN.md`. Workflow: Sonnet implements on `feat/<issue>-<slug>` with a PR that says `Closes #<issue>`; Opus reviews; the owner tests in Foundry and merges.\n**No rules text** in code, `lang/en.json`, issues or PRs: describe mechanics in your own words and cite printed Handbook page numbers."
+    }
+  ]
+}
