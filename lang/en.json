@@ -1092,7 +1092,7 @@
       },
       "CohesiveTeamwork": {
         "Title": "{name}: Cohesive Teamwork",
-        "Summary": "Pick an ally to get an advantage on their next test against {target}. Until the end of your next turn, if you stand on stone, you also stay on your feet and cannot be moved against your will.",
+        "Summary": "Pick an ally to get an advantage on their next test against {target}. Through your next turn, while on stone, you also keep your footing and can't be forced to move.",
         "NoOne": "No ally is on the scene to take the advantage.",
         "PickTitle": "Cohesive Teamwork",
         "PickLabel": "Which ally gets an advantage against {target}?",
