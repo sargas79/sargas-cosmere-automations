@@ -22,6 +22,7 @@ import { initMarkers } from './core/markers.js';
 import { initPlotDie } from './core/plot-die.js';
 import { initAllyTests } from './core/ally-tests.js';
 import { initReactionDefense } from './core/reaction-defense.js';
+import { initD20Pool } from './core/d20-pool.js';
 import { initCommandDie } from './core/command-die.js';
 import { initOutfit } from './core/outfit.js';
 import { initCompanion } from './core/companion.js';
@@ -56,6 +57,7 @@ Hooks.once('init', () => {
   initPlotDie();
   initAllyTests();
   initReactionDefense();
+  initD20Pool();
   initCommandDie();
   initOutfit();
   initCompanion();

@@ -125,6 +125,37 @@ function reportTest(message, facts, targetUuid, outcome) {
 }
 
 /**
+ * Works out the result of a card against each target and reports it. A result that was already reported is not reported again.
+ * @param {any} message
+ */
+function resolveCard(message) {
+  const facts = factsOf(message);
+  const override = facts.item?.getFlag?.(MODULE_ID, 'defense');
+  const itemId = facts.item?.system?.id;
+  if (!isAttackMessage(facts)) {
+    if (!isTestMessage(facts)) return;
+    const testDefense = defenseForTest(override, itemId, facts.attributeId);
+    for (const { uuid, outcome } of resolveTargets({ total: /** @type {number} */ (facts.d20Total), targets: facts.targets, defenseType: testDefense })) {
+      reportTest(message, facts, uuid, outcome);
+    }
+    return;
+  }
+  const defenseType = defenseTypeFor(override, itemId);
+  for (const { uuid, outcome } of resolveTargets({ total: /** @type {number} */ (facts.d20Total), targets: facts.targets, defenseType })) {
+    report(message, facts.item, uuid, finalOutcome(outcome, false));
+  }
+}
+
+/**
+ * Reads a card again after something changed its d20 (a replaced or rerolled die). A target whose result is now different is announced
+ * with the new result; what features did for the earlier result is not taken back.
+ * @param {any} message
+ */
+export function reconsiderOutcomes(message) {
+  resolveCard(message);
+}
+
+/**
  * A new chat message: report the hit or miss of an attack made by this client's user.
  * @param {any} message
  * @param {any} _options
@@ -133,21 +164,7 @@ function reportTest(message, facts, targetUuid, outcome) {
 function onCreateMessage(message, _options, userId) {
   try {
     if (userId !== game.user.id) return;
-    const facts = factsOf(message);
-    const override = facts.item?.getFlag?.(MODULE_ID, 'defense');
-    const itemId = facts.item?.system?.id;
-    if (!isAttackMessage(facts)) {
-      if (!isTestMessage(facts)) return;
-      const testDefense = defenseForTest(override, itemId, facts.attributeId);
-      for (const { uuid, outcome } of resolveTargets({ total: /** @type {number} */ (facts.d20Total), targets: facts.targets, defenseType: testDefense })) {
-        reportTest(message, facts, uuid, outcome);
-      }
-      return;
-    }
-    const defenseType = defenseTypeFor(override, itemId);
-    for (const { uuid, outcome } of resolveTargets({ total: /** @type {number} */ (facts.d20Total), targets: facts.targets, defenseType })) {
-      report(message, facts.item, uuid, finalOutcome(outcome, false));
-    }
+    resolveCard(message);
   } catch (err) {
     error('Could not work out the outcome of an attack', err);
   }
