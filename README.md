@@ -108,6 +108,7 @@ handle them.
 - Cognitive Farsight and Cognitive Vision (Transportation): narrative senses in the Cognitive Realm.
 - Elsecalling and Elsegate (Transportation): realm travel, run by the GM.
 - Third Ideal and Fourth Ideal (Lightweaver): the Shardblade and Shardplate rewards are handled at the table.
+- Physical Illusion, Endless Illusions, Lingering Lightweavings, Multiplicative Lightweaving and Stormlight Reclamation (Illumination): infusion features; sargas-cosmere-infusion handles them.
 
 ## Requirements
 

@@ -1138,3 +1138,18 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Expect:** nothing new beyond the shared Radiant code.
 **Manual talents of this issue:** Third Ideal and Fourth Ideal (README). Physical Illusion belongs to sargas-cosmere-infusion.
 **Result:** [ ] pass  [ ] fail
+
+## #73 Lightweaver: Illumination surge talents
+
+**Needs:** a player-owned `weaver` with the Illumination power (3 ranks) and the talents Disorienting Flash, Distracting Illusion, Painful Truth and Spiritual Illumination (Handbook compendium), Investiture 6; a friendly `ally` and a hostile `foe` with attacks, tokens in a started combat. The Handbook actions take the Investiture and roll the tests.
+**Steps:**
+1. **Disorienting Flash.** Target `foe` and use the talent with a total that reaches its Cognitive defense (the card's hit marks agree): a prompt offers Disoriented on `foe`; Apply adds Disoriented that ends after `foe`'s next turn. Undo removes it. A miss, or a second target that was hit, behaves per target (one prompt each).
+2. **Distracting Illusion.** Target `ally` and use the talent: Apply marks `ally`. Have `foe` attack `ally`: the roll dialog lists *Distracting Illusion* with a disadvantage; a graze applied from the card shows a warning and a note on the card. When an attack against `ally` misses, the mark is gone (the next attack shows no disadvantage). With no target the mark goes on `weaver`. Undo clears it. The mark also ends when the scene ends.
+3. **Painful Truth.** Target `foe` and use the talent with a total that reaches its Spiritual defense: a prompt offers Slowed (the summary shows 3 focus, the Illumination ranks). Apply adds Slowed through `foe`'s next turn and a note on the card about the choice that turn opens with. Undo removes Slowed.
+4. **Spiritual Illumination.** Target `ally` and use the talent: Apply adds Determined and Focused on `ally` through their next turn. With no target an error note appears.
+5. **Modes.** Distracting Illusion defaults to **Auto**; the other three to **Prompt**. The marked character's own effect is a separate feature, *Distracting Illusion: the marked character's attackers...*, also **Auto**. **Off**: nothing happens.
+
+**Expect:** the Investiture is only what the Handbook action's dialog takes; the module charges nothing extra.
+**Known limits:** the module does not check that the ally is within spren bond range or the area of the flash; the forced focus-or-flee choice of Painful Truth is only a note, played at the table. The Illumination action itself is the Handbook's.
+**Manual talents of this issue:** none here; Endless Illusions, Lingering Lightweavings, Multiplicative Lightweaving and Stormlight Reclamation (infusion features, README).
+**Result:** [ ] pass  [ ] fail
