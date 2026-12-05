@@ -803,3 +803,18 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** "within 10 feet" and "within reach" are center-to-center distances of the first token of each actor on the current scene (reach is taken as 5 feet). "You can sense them" and "line of effect" are not checked. Pack Hunting changes the attack total on the card but the hit or miss already reported to other talents is not recomputed. The companion link and the quarry are chosen on the sheet buttons; the talents' own items need not have an action. Deadly Trap and Experienced Trapper are manual, so Hunter's Edge does not touch trap damage. The Protective Bond assignment has no check that the companion really moved: it follows the tokens.
 **Manual talents of this issue:** Deadly Trap, Experienced Trapper (README). Surefooted was done with the Agent path.
 **Result:** [ ] pass  [ ] fail
+
+## #43 and #44 Leader building block and key talent: command die, Decisive Command
+
+**Needs:** a player-owned character `leader` with Decisive Command (add it from the Handbook compendium) and 3 focus, a player-owned `ally` and a second friendly `friend`, a hostile `guard`, all with tokens (friendly disposition for the first three) on a scene whose units are feet, in a started combat. Optional: Authority on `leader` for step 5.
+**Steps:**
+1. **Give a die.** As `leader`'s player, target `ally` (within 20 feet) and use *Decisive Command* (the system charges 1 focus). The card applies by itself (Auto) and a card says so. Console: `game.modules.get('sargas-cosmere-automations').api.commandDie.held(game.actors.getName('ally'))` lists one die of size 4 from `leader`. Targeting nobody (or someone farther than 20 feet or hostile) opens a picker of allies within 20 feet instead. Undo on the card removes the die again.
+2. **Add the die.** As `ally`'s player, roll any skill test: the new card has a button *Add command die (d4 from leader)*. Press it: a d4 is rolled, the d20 roll's total on the card rises by it, and a note says so. The button works once; a second test shows nothing (the die is spent).
+3. **Limits.** Roll before the die was given (an older card): no button. Let the end of `ally`'s next turn pass without rolling: the die is gone. With no combat the die lasts to the end of the scene. A second Decisive Command on the same ally replaces the first.
+4. **Attacks.** Roll an attack with the die: the total on the card rises (the hit or miss already reported to other talents is not recomputed).
+5. **Authority.** With Authority on `leader` (see #46), target `ally` and `friend`, one 35 feet away: both get a die and the reach is 40 feet. Without Authority only one target is used and a notice says the other was skipped.
+6. **Modes.** Set the feature to **Prompt**: a card asks first. **Off**: nothing happens.
+
+**Expect:** the die size is d4, plus one step for each of Demonstrative, Confident and Shrewd Command the Leader has switched on (see #45 to #47).
+**Known limits:** the die is added to the d20 roll after the test was rolled (the module cannot add it before). "Can influence" is read as an ally on the scene; the reach is measured between tokens (center to center).
+**Result:** [ ] pass  [ ] fail

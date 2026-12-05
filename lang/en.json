@@ -124,7 +124,8 @@
         "protective-bond": "Protective Bond: the companion guards an ally and the bonus moves",
         "feral-connection": "Feral Connection: stronger companion, Survival on its tests",
         "hunters-edge": "Hunter's Edge: the companion has advantage against your quarry",
-        "pack-hunting": "Pack Hunting: Survival ranks on an ally's attack against your quarry"
+        "pack-hunting": "Pack Hunting: Survival ranks on an ally's attack against your quarry",
+        "decisive-command": "Decisive Command: give an ally a command die"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -650,6 +651,18 @@
         "Used": "Pack Hunting was already used on this card.",
         "NoRanks": "{name} has no Survival ranks to add.",
         "NoFocus": "{name} needs {cost} focus for Pack Hunting."
+      },
+      "DecisiveCommand": {
+        "Title": "Decisive Command: {name}",
+        "Summary": "Give {targets} a command die ({cost} focus).",
+        "SummaryPick": "Give an ally a command die ({cost} focus); you pick who when you apply.",
+        "Ignored": "{count} target(s) skipped: not an ally within {range} feet, or over the limit.",
+        "PickTitle": "Decisive Command",
+        "PickLabel": "Who gets a command die?",
+        "NoOne": "No ally within {range} feet.",
+        "NoTarget": "No ally was chosen.",
+        "NoFocus": "Not enough focus ({cost}) for Decisive Command.",
+        "NotGiven": "Could not give {name} a command die."
       }
     },
     "AllyTests": {

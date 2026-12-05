@@ -19,6 +19,8 @@ roll modifiers) comes first; the automations themselves follow milestone by mile
 - Hunters get two small sheet buttons: a crosshair (*Quarry*) to pick or end the quarry from the targeted token, and a paw
   (*Companion*, with Animal Bond) to link the animal companion that Animal Bond, Protective Bond, Feral Connection and Hunter's
   Edge work on.
+- Leaders give allies a command die (Decisive Command): the ally's next test card shows an *Add command die* button, and the Leader
+  talents that grow the die add a button for the Leader's own die on their cards.
 - Items are matched by `system.id`, item type, `system.power` and `system.modality`, never by name.
 
 ## Manual talents
