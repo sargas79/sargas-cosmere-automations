@@ -1126,3 +1126,15 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module does not check that the destination is a space the character can sense, nor Reactive Strikes; it only checks range and another token standing on the spot. A multi-square token moves by its centre. The Handbook test of Realmic Step and the Elsecalling and Elsegate talents stay with the table.
 **Manual talents of this issue:** Cognitive Farsight, Cognitive Vision, Elsecalling, Elsegate (README); Transportation itself is the Handbook action.
 **Result:** [ ] pass  [ ] fail
+
+## #72 Lightweaver: bond talents
+
+**Needs:** a player-owned `weaver` with the Lightweaver Ideals (First to Fourth, goal items from the Handbook compendium) and the Illumination power.
+**Steps:**
+1. **Ideals.** Complete the Second Ideal goal: a prompt offers Empowered; *Enhance* then costs no Investiture while the Second Ideal is sworn. This is the shared Ideal code of #58 and #59, so only check that the Lightweaver ids are recognised (the goal id ends in `-lightweaver`).
+2. **Shared bond talents.** Invested, Deepened Bond, Take Squire and Wound Regeneration behave as checked in #59.
+3. **Physical Illusion** has no code here: sargas-cosmere-infusion tracks its health.
+
+**Expect:** nothing new beyond the shared Radiant code.
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README). Physical Illusion belongs to sargas-cosmere-infusion.
+**Result:** [ ] pass  [ ] fail
