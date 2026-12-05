@@ -1279,3 +1279,17 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** Reverse Lashing and the Third and Fourth Ideal rewards are manual (README).
 **Manual talents of this issue:** Reverse Lashing, Third Ideal, Fourth Ideal (README).
 **Result:** [ ] pass  [ ] fail
+
+## #88 Adhesion surge talents
+
+**Needs:** sargas-cosmere-infusion active; a player-owned `binder` with Adhesion ranks and the talents Extended Adhesion and Living Adhesion; a hostile `foe` and an ally `buddy` with tokens, and a token for `binder`.
+**Steps:**
+1. **Living Adhesion.** Use Adhesion on `foe` with the infusion module so that it gets its Restrained effect (the Restrained status shows). Target `foe` with `buddy` and make an attack: the roll dialog lists *Living Adhesion* and the roll is made with advantage.
+2. **Not stuck.** End the infusion (the effect disappears): the same attack has no Living Adhesion line. An attack against a character with only an ordinary Restrained status gets no Living Adhesion line either.
+3. **Skills tests.** A plain skill test against `foe` is not affected (attacks only).
+4. **Mode.** Default **Auto**. **Off**: no advantage from the module.
+
+**Expect:** the module adds only the advantage; Restrained and the physical-test disadvantage come from the infusion module and the system.
+**Known limits:** without sargas-cosmere-infusion nothing carries the Living Adhesion effect, so nothing happens.
+**Manual talents of this issue:** Superior Bond (README). The other talents are infusion features of the other module.
+**Result:** [ ] pass  [ ] fail

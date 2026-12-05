@@ -120,6 +120,8 @@ handle them.
 - Clothsmith, Extended Tension, Fine Control, Rigged Weaponry and Stormlight Reclamation (Tension): infusion features; sargas-cosmere-infusion handles them (the extra die on a weapon made with Tension is added by hand).
 - Third Ideal and Fourth Ideal (Windrunner): the Shardblade and Shardplate rewards are handled at the table.
 - Reverse Lashing (Windrunner): the attraction effect is narrative; sargas-cosmere-infusion tracks the infusion if one is made.
+- Adhesive Trap, Binding Shot, Binding Strike, Distant Surgebinding, Extended Adhesion and Stormlight Reclamation (Adhesion): infusion features; sargas-cosmere-infusion handles them.
+- Superior Bond (Adhesion): the automatic win on the opposed test is applied at the table.
 - Third Ideal and Fourth Ideal (Truthwatcher): the Shardblade and Shardplate rewards are handled at the table.
 - Future Sight (Truthwatcher): the visions are the GM's to give; nothing to automate.
 - Search the Past (Truthwatcher): a narrative vision after a Lore test, played at the table.
