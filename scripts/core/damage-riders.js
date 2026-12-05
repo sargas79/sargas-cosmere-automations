@@ -12,7 +12,7 @@
  * Writing to a card made by someone else goes through the relay (operation `addDamageRider`).
  */
 import { MODULE_ID } from '../constants.js';
-import { checkRider } from '../rules/damage-riders.js';
+import { checkRider, extraDieOf } from '../rules/damage-riders.js';
 import { countMaxDice } from '../rules/hunter.js';
 import { isUuid } from '../rules/relay-validate.js';
 import { registerOperation, run as relayRun } from './relay.js';
@@ -77,3 +77,17 @@ export async function addDamageRider(message, rider) {
 
 /** Has this rider already been added to the card? @param {any} message @param {string} id */
 export const hasRider = (message, id) => !!message?.getFlag?.(MODULE_ID, `riders.${id}`);
+
+/**
+ * Adds one more die of the card's own damage die (a `3d4` roll gets a `1d4`). Nothing is added when the card has no damage, the
+ * rider is already there, or the formula already holds more dice than `baseCount`.
+ * @param {any} message
+ * @param {{ id: string, label: string, baseCount?: number }} rider
+ * @returns {Promise<{ ok: boolean, added: boolean, dice?: string, error?: string }>}
+ */
+export async function addExtraDie(message, { id, label, baseCount }) {
+  const dice = extraDieOf(message?.damageRolls?.[0]?.formula, { baseCount });
+  if (!dice || hasRider(message, id)) return { ok: true, added: false };
+  const result = await addDamageRider(message, { id, label, dice });
+  return { ok: result.ok, added: result.ok, dice, error: result.error };
+}
