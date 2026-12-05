@@ -143,6 +143,8 @@ export const HOOK_ADAPTERS = {
   rousingPresence: { event: MODULE_HOOKS.rousingPresence, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   steadfastLanded: { event: MODULE_HOOKS.steadfastLanded, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   pacified: { event: MODULE_HOOKS.pacified, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
+  // A Hunter's quarry dropped to 0 health (core/quarry.js): `{ actor, quarry }`, the subject actor is the Hunter.
+  quarryDown: { event: MODULE_HOOKS.quarryDown, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   // A d20 test card was drawn for a character who might help the roller (core/ally-tests.js): the subject actor is the
   // would-be helper, `roller` the one who rolled.
   allyTest: { event: MODULE_HOOKS.allyTest, pre: false, subjects: ([payload]) => (payload?.actor ? [payload] : []) },

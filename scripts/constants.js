@@ -58,6 +58,8 @@ export const MODULE_HOOKS = Object.freeze({
   steadfastLanded: `${MODULE_ID}.steadfastLanded`,
   /** `{ actor, target }`: `actor` pacified `target` (marker `pacified`). */
   pacified: `${MODULE_ID}.pacified`,
+  /** `{ actor, quarry }`: the actor's quarry dropped to 0 health (core/quarry.js); `actor` is the Hunter. */
+  quarryDown: `${MODULE_ID}.quarryDown`,
   /** `(featureId, newMode, oldMode)`, fired on every client when the mode map changes. */
   modeChanged: `${MODULE_ID}.modeChanged`,
 });

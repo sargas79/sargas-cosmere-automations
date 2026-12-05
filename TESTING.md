@@ -735,3 +735,18 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Expect:** the link survives a reload and a re-render of the sheet.
 **Known limits:** distances are measured between the first token of each actor on the current scene; a companion without a token is never "near".
 **Result:** [ ] pass  [ ] fail
+
+## #39 Hunter key talent: Seek Quarry
+
+**Needs:** a player-owned character `hunter` with Seek Quarry (add it from the Handbook compendium) and a melee or ranged weapon, two NPCs `wolf` and `boar` with tokens, in a started combat.
+**Steps:**
+1. **Set from the action.** Target `wolf` and use *Seek Quarry*. A prompt offers to make `wolf` the quarry: Apply. Console: `game.modules.get('sargas-cosmere-automations').api.quarry.get(game.actors.getName('hunter'))` returns the wolf. With nothing targeted a notice asks for a target. Undo on the card removes it again (or brings back the earlier quarry).
+2. **Set from the sheet.** Open `hunter`'s sheet: a crosshair button in the window header opens *Quarry*. With `boar` targeted choose *Make boar the quarry*: the wolf is released and the boar is the quarry (`api.quarry.get` shows it). The same dialog ends the pursuit. The button only shows on sheets of characters that own Seek Quarry.
+3. **Attacks.** With the quarry targeted, `hunter` attacks: the dialog is pre-set to advantage (note "Seek Quarry"). With another token targeted, or none, there is no advantage.
+4. **Gain Advantage and finding it.** With the quarry targeted, a Gain Advantage test, and Perception, Survival, Insight or Deduction tests, are pre-set to advantage. A Persuasion test is not.
+5. **Persistence.** The quarry survives a reload and the end of the scene. It stays until ended or replaced.
+6. **Mode.** Set the feature to **Off**: no advantage (the sheet button stays).
+
+**Expect:** the advantage shows only while the quarry is among your targets.
+**Known limits:** "tests to find or study" is read as Perception, Survival, Insight and Deduction tests plus Gain Advantage; other skills never get it. The talent's own item may not offer a *Use* button; the sheet button always works. The Handbook says choosing takes a minute of preparation: that is not enforced.
+**Result:** [ ] pass  [ ] fail

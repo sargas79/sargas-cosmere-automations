@@ -31,6 +31,7 @@ import { addDamageRider, hasRider } from './core/damage-riders.js';
 import { alliesOf, isAlly } from './core/allies.js';
 import { giveFocus, registerFocusBonus } from './core/focus.js';
 import { isAppropriatelyDressed, isFashionable } from './core/outfit.js';
+import { clearQuarry, getQuarry, isQuarry, quarryHolders, setQuarry } from './core/quarry.js';
 import { clearCompanion, companionDistance, companionWithin, getCompanion, isCompanionOf, ownersOf, setCompanion } from './core/companion.js';
 
 export const api = {
@@ -102,6 +103,8 @@ export const api = {
   outfit: { isFashionable, isAppropriatelyDressed },
   /** Companion link: `companion.get(owner)`, `set(owner, companion)`, `clear(owner)`, `ownersOf(companion)`, `within(owner, feet)` (token distance). */
   companion: { get: getCompanion, set: setCompanion, clear: clearCompanion, ownersOf, isCompanionOf, distance: companionDistance, within: companionWithin },
+  /** Quarry of a Hunter (an actor marker): `quarry.get(hunter)`, `set(hunter, target)`, `clear(hunter)`, `is(hunter, other)`, `holders(target)`. */
+  quarry: { get: getQuarry, set: setQuarry, clear: clearQuarry, is: isQuarry, holders: quarryHolders },
   /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
   handbookIds: HANDBOOK_IDS,
   matchFor,

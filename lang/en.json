@@ -108,7 +108,8 @@
         "rallying-shout": "Rallying Shout: Rousing Presence wakes an Unconscious ally",
         "practical-demonstration": "Practical Demonstration: Rousing Presence after a hit or Gain Advantage",
         "sound-advice": "Sound Advice: Rousing Presence on an ally's failed test",
-        "guiding-oration": "Guiding Oration: an ally's advantage against your Gain Advantage target"
+        "guiding-oration": "Guiding Oration: an ally's advantage against your Gain Advantage target",
+        "seek-quarry": "Seek Quarry: advantage against your quarry"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -517,6 +518,12 @@
         "NoOne": "No ally is within {range} feet of the target.",
         "Cancelled": "Cancelled.",
         "RollLabel": "Guiding Oration"
+      },
+      "SeekQuarry": {
+        "Title": "Seek Quarry: {name}",
+        "Summary": "Make {target} the quarry? This replaces any earlier one.",
+        "NeedTarget": "Target the character to pursue first.",
+        "RollLabel": "Seek Quarry"
       }
     },
     "AllyTests": {
@@ -537,6 +544,15 @@
       "Hint": "Presentable armor is detected on its own. Tick what the character wears when no armor says it.",
       "Fashionable": "Wearing fashionable clothing",
       "Appropriate": "Wearing clothing that suits their station"
+    },
+    "Quarry": {
+      "Button": "Quarry",
+      "Title": "Quarry: {name}",
+      "SetTarget": "Make {name} (your target) the quarry",
+      "Clear": "End the pursuit of {name}",
+      "Current": "The quarry now is {name}.",
+      "None": "No quarry is set.",
+      "NeedTarget": "Target a token first."
     }
   }
 }

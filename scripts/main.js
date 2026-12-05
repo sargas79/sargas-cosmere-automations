@@ -22,6 +22,7 @@ import { initPlotDie } from './core/plot-die.js';
 import { initAllyTests } from './core/ally-tests.js';
 import { initOutfit } from './core/outfit.js';
 import { initCompanion } from './core/companion.js';
+import { initQuarry } from './core/quarry.js';
 import { initChatNotes } from './core/chat-notes.js';
 import { initStatusSync } from './core/status-sync.js';
 import { initConditionDialog } from './apps/condition-dialog.js';
@@ -47,6 +48,7 @@ Hooks.once('init', () => {
   initAllyTests();
   initOutfit();
   initCompanion();
+  initQuarry();
   initConditionCards();
   initConditionDialog();
   const mod = game.modules.get(MODULE_ID);
