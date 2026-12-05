@@ -153,7 +153,10 @@
         "applied-medicine": "Applied Medicine: healing adds Lore ranks",
         "swift-healer": "Swift Healer: healing adds Medicine ranks",
         "field-medicine": "Field Medicine: heal with the recovery die after the test",
-        "resuscitation": "Resuscitation: Field Medicine on the Unconscious"
+        "resuscitation": "Resuscitation: Field Medicine on the Unconscious",
+        "feinting-strike": "Feinting Strike: the target loses focus, and a reaction on a hit",
+        "signature-weapon": "Signature Weapon: wider Opportunity range with your chosen weapon type",
+        "wits-end": "Wit's End: extra dice, damage skips deflect, no graze"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -832,6 +835,26 @@
         "Summary": "Make {target} Exhausted with a penalty of {penalty} for {cost} focus.",
         "NoRanks": "{name} has no Medicine ranks to work with.",
         "NoFocus": "{name} cannot pay {cost} focus."
+      },
+      "FeintingStrike": {
+        "Title": "Feinting Strike: {name} on {target}",
+        "SummaryHit": "{target} loses {amount} focus and a reaction.",
+        "SummaryGraze": "{target} loses {amount} focus (half, rounded up) and keeps the reaction.",
+        "Note": "{target} has lost a reaction to the feint."
+      },
+      "SignatureWeapon": {
+        "Title": "Signature Weapon: {name}",
+        "Label": "Which weapon type is your signature one?",
+        "NoWeapons": "{name} has no weapon expertise or weapon to choose from.",
+        "RollLabel": "Signature Weapon"
+      },
+      "WitsEnd": {
+        "Label": "Wit's End",
+        "Title": "Wit's End: {name}",
+        "Summary": "Add {dice} to the damage and let it skip deflect.",
+        "SummaryDeflect": "The damage already has its extra dice. Let it skip deflect.",
+        "Deflect": "This damage skips deflect. Only full damage applies.",
+        "HasFocus": "The attack is meant for a target with no focus, but {targets} still has some."
       }
     },
     "AllyTests": {
