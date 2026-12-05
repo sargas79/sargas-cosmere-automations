@@ -24,6 +24,9 @@ export function dieFaces(ranks) {
   return die ? Number(die.split('d')[1]) : 0;
 }
 
+/** Gravitational Slam always rolls d4s (Handbook p. 224); the die does not grow with ranks. */
+export const SLAM_DIE_FACES = 4;
+
 /**
  * Damage formula of Gravitational Slam for a distance moved, or null when nothing is rolled (no ranks, or under one die's worth of distance).
  * @param {number} feet Distance the target was moved with the Lashing this turn.
@@ -31,9 +34,8 @@ export function dieFaces(ranks) {
  * @returns {string | null}
  */
 export function slamFormula(feet, ranks) {
-  const faces = dieFaces(ranks);
   const count = Math.floor((Number(feet) || 0) / SLAM_FEET_PER_DIE);
-  return faces > 0 && count >= 1 ? `${count}d${faces}` : null;
+  return (Number(ranks) || 0) > 0 && count >= 1 ? `${count}d${SLAM_DIE_FACES}` : null;
 }
 
 /**

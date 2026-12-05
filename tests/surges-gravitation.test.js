@@ -13,10 +13,10 @@ test('the rate starts at 25 feet and Flying Ace makes it 40', () => {
   assert.deepEqual([gravitationRate(false), gravitationRate(true), GRAVITATION_RATE, GRAVITATION_RATE_ACE], [25, 40, 25, 40]);
 });
 
-test('the slam die grows with the ranks and a die is rolled for every 10 feet', () => {
+test('the slam rolls a d4 for every 10 feet, whatever the ranks', () => {
   assert.deepEqual([0, 1, 2, 3, 4, 5, 9].map(dieFaces), [0, 4, 6, 8, 10, 12, 12]);
   assert.equal(slamFormula(25, 1), '2d4');
-  assert.equal(slamFormula(30, 3), '3d8');
+  assert.equal(slamFormula(30, 3), '3d4');
   assert.equal(slamFormula(9, 3), null);
   assert.equal(slamFormula(30, 0), null);
 });
