@@ -40,7 +40,8 @@ const featureLabel = (feature) => localizeOr(feature.labelKey, feature.id);
 function gather({ actor, context, item, skillId, attributeId, base }) {
   const isAttack = context === 'Attack';
   // Whoever the roller has targeted, for any kind of test: features such as Sleuth's Instincts care about the target of a
-  // plain skill test. Only attacks also ask the targets for their own modifiers (`targetRollMods`).
+  // plain skill test. Every test with targets also asks each targeted actor for its own modifiers (`targetRollMods`);
+  // a feature that only concerns attacks checks `ctx.isAttack`.
   const targets = Array.from(game.user?.targets ?? []).map((/** @type {any} */ t) => t.actor).filter(Boolean);
   const common = { context, item, skillId, attributeId, targets, isAttack };
 
@@ -49,7 +50,7 @@ function gather({ actor, context, item, skillId, attributeId, base }) {
   for (const { feature, modifier } of registry.collect('rollMods', actor, common)) {
     entries.push({ featureId: feature.id, featureLabel: featureLabel(feature), modifier });
   }
-  for (const target of isAttack ? targets : []) {
+  for (const target of targets) {
     for (const { feature, modifier } of registry.collect('targetRollMods', target, { ...common, attacker: actor, target })) {
       entries.push({ featureId: feature.id, featureLabel: featureLabel(feature), modifier });
     }

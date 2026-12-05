@@ -49,6 +49,16 @@ export function expiryAtNextTurnEnd({ round, ownTurn }) {
 }
 
 /**
+ * Expiry for "until the end of your turn": the turn that is running, or the next one when the character's turn is not
+ * running (it has not come yet this round, or is over).
+ * @param {{ round: number, ownTurn: 'before' | 'during' | 'after' }} start Same reading of `ownTurn` as `expiryAtNextTurnEnd`.
+ * @returns {TurnEndExpiry}
+ */
+export function expiryAtThisTurnEnd({ round, ownTurn }) {
+  return { kind: 'turnEnd', round: ownTurn === 'after' ? round + 1 : round };
+}
+
+/**
  * Expiry for "until the start of your next turn". Same reading of `ownTurn` as `expiryAtNextTurnEnd`.
  * @param {{ round: number, ownTurn: 'before' | 'during' | 'after' }} start
  * @returns {TurnStartExpiry}

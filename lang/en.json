@@ -108,10 +108,30 @@
         "rallying-shout": "Rallying Shout: Rousing Presence wakes an Unconscious ally",
         "practical-demonstration": "Practical Demonstration: Rousing Presence after a hit or Gain Advantage",
         "sound-advice": "Sound Advice: Rousing Presence on an ally's failed test",
-        "guiding-oration": "Guiding Oration: an ally's advantage against your Gain Advantage target"
+        "guiding-oration": "Guiding Oration: an ally's advantage against your Gain Advantage target",
+        "seek-quarry": "Seek Quarry: advantage against your quarry",
+        "tagging-shot": "Tagging Shot: the target becomes your quarry",
+        "backstep": "Backstep: Disengage for focus after a ranged attack",
+        "combat-training": "Combat Training: a free graze once per round",
+        "sharp-eye": "Sharp Eye: learn a fact about the target",
+        "steady-aim": "Steady Aim: longer ranges and Perception damage",
+        "cold-eyes": "Cold Eyes: focus and a new quarry when the quarry falls",
+        "fatal-thrust": "Fatal Thrust: two advantages with a Discreet weapon, extra damage dice",
+        "shadowing": "Shadowing: Stealth advantage, the quarry senses you worse",
+        "startling-blow": "Startling Blow: Surprised on a hit or graze",
+        "swift-strikes": "Swift Strikes: a second Strike for focus",
+        "animal-bond": "Animal Bond: defenses +1 while the companion is within 10 feet",
+        "protective-bond": "Protective Bond: the companion guards an ally and the bonus moves",
+        "feral-connection": "Feral Connection: stronger companion, Survival on its tests",
+        "hunters-edge": "Hunter's Edge: the companion has advantage against your quarry",
+        "pack-hunting": "Pack Hunting: Survival ranks on an ally's attack against your quarry"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
+      },
+      "hunter": {
+        "companion-track": "Animal Bond: the companion's Track sets your quarry",
+        "bond-ally": "Protective Bond: the guarded ally's defense bonus"
       }
     },
     "Relay": {
@@ -344,7 +364,9 @@
       "Failed": "The plot die could not be changed. See the console for details."
     },
     "Riders": {
-      "Note": "{label}: +{amount} damage added to this card."
+      "Note": "{label}: +{amount} damage added to this card.",
+      "NoteDice": "{label}: +{dice} damage added to this card.",
+      "NoteAttack": "{label}: +{amount} added to the attack total."
     },
     "Talents": {
       "Opportunist": {
@@ -517,10 +539,130 @@
         "NoOne": "No ally is within {range} feet of the target.",
         "Cancelled": "Cancelled.",
         "RollLabel": "Guiding Oration"
+      },
+      "SeekQuarry": {
+        "Title": "Seek Quarry: {name}",
+        "Summary": "Make {target} the quarry? This replaces any earlier one.",
+        "NeedTarget": "Target the character to pursue first.",
+        "RollLabel": "Seek Quarry"
+      },
+      "TaggingShot": {
+        "Title": "Tagging Shot: {name} marks {target}",
+        "Summary": "The shot landed. Make {target} the quarry?"
+      },
+      "Backstep": {
+        "Title": "Backstep: {name}",
+        "Summary": "Pay {cost} focus to Disengage after the shot.",
+        "NoFocus": "{name} needs {cost} focus for Backstep.",
+        "Note": "{name} slips back out of reach (Backstep)."
+      },
+      "CombatTraining": {
+        "Title": "Combat Training: {name}",
+        "Summary": "This graze costs no focus (once per round).",
+        "SummaryRefund": "Give back the 1 focus the graze cost (once per round)?",
+        "NoUse": "{name} already used Combat Training this round: the graze costs focus.",
+        "Free": "{name}: this graze is free (Combat Training)."
+      },
+      "SharpEye": {
+        "Title": "Sharp Eye: {name} studies {target}",
+        "Summary": "The test succeeded. Choose what to learn; the answer is whispered to you.",
+        "DialogTitle": "Sharp Eye: {target}",
+        "DialogLabel": "What do you learn?",
+        "Cancelled": "Nothing was chosen.",
+        "Choice": {
+          "attribute": "Their lowest attribute",
+          "defense": "Their lowest defense",
+          "hea": "Whether health is under half",
+          "foc": "Whether focus is under half",
+          "inv": "Whether Investiture is under half"
+        },
+        "Attribute": "{name}: lowest attribute is {what} ({value}).",
+        "Defense": "{name}: lowest defense is {what} ({value}).",
+        "ResourceLow": "{name} has lost more than half of their {what}.",
+        "ResourceOk": "{name} has not lost more than half of their {what}."
+      },
+      "SteadyAim": {
+        "Title": "Steady Aim: {name}",
+        "Summary": "Steady your aim until the end of the turn: longer ranges and extra damage on a ranged hit.",
+        "Note": "{name} steadies their aim: ranged weapons reach half again as far until the end of the turn.",
+        "NoteRanges": "{name} steadies their aim until the end of the turn. New ranges: {ranges}.",
+        "DamageTitle": "Steady Aim damage: {name}",
+        "DamageSummary": "Add {ranks} damage (your Perception ranks) to this hit?",
+        "NoRanks": "{name} has no Perception ranks to add.",
+        "Label": "Steady Aim"
+      },
+      "ColdEyes": {
+        "Title": "Cold Eyes: {name} after {quarry}",
+        "Summary": "Recover {focus} focus and choose a new quarry from the enemies still standing.",
+        "PickTitle": "Cold Eyes",
+        "PickLabel": "New quarry",
+        "Keep": "No new quarry"
+      },
+      "FatalThrust": {
+        "Title": "Fatal Thrust: {name}",
+        "Summary": "Add {dice} damage to the card and note the injury roll penalty.",
+        "Label": "Fatal Thrust",
+        "RollLabel": "Fatal Thrust (Discreet weapon)",
+        "Injury": "{name}: {dice} damage dice on their highest face, so the target takes {penalty} off its injury roll."
+      },
+      "Shadowing": {
+        "RollLabel": "Shadowing",
+        "TargetLabel": "Shadowing (the quarry looks for you)"
+      },
+      "StartlingBlow": {
+        "Title": "Startling Blow: {name} against {target}",
+        "Summary": "The blow landed. Make {target} Surprised?"
+      },
+      "SwiftStrikes": {
+        "Button": "Swift Strikes ({cost} focus)",
+        "NoUse": "{name} already made a Swift Strike with this weapon this turn.",
+        "NoFocus": "{name} needs {cost} focus for Swift Strikes.",
+        "Failed": "Swift Strikes failed. See the console for details."
+      },
+      "AnimalBond": {
+        "EffectName": "Animal Bond: defenses",
+        "NeedTarget": "Target the character to track first.",
+        "TrackTitle": "Track: {name}'s companion picks a quarry",
+        "TrackSummary": "Make {target} the quarry?"
+      },
+      "ProtectiveBond": {
+        "Title": "Protective Bond: {name}",
+        "Summary": "Send the companion to guard an ally within {range} feet, or end the assignment.",
+        "NoCompanion": "{name} has no companion linked. Use the Companion button on the sheet first.",
+        "End": "End the assignment (now guarding {name})",
+        "NoOne": "No ally is within {range} feet.",
+        "PickTitle": "Protective Bond",
+        "PickLabel": "Ally to guard",
+        "Cancelled": "Cancelled.",
+        "EffectName": "Animal Bond (guarded): defenses"
+      },
+      "FeralConnection": {
+        "EffectName": "Feral Connection: health and defenses",
+        "RollLabel": "Feral Connection"
+      },
+      "HuntersEdge": {
+        "RollLabel": "Hunter's Edge"
+      },
+      "PackHunting": {
+        "Attack": "Pack Hunting: +{ranks} to {name}'s attack ({cost} focus)",
+        "Damage": "Pack Hunting: +{ranks} to {name}'s damage ({cost} focus)",
+        "Label": "Pack Hunting ({name})",
+        "Used": "Pack Hunting was already used on this card.",
+        "NoRanks": "{name} has no Survival ranks to add.",
+        "NoFocus": "{name} needs {cost} focus for Pack Hunting."
       }
     },
     "AllyTests": {
       "Failed": "That action failed. See the console for details."
+    },
+    "Companion": {
+      "Button": "Companion",
+      "Title": "Companion: {name}",
+      "LinkTarget": "Link {name} (your target) as the companion",
+      "Clear": "End the link to {name}",
+      "Current": "The companion now is {name}.",
+      "None": "No companion is linked.",
+      "NeedTarget": "Target the companion's token first."
     },
     "Outfit": {
       "Button": "Outfit",
@@ -528,6 +670,33 @@
       "Hint": "Presentable armor is detected on its own. Tick what the character wears when no armor says it.",
       "Fashionable": "Wearing fashionable clothing",
       "Appropriate": "Wearing clothing that suits their station"
+    },
+    "Quarry": {
+      "Button": "Quarry",
+      "Title": "Quarry: {name}",
+      "SetTarget": "Make {name} (your target) the quarry",
+      "Clear": "End the pursuit of {name}",
+      "Current": "The quarry now is {name}.",
+      "None": "No quarry is set.",
+      "NeedTarget": "Target a token first."
+    },
+    "Attributes": {
+      "str": "Strength",
+      "spd": "Speed",
+      "int": "Intellect",
+      "wil": "Willpower",
+      "awa": "Awareness",
+      "pre": "Presence"
+    },
+    "Defenses": {
+      "phy": "Physical",
+      "cog": "Cognitive",
+      "spi": "Spiritual"
+    },
+    "Resources": {
+      "hea": "health",
+      "foc": "focus",
+      "inv": "Investiture"
     }
   }
 }

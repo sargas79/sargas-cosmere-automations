@@ -2,7 +2,7 @@
 /**
  * Pure maths for roll modifiers: combining what several features want to do to one test. No Foundry globals.
  *
- * A feature's `rollMods(ctx)` (and `targetRollMods(ctx)` for the target of an attack) returns one modifier or a list:
+ * A feature's `rollMods(ctx)` (and `targetRollMods(ctx)` for the target of a test; check `ctx.isAttack` to limit it to attacks) returns one modifier or a list:
  *
  *   { advantage: true }            one source of advantage
  *   { disadvantage: true }         one source of disadvantage

@@ -24,7 +24,7 @@
  * @property {string} [labelKey] Language key for the menu label.
  * @property {Record<string, Function>} [hooks] Handlers keyed by hook key (see core/registry.js).
  * @property {Function} [rollMods] `(ctx) => modifier | modifier[]` for the roller.
- * @property {Function} [targetRollMods] `(ctx) => modifier | modifier[]` when this actor is the target of an attack.
+ * @property {Function} [targetRollMods] `(ctx) => modifier | modifier[]` when this actor is targeted by a d20 test (attack or not; `ctx.isAttack` tells).
  * @property {Array<unknown> | Function} [effects] Managed effects that exist while the feature applies to an actor: a list of
  *   effect specs, or `(ctx) => spec | spec[]` (`key`, `name`, `changes`, `statuses`, `data`; `feature` and `origin` are filled in).
  *   core/status-sync.js keeps them in step with the actor and removes them when the feature stops applying.

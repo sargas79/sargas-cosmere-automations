@@ -21,6 +21,8 @@ import { initMarkers } from './core/markers.js';
 import { initPlotDie } from './core/plot-die.js';
 import { initAllyTests } from './core/ally-tests.js';
 import { initOutfit } from './core/outfit.js';
+import { initCompanion } from './core/companion.js';
+import { initQuarry } from './core/quarry.js';
 import { initChatNotes } from './core/chat-notes.js';
 import { initStatusSync } from './core/status-sync.js';
 import { initConditionDialog } from './apps/condition-dialog.js';
@@ -45,6 +47,8 @@ Hooks.once('init', () => {
   initPlotDie();
   initAllyTests();
   initOutfit();
+  initCompanion();
+  initQuarry();
   initConditionCards();
   initConditionDialog();
   const mod = game.modules.get(MODULE_ID);
@@ -54,7 +58,7 @@ Hooks.once('init', () => {
 Hooks.once('setup', () => {
   // Every feature handler gets `ctx.prompt(...)` already bound to its feature and actor.
   registry.setContextBinder((ctx) => {
-    ctx.prompt = (/** @type {object} */ options) => prompt({ ...options, featureId: ctx.feature.id, actor: ctx.actor });
+    ctx.prompt = (/** @type {object} */ options) => prompt({ actor: ctx.actor, ...options, featureId: ctx.feature.id });
   });
 
   const descriptors = [...FEATURES];

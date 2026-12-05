@@ -3,7 +3,7 @@
  * Diplomat specialty talents (Handbook pp. 84-85) that the module automates.
  *
  * - Steadfast Challenge: after a hit with its Discipline vs Spiritual test, offers Disoriented on the target through their next
- *   turn, plus a marker that makes the target test at a disadvantage against the Envoy through that turn (attacks, via
+ *   turn, plus a marker that makes the target test at a disadvantage against the Envoy through that turn (every test they make against the Envoy, via
  *   `targetRollMods`). Fires the module hook `steadfastLanded`.
  * - Calm Appeal: when Steadfast Challenge lands, offers to pacify the target for 1 focus (the actor marker `pacified`, kept to
  *   the end of the scene); when the target resists, offers to drain the target's focus by the Envoy's Discipline ranks.
@@ -72,8 +72,8 @@ export const steadfastChallenge = {
   group: 'talents.envoy',
   match: matchFor('talent.steadfast-challenge'),
   defaultMode: 'prompt',
-  // The challenged enemy tests at a disadvantage against the Envoy until the end of its next turn.
-  targetRollMods: (ctx) => (ctx.isAttack && ctx.attacker && hasMarker(ctx.attacker, CHALLENGED_BY, ctx.actor) ? { disadvantage: true, label: t('SARGAS_CA.Talents.SteadfastChallenge.RollLabel') } : null),
+  // The challenged enemy tests at a disadvantage against the Envoy (attacks and other tests) until the end of its next turn.
+  targetRollMods: (ctx) => (ctx.attacker && hasMarker(ctx.attacker, CHALLENGED_BY, ctx.actor) ? { disadvantage: true, label: t('SARGAS_CA.Talents.SteadfastChallenge.RollLabel') } : null),
   hooks: {
     attackResolved(ctx) {
       if (ctx.outcome !== 'hit' || !isSteadfast(ctx.item) || !firstTime(answered, { messageId: ctx.message?.id, targetUuid: ctx.target?.uuid, stanceId: 'steadfast-hit' })) return;

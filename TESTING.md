@@ -684,7 +684,7 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 9. **Modes.** Set Steadfast Challenge, Calm Appeal and Practiced Oratory to **Auto**: effects apply without the card. **Off**: nothing happens.
 
 **Expect:** each talent acts only on its own trigger; Disoriented is the module's timed condition.
-**Known limits:** a pacified character does not stop being pacified when attacked: clear the marker by hand (`api.markers.clear`). The disadvantage covers attacks against `envoy`, not other kinds of test. The action id is assumed to equal the talent id (`steadfast-challenge`): if no prompt appears, check the id of the action the talent grants.
+**Known limits:** a pacified character does not stop being pacified when attacked: clear the marker by hand (`api.markers.clear`). The action id is assumed to equal the talent id (`steadfast-challenge`): if no prompt appears, check the id of the action the talent grants.
 **Manual talents of this issue:** Withering Retort, High Society Contacts (README).
 **Result:** [ ] pass  [ ] fail
 
@@ -723,4 +723,83 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Expect:** each trigger fires once per card; focus is only charged for what was applied.
 **Known limits:** "can influence" and distance for Sound Advice are left to the table (any ally of the roller with a button); Guiding Oration measures 10 feet between tokens on the scene; Gain Advantage results are seen only when the roll has a target. The marker is spent by the next test with `guard` targeted, whichever skill it uses. Foresight is manual.
 **Manual talents of this issue:** Foresight (README). Mighty was done with the Agent path.
+**Result:** [ ] pass  [ ] fail
+
+## #38 Hunter building blocks: companion link, tests against a target
+
+**Needs:** a player-owned character `hunter` with Animal Bond (add it from the Handbook compendium), an NPC `wolf` with a token on the scene, a second NPC `guard`, and a player-owned `envoy` with Steadfast Challenge in a started combat.
+**Steps:**
+1. **Companion link.** Open `hunter`'s sheet: a paw button in the window header opens *Companion*. With nothing targeted it only says to target the companion. Target `wolf`'s token and press it again: choose *Link wolf as the companion* and confirm. Console: `game.modules.get('sargas-cosmere-automations').api.companion.get(game.actors.getName('hunter'))` returns the wolf; `api.companion.ownersOf(wolf)` returns the hunter; `api.companion.within(hunter, 10)` is `true` with the two tokens 10 feet apart or less (center to center) and `false` farther away. Open the dialog again: *End the link* removes it. The button only shows on sheets of characters that own Animal Bond.
+2. **Disadvantage on every test.** Use Steadfast Challenge with `envoy` against `guard` until it lands (Disoriented is applied). Have `guard` roll a skill test (not an attack) with `envoy`'s token targeted: the roll dialog is pre-set to disadvantage, with the note "Steadfast Challenge". An attack at `envoy` does the same. A test with another token targeted, or none, has no disadvantage. When the effect ends (end of `guard`'s next turn) the disadvantage is gone.
+
+**Expect:** the link survives a reload and a re-render of the sheet.
+**Known limits:** distances are measured between the first token of each actor on the current scene; a companion without a token is never "near".
+**Result:** [ ] pass  [ ] fail
+
+## #39 Hunter key talent: Seek Quarry
+
+**Needs:** a player-owned character `hunter` with Seek Quarry (add it from the Handbook compendium) and a melee or ranged weapon, two NPCs `wolf` and `boar` with tokens, in a started combat.
+**Steps:**
+1. **Set from the action.** Target `wolf` and use *Seek Quarry*. A prompt offers to make `wolf` the quarry: Apply. Console: `game.modules.get('sargas-cosmere-automations').api.quarry.get(game.actors.getName('hunter'))` returns the wolf. With nothing targeted a notice asks for a target. Undo on the card removes it again (or brings back the earlier quarry).
+2. **Set from the sheet.** Open `hunter`'s sheet: a crosshair button in the window header opens *Quarry*. With `boar` targeted choose *Make boar the quarry*: the wolf is released and the boar is the quarry (`api.quarry.get` shows it). The same dialog ends the pursuit. The button only shows on sheets of characters that own Seek Quarry.
+3. **Attacks.** With the quarry targeted, `hunter` attacks: the dialog is pre-set to advantage (note "Seek Quarry"). With another token targeted, or none, there is no advantage.
+4. **Gain Advantage and finding it.** With the quarry targeted, a Gain Advantage test, and Perception, Survival, Insight or Deduction tests, are pre-set to advantage. A Persuasion test is not.
+5. **Persistence.** The quarry survives a reload and the end of the scene. It stays until ended or replaced.
+6. **Mode.** Set the feature to **Off**: no advantage (the sheet button stays).
+
+**Expect:** the advantage shows only while the quarry is among your targets.
+**Known limits:** "tests to find or study" is read as Perception, Survival, Insight and Deduction tests plus Gain Advantage; other skills never get it. The talent's own item may not offer a *Use* button; the sheet button always works. The Handbook says choosing takes a minute of preparation: that is not enforced.
+**Result:** [ ] pass  [ ] fail
+
+## #40 Hunter: Archer specialty
+
+**Needs:** a player-owned character `hunter` at level 6 (tier 2) with Seek Quarry, Tagging Shot, Backstep, Combat Training, Sharp Eye, Steady Aim and Hardy (add them from the Handbook compendium), Perception 3, a longbow (ranged, equipped, range set) and a sword (melee), at least 5 focus; an NPC `wolf` with a token, all in a started combat.
+**Steps:**
+1. **Tagging Shot.** Target `wolf` and use *Tagging Shot* (the action may need a manual Strike). On a hit or a graze, a card (applied automatically) makes `wolf` the quarry (`api.quarry.get`). A miss does nothing. Undo removes it.
+2. **Backstep.** Make a Strike with the longbow at `wolf`: a prompt offers the Disengage for 2 focus (once per attack, whatever the result). Apply: focus drops by 2 and a chat note says `hunter` slips back. A sword attack offers nothing; with under 2 focus nothing is offered. Undo gives the focus back.
+3. **Combat Training.** Miss with a weapon attack, then switch the damage card to *Graze* and apply it to `wolf`: a card says this graze costs no focus. In **Auto** it only records the use (nothing in the system charges focus for a graze, so there is nothing to refund) and a second graze the same round gets no card; in **Prompt** the card offers to give 1 focus back, which you press if you paid it by hand. The use returns at the next round. Undo gives it back.
+4. **Sharp Eye.** Use *Sharp Eye* with `wolf` targeted (a Perception test against Cognitive defense). On a hit a prompt asks what to learn: lowest attribute, lowest defense, or whether health, focus or Investiture is under half. Apply: a dialog asks the choice and the answer is whispered to you only (the sheet's numbers should agree). A miss offers nothing.
+5. **Steady Aim.** Use *Steady Aim*: a prompt starts it, a chat note lists the equipped ranged weapons with ranges half again as long (30/60 becomes 45/90), and it ends with the turn (end the turn: it is over). With it running, a ranged hit offers +3 damage (the Perception ranks) once per card; Apply adds it to the damage card with a note. A melee hit or a miss offers nothing, and neither does a hit after the turn ended.
+6. **Hardy.** Shared with the Agent path: maximum health rises by 6 at level 6 (see #29).
+7. **Modes.** Set Tagging Shot and Steady Aim to **Auto**/**Off** and check they follow.
+
+**Expect:** each talent reacts to its own action or to weapon attacks only.
+**Known limits:** weapon ranges are not changed on the weapon: only a chat note shows the new ones. Movement from Tagging Shot is left to the player. "Ranged" is read from the weapon's attack type. Sharp Eye is matched by its action id (`sharp-eye`) and tests Cognitive defense through the module's talent list; the hit/miss of the Perception test depends on that.
+**Manual talents of this issue:** Exploit Weakness, Unrelenting Salvo (README). Hardy was done with the Agent path.
+**Result:** [ ] pass  [ ] fail
+
+## #41 Hunter: Assassin specialty
+
+**Needs:** a player-owned character `hunter` at level 6 (tier 2) with Seek Quarry, Cold Eyes, Fatal Thrust, Shadowing, Startling Blow, Swift Strikes and Mighty (add them from the Handbook compendium), a dagger with the Discreet trait active and a sword without it (both equipped), at least 5 focus; NPCs `wolf` and `boar` (hostile) with tokens and `ally` (friendly), all in a started combat. Make `wolf` the quarry.
+**Steps:**
+1. **Cold Eyes.** Apply enough damage to take `wolf` (the quarry) to 0 health: a prompt appears for `hunter`'s player. Apply: focus rises by 1 and a dialog lists the standing enemies on the scene (`boar`, not `ally`, not `wolf`) plus "No new quarry". Choose `boar`: it becomes the quarry (`api.quarry.get`). Undo takes the focus back and restores the old quarry. Damage that does not reach 0, or to a non-quarry, offers nothing.
+2. **Fatal Thrust, advantages.** With the dagger, the test of *Fatal Thrust* is pre-set to advantage with the note "Fatal Thrust (Discreet weapon)". Two advantages count as two sources, so one disadvantage on the same test still leaves it at advantage. With only the sword equipped there is no advantage from the talent.
+3. **Fatal Thrust, damage.** Hit with it: a prompt offers 4d4 (tier 2; 6d4 at tier 3, 8d4 at 4, 10d4 at 5). Apply: the dice are rolled into the damage card's formula and total, and a note says how many dice show their highest face and how much that takes off the injury roll (2 each). If the action's own damage formula already contains the dice, nothing is added but the note still appears. A miss or another attack offers nothing; the card is offered once.
+4. **Shadowing.** Target `wolf` (the quarry) and roll Stealth: pre-set to advantage (note "Shadowing"). A Stealth test against `boar`, or with no target, gets nothing. Have `wolf` roll a Perception test with `hunter`'s token targeted: it is pre-set to disadvantage (note "Shadowing"); the same roll by `boar` is not, and neither is another skill by `wolf`.
+5. **Startling Blow.** Hit or graze `boar` with *Startling Blow* (Cognitive defense): a prompt offers Surprised on `boar`. Apply: `boar` becomes Surprised (the Surprised condition's own rules apply). Undo removes it if the module added it. A miss offers nothing.
+6. **Swift Strikes.** Make a Strike with the dagger: a button *Swift Strikes (1 focus)* appears on that card, only for `hunter`'s player and only on the latest Strike card. Press it: focus drops by 1 and the dagger Strike action is used again (its own roll dialog). The same weapon cannot be used a second time this turn (no button); the sword still can. Next turn the dagger is available again. With no focus no button appears. Cancelling the Strike's dialog gives the focus back.
+7. **Mighty.** Shared with the Agent path (see #31).
+8. **Modes.** Cold Eyes, Fatal Thrust, Startling Blow and Swift Strikes default to **Prompt**; Shadowing to **Auto**. Set Shadowing to **Off**: no advantage and no disadvantage.
+
+**Expect:** nothing happens for characters without the talent or for the wrong action.
+**Known limits:** "Discreet" is read from the weapon the Strike belongs to, or any equipped weapon for the talent's own action. Fatal Thrust's other conditions (light weapon, a target who is Surprised or cannot sense you) and the size limit of Startling Blow are left to the table. Shadowing's 3-focus option to take a new quarry needs cover to be judged, so it is not automated. The Surprised from Startling Blow lasts as the Surprised condition does, not "until the end of your next turn". Swift Strikes counts one second Strike per weapon each turn (the book speaks of hands).
+**Manual talents of this issue:** Killing Edge, Sidestep (README). Mighty was done with the Agent path.
+**Result:** [ ] pass  [ ] fail
+
+## #42 Hunter: Tracker specialty
+
+**Needs:** a player-owned character `hunter` at level 6 (tier 2) with Seek Quarry, Animal Bond, Protective Bond, Feral Connection, Hunter's Edge, Pack Hunting and Surefooted (add them from the Handbook compendium), Survival 3, at least 4 focus; an animal companion NPC `wolf`, a friendly `ally`, an ally `friend` who rolls attacks, and a hostile `boar`, all with tokens on a scene whose units are feet, in a started combat. Link `wolf` to `hunter` first (see #38) and make `boar` the quarry (see #39).
+**Steps:**
+1. **Animal Bond.** With `wolf`'s token within 10 feet of `hunter`'s, `hunter`'s sheet shows Physical, Cognitive and Spiritual defense each +1 (an effect "Animal Bond: defenses"). Drag `wolf` farther than 10 feet: within a moment the effect is gone. Drag it back: it returns. Unlink the companion: gone. If the Handbook item already ships the same defense changes, no second effect appears.
+2. **Track.** Give `wolf` an action whose id is `track` (the animal companion stat block's Track), target `boar` and use it as `wolf`: a card (applied automatically) makes `boar` the quarry for `hunter`. With nothing targeted a notice says so. Another character's Track does nothing.
+3. **Protective Bond.** Use *Protective Bond* as `hunter` (the player gets the prompt): Apply opens a picker of allies within 30 feet (`ally`, `friend`; not `wolf`). Choose `ally`. While `wolf` is still beside `hunter` nothing changes. Move `wolf` next to `ally` (within 5 feet, center to center): `hunter` loses the Animal Bond effect and `ally` gains "Animal Bond (guarded): defenses". Move `wolf` away from `ally`: it reverses. Using the talent again offers *End the assignment*. End the scene: the assignment is gone. Undo on the card ends it too.
+4. **Feral Connection.** `wolf` gets an effect "Feral Connection: health and defenses": maximum health +10 (5 per tier, current health rises by the same amount as the system does for a maximum bonus) and all three defenses +2. Raising `hunter`'s level to tier 3 makes the health bonus 15. `wolf`'s skill tests get +3 (the Survival ranks, note "Feral Connection"); other actors' tests do not.
+5. **Hunter's Edge.** With `boar` as the quarry, have `wolf` roll a test or attack with `boar` targeted: advantage (note "Hunter's Edge"). Targeting another token gives none; neither does a different Hunter's companion.
+6. **Pack Hunting.** As `hunter`'s player (character set or token controlled), have `friend` attack `boar` (the quarry) with a target: two buttons appear under the card for `hunter` only: *Pack Hunting: +3 to Friend's attack (1 focus)* and *+3 to Friend's damage*. Press one: focus drops by 1 and the total of the attack roll (or of the damage) rises by 3, with a note on the card. The other button then fails with a notice (once per card) and charges nothing. No buttons appear for an attack on someone else, for `hunter`'s own attack, with 0 focus, or with no Survival ranks. A d20 test that is not an attack offers only the attack button.
+7. **Surefooted.** Shared with the Agent path (see #32): movement +10.
+8. **Modes.** Animal Bond, Feral Connection and Hunter's Edge default to **Auto**; set one to **Off** and its effect or advantage goes. Protective Bond and Pack Hunting default to **Prompt**.
+
+**Expect:** the bonuses follow the tokens and the quarry without a reload.
+**Known limits:** "within 10 feet" and "within reach" are center-to-center distances of the first token of each actor on the current scene (reach is taken as 5 feet). "You can sense them" and "line of effect" are not checked. Pack Hunting changes the attack total on the card but the hit or miss already reported to other talents is not recomputed. The companion link and the quarry are chosen on the sheet buttons; the talents' own items need not have an action. Deadly Trap and Experienced Trapper are manual, so Hunter's Edge does not touch trap damage. The Protective Bond assignment has no check that the companion really moved: it follows the tokens.
+**Manual talents of this issue:** Deadly Trap, Experienced Trapper (README). Surefooted was done with the Agent path.
 **Result:** [ ] pass  [ ] fail

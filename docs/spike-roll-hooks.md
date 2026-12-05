@@ -114,7 +114,7 @@ In `preRoll` (`core/roll-mods.js: applyToRoll`):
 - Features in mode `prompt` apply their roll modifiers too (only `off` and skipped features do not). A roll has no good place
   for a per-roll confirmation (the dialog is the confirmation, fast-forward has no UI); a feature that needs a real
   question should use `ctx.prompt` from a hook.
-- Targets: `targetRollMods` are collected for every token in `game.user.targets` at the moment of the attack roll (the same
+- Targets: `targetRollMods` are collected for every token in `game.user.targets` at the moment of any d20 test (attack or not; `ctx.isAttack` lets a feature restrict itself to attacks) (the same
   set the system uses for the hit/miss display, `utils/generic.ts: getTargetDescriptors`).
 
 ## Verify in Foundry
