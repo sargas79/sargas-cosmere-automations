@@ -1236,3 +1236,19 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module cannot stop the card's own health button, and it does not check that the target is willing. A healing rider added after the prompt (Applied Medicine) counts, because the total is read when you press Apply.
 **Manual talents of this issue:** Third Ideal and Fourth Ideal (README). Invested, Deepened Bond, Take Squire and Wound Regeneration are the shared bond talents checked in #59.
 **Result:** [ ] pass  [ ] fail
+
+## #83 Truthwatcher: Enlightened talents and the d20 pool
+
+**Needs:** a player-owned `seer` (tier 2) with the talents Glimpse the Future, Alter Fortune and Vision Void (Handbook compendium), Investiture 5, with a token; an allied `buddy` and a hostile `foe` with tokens near each other in a scene (`foe` within 30 feet of `seer`, then further); a second client or user for `buddy` if possible.
+**Steps:**
+1. **Alter Fortune, refill.** Long rest `seer`: a whispered roll shows 3 d20s (1 + tier) and the numbers are stored (`flags.sargas-cosmere-automations.d20Pools.alter-fortune`). A second long rest rolls new ones; a short rest does nothing.
+2. **Replace d20.** Have `buddy` and then `foe` roll a test (skill or attack): the card gets a *Replace d20 (Alter Fortune, seer)* button for `seer`'s player (or the GM with `seer` controlled), whose tooltip lists the numbers left. `seer`'s own test cards get none. Pressing it asks which number (skipped with one number), puts it on the d20 that counts (the kept die with advantage), recomputes the total, adds a note, and removes the number. The button is gone on that card afterwards.
+3. **Outcome re-read.** Do it on an attack card against a target: if the new total flips hit and miss, the card's result and the module's outcome announcement follow the new total (features that already acted on the old result are not undone).
+4. **Vision Void.** Give `seer` Vision Void and have `foe` own the talent Alter Fortune with a pool: `foe`'s button no longer shows on `seer`'s cards or on `buddy`'s while `buddy` is inside `seer`'s spren bond range (30 feet, 100 with Deepened Bond). Move `buddy` out of range: the button returns. `foe`'s own allies are unaffected.
+5. **Glimpse the Future.** On `seer`'s own d20 test card a prompt offers the talent when `seer` has Investiture. Apply with Investiture 5: with a plot die on the card it asks how many dice (1 or 2) and which, takes that many Investiture, rerolls them, and the card shows the new d20 and plot die with a note. Undo puts the old faces back and refunds the Investiture. A second prompt in the same round (in a started combat) is refused with a message; outside combat there is no limit.
+6. **Modes.** Alter Fortune and Glimpse the Future default to **Prompt**; Vision Void to **Auto**. **Off** hides the buttons and prompts (and Vision Void then protects nobody).
+
+**Expect:** Investiture is charged once, per die; a pool number is spent once; a card takes one Alter Fortune replacement per Truthwatcher.
+**Known limits:** whether `seer` senses the roller, and that the replacement is made as a reaction, is the table's call. Glimpse only rerolls the d20 and the plot die of the test card, not damage dice. Rerolling or replacing after an attack's hit has already triggered other features does not undo them. Dice So Nice animation for Glimpse needs that module.
+**Manual talents of this issue:** Future Sight and Search the Past (README); the second paragraph of Vision Void (enemies never seeing visions of an event) is played at the table.
+**Result:** [ ] pass  [ ] fail
