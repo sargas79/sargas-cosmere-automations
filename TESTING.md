@@ -1153,3 +1153,14 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module does not check that the ally is within spren bond range or the area of the flash; the forced focus-or-flee choice of Painful Truth is only a note, played at the table. The Illumination action itself is the Handbook's.
 **Manual talents of this issue:** none here; Endless Illusions, Lingering Lightweavings, Multiplicative Lightweaving and Stormlight Reclamation (infusion features, README).
 **Result:** [ ] pass  [ ] fail
+
+## #75 Skybreaker: bond talents
+
+**Needs:** a player-owned `sky` with the Skybreaker Ideals (First to Fourth, goal items from the Handbook compendium) and the Gravitation power.
+**Steps:**
+1. **Ideals.** Complete the Second Ideal goal: a prompt offers Empowered; *Enhance* then costs no Investiture while the Second Ideal is sworn. This is the shared Ideal code of #58 and #59, so only check that the Skybreaker ids are recognised (the goal id ends in `-skybreaker`).
+2. **Shared bond talents.** Invested, Deepened Bond, Take Squire and Wound Regeneration behave as checked in #59.
+
+**Expect:** nothing new beyond the shared Radiant code.
+**Manual talents of this issue:** Third Ideal, Fourth Ideal and Soaring Destruction (README).
+**Result:** [ ] pass  [ ] fail
