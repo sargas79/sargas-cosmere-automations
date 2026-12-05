@@ -200,24 +200,27 @@ function notesText(notes) {
 }
 
 /**
- * Checkboxes for modifiers the player may switch off for this test (Restrained's escape test). Switching one off
- * recomputes the advantage the dialog starts from; the note on the roll is rewritten to match.
+ * Checkboxes for modifiers the player may switch off for this test (Restrained's escape test), or on when they start off
+ * (Elsecaller's Perspicacity when peering between realms). Changing one recomputes the advantage the dialog starts from; the
+ * note on the roll is rewritten to match.
  * @param {any} app
  * @param {any} combined The record kept for this roll (combined modifiers plus entries, base and the roll).
  */
 function buildToggles(app, combined) {
   const disabled = (app._sargasDisabled ??= new Set());
+  const enabled = (app._sargasEnabled ??= new Set());
   const box = document.createElement('div');
   box.className = 'sargas-ca-dialog-toggles';
   for (const toggle of combined.toggles) {
     const label = document.createElement('label');
     const input = document.createElement('input');
     input.type = 'checkbox';
-    input.checked = disabled.has(toggle.id);
+    const set = toggle.defaultOff ? enabled : disabled;
+    input.checked = set.has(toggle.id);
     input.addEventListener('change', () => {
-      if (input.checked) disabled.add(toggle.id);
-      else disabled.delete(toggle.id);
-      const next = combineModifiers(combined.entries, combined.base, { disabled });
+      if (input.checked) set.add(toggle.id);
+      else set.delete(toggle.id);
+      const next = combineModifiers(combined.entries, combined.base, { disabled, enabled });
       app.data.skillTest.advantageMode = next.advantageMode;
       if (combined.roll?.options?.[MODULE_ID]) combined.roll.options[MODULE_ID].notes = next.notes;
       combined.notes = next.notes;

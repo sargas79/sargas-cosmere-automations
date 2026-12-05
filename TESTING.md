@@ -1080,3 +1080,18 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module cannot tell whether a die comes from the Progression ranks except by the item (power Progression, or the ids explosive-growth, overgrowth and swift-regeneration) and its own Regenerate roll; the Handbook text lets the player choose to change a die, the module always does since it never hurts. The healing that Regrowth gives to others and the injury bonus for infused allies are sargas-cosmere-infusion's. Whether the revived character died in the last minute and is willing, and whether the Handbook items already take Investiture for these talents (so it would be paid twice), are the table's call. The Death injury item is left as it is.
 **Manual talents of this issue:** Explosive Growth, Font of Life, Overgrowth (README); Extended Regrowth belongs to sargas-cosmere-infusion.
 **Result:** [ ] pass  [ ] fail
+
+## #68 Elsecaller: Elsecaller's Perspicacity
+
+**Needs:** a player-owned `scribe` with the Elsecaller's Perspicacity talent and the Transformation and Transportation powers (Handbook compendium), Investiture 2 of 5, a token on a scene.
+**Steps:**
+1. **Deduction.** Roll a *Deduction* test from the sheet: the roll dialog starts with advantage and a note says Elsecaller's Perspicacity applied. Set Investiture to 0 and roll again: no advantage, no note.
+2. **Reaction items.** Use a Handbook action that costs a reaction (for example *Dodge* or *Reactive Strike*): its test starts with advantage while there is Investiture.
+3. **Peering.** Roll a *Transformation* or *Transportation* test from the sheet: the dialog shows an unchecked switch "Peering between realms". Tick it: advantage is added and the note appears; untick: it goes again. A roll made without the dialog (fast-forward) never gets this one.
+4. **Other tests.** An *Athletics* test shows none of this. A character without the talent sees nothing.
+5. **Mode.** Defaults to **Auto**. **Off**: no advantage anywhere.
+
+**Expect:** the advantage never stacks: a Deduction test made as a reaction has one advantage.
+**Known limits:** the module cannot tell a test that peers between realms from an ordinary Soulcast or Transportation test, so the player switches it on; the "tests to gather information" part is left to the same switch. The reaction buttons of this module (Soulcast Defense, Realmic Evasion) roll their test as a reaction, so they get the advantage too.
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README). The four Ideals and the shared bond talents come from #58 and #59.
+**Result:** [ ] pass  [ ] fail

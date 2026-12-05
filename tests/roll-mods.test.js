@@ -95,3 +95,14 @@ test('bonusPart is a plain signed number string', () => {
   assert.equal(bonusPart(3), '3');
   assert.equal(bonusPart(-2), '-2');
 });
+
+test('an optional modifier that starts off applies only once the player switches it on', () => {
+  const peering = entry({ advantage: true, optional: { id: 'peer', label: 'Peering', defaultOff: true } }, 'a');
+  const off = combineModifiers([peering]);
+  assert.equal(off.advantageMode, 'none');
+  assert.deepEqual(off.toggles, [{ id: 'peer', label: 'Peering', featureId: 'a', defaultOff: true }]);
+  const on = combineModifiers([peering], {}, { enabled: ['peer'] });
+  assert.equal(on.advantageMode, 'advantage');
+  assert.equal(on.notes.length, 1);
+  assert.equal(combineModifiers([peering], {}, { disabled: ['peer'] }).advantageMode, 'none', 'switching off does nothing to one that starts off');
+});
