@@ -91,6 +91,8 @@ handle them.
 
 - Deepened Bond (all orders): the 100-foot range is automated; the one-focus discount on giving the spren a task is paid by hand.
 - Third Ideal and Fourth Ideal (Dustbringer): the Shardblade and Shardplate rewards are handled at the table.
+- Reverse Abrasion (Abrasion): friction rules for terrain and objects, applied by the GM.
+- Distant Surgebinding, Frictionless Motion, Graceful Skating, Smooth Operator and Stormlight Reclamation (Abrasion): infusion features; sargas-cosmere-infusion handles them.
 
 ## Requirements
 

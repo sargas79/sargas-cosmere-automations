@@ -172,7 +172,11 @@
         "third-ideal": "Third Ideal: offer Empowered when the goal completes",
         "fourth-ideal": "Fourth Ideal: offer Empowered when the goal completes",
         "second-ideal-enhance": "Second Ideal: Enhance costs no Investiture",
-        "searing-dust-storm": "Searing Dust Storm: spend Investiture to start a dust cloud"
+        "searing-dust-storm": "Searing Dust Storm: spend Investiture to start a dust cloud",
+        "abr": {
+          "slick-combatant": "Slick Combatant: an extra die on a melee hit while infused with Abrasion",
+          "slippery-target": "Slippery Target: Reactive Strikes against you have a disadvantage, no grazes while infused"
+        }
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -955,6 +959,17 @@
         "HitSummary": "If {name} stands in {owner}'s cloud and has not taken damage there this round, add {amount} damage.",
         "Label": "Searing Dust Storm",
         "Already": "{name} already took the cloud's bonus damage this round."
+      },
+      "SlickCombatant": {
+        "Title": "{name}: Slick Combatant",
+        "Summary": "If the attack came partway through a Move, add {dice} damage (once per round; the GM may spend a complication to topple the character).",
+        "Label": "Slick Combatant",
+        "Already": "{name} already used Slick Combatant this round."
+      },
+      "SlipperyTarget": {
+        "RollLabel": "Slippery Target",
+        "NoGraze": "{name} is infused with Abrasion: attacks cannot graze them. Apply full damage or none.",
+        "Note": "{name} cannot be grazed while infused with Abrasion."
       }
     },
     "AllyTests": {

@@ -1020,3 +1020,17 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** sargas-cosmere-infusion does not track this cloud, so the module keeps its own mark. Where the cloud lies is not measured: the prompt asks the table, and any Dustbringer's cloud counts against anyone who is not their ally. Only hits are offered the bonus (a rider is never added to a graze). The first damage of the round is counted per target, not per cloud. The module matches the talent by its id; the Handbook ID check confirms it.
 **Manual talents of this issue:** Third Ideal and Fourth Ideal (README).
 **Result:** [ ] pass  [ ] fail
+
+## #62 Dustbringer: Abrasion talents
+
+**Needs:** a player-owned `skater` with the Abrasion power (3 ranks is fine, the die is 1d8) and the Slick Combatant and Slippery Target talents (Handbook compendium), a melee weapon, tokens for `skater` and a hostile `foe` in a started combat. Without sargas-cosmere-infusion: tick Abrasion in the wand button of `skater`'s sheet header; with it, infuse `skater` with Abrasion through that module.
+**Steps:**
+1. **Slick Combatant.** Hit `foe` with the melee weapon: a prompt offers one extra die (d4 at 1 rank, d6 at 2, d8 at 3, d10 at 4, d12 at 5). Apply: the damage card total rises and a rider note appears. Hit again the same round: no prompt. The next round it comes back. Undo gives the use back. A ranged attack, a miss, or a skater who is not infused with Abrasion raises nothing.
+2. **Slippery Target.** Have `foe` make a *Reactive Strike* against `skater`: the roll dialog lists *Slippery Target* with a disadvantage. A normal Strike shows nothing. Untick the Abrasion infusion: no disadvantage.
+3. **No grazes.** Apply a card against `skater` with the graze switch on: a warning appears and a note is added to the card saying the character cannot be grazed. Nothing else is changed; the table applies no damage for a graze.
+4. **Modes.** Slick Combatant defaults to **Prompt**, Slippery Target to **Auto**. **Off**: nothing happens.
+
+**Expect:** the Abrasion base action and every infusion talent need nothing from this module.
+**Known limits:** the module cannot know whether the attack came in the middle of a Move, so the prompt asks. The Prone risk from a complication stays with the GM. The graze rule is only flagged, not enforced. The Reactive Strike is recognised by the action id `reactive_strike`.
+**Manual talents of this issue:** Reverse Abrasion; Distant Surgebinding, Frictionless Motion, Graceful Skating, Smooth Operator and Stormlight Reclamation belong to sargas-cosmere-infusion (README).
+**Result:** [ ] pass  [ ] fail
