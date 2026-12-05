@@ -25,6 +25,7 @@
  */
 import { MODULE_HOOKS, MODULE_ID, SYSTEM_HOOKS, SYSTEM_ID } from '../constants.js';
 import { defenseForTest, defenseTypeFor, finalOutcome, grazedTargets, isAttackMessage, isDamageApplication, isListedTestItem, isTestMessage, reportOnce, resolveTargets } from '../rules/attack-outcome.js';
+import { clearMarker } from './markers.js';
 import { error } from './log.js';
 
 /** @type {Set<string>} */
@@ -69,6 +70,31 @@ function factsOf(message) {
 }
 
 /**
+ * Marker kinds that a target carries about itself and loses the first time an attack misses it (Distracting Illusion).
+ * @type {Set<string>}
+ */
+const missMarkerKinds = new Set();
+
+/**
+ * Asks the service to drop this marker kind (`setMarker(actor, kind, actor)`) from a character when an attack misses them.
+ * @param {string} kind
+ */
+export function registerMissMarker(kind) {
+  missMarkerKinds.add(kind);
+}
+
+/**
+ * Clears the registered miss markers a target holds for itself.
+ * @param {any} target
+ * @returns {Promise<void>}
+ */
+async function clearMissMarkers(target) {
+  for (const kind of missMarkerKinds) {
+    if (target?.getFlag?.(MODULE_ID, `markers.${kind}`)?.length) await clearMarker(target, kind, target);
+  }
+}
+
+/**
  * @param {any} message
  * @param {any} item
  * @param {string} targetUuid
@@ -80,6 +106,7 @@ function report(message, item, targetUuid, outcome) {
   const attacker = attackerOf(message);
   if (!target || !attacker) return;
   Hooks.callAll(MODULE_HOOKS.attackResolved, { attacker, target, outcome, item, message });
+  if (outcome === 'miss') clearMissMarkers(target).catch((err) => error('Could not clear a marker after a miss', err));
 }
 
 /**
@@ -171,4 +198,4 @@ export function initAttackOutcome() {
 }
 
 /** Exposed for tests only. */
-export const _testing = { onCreateMessage, onInteract, reported, reportedTests, factsOf };
+export const _testing = { onCreateMessage, onInteract, reported, reportedTests, factsOf, clearMissMarkers, missMarkerKinds };

@@ -238,3 +238,26 @@ test('the testResolved adapter takes the tester as the subject actor', () => {
   const [subject] = HOOK_ADAPTERS.testResolved.subjects([payload]);
   assert.equal(subject.actor.uuid, 'Actor.a');
 });
+
+/* --- Markers dropped by a miss --- */
+
+test('a registered miss marker is cleared from the target that was missed, and only that one', async () => {
+  const flagStore = { markers: { 'test-illusion': [{ target: 'Actor.low', scope: 'scene' }] } };
+  const written = [];
+  const holder = {
+    uuid: 'Actor.low',
+    getFlag: (scope, key) => key.split('.').reduce((o, k) => o?.[k], flagStore),
+  };
+  globalThis.game = { user: { isGM: true, id: 'gm' }, users: { activeGM: null } };
+  globalThis.fromUuid = async () => ({ ...holder, canUserModify: () => true, documentName: 'Actor', setFlag: async (scope, key, value) => written.push([key, value]) });
+  _testing.missMarkerKinds.add('test-illusion');
+  try {
+    await _testing.clearMissMarkers({ uuid: 'Actor.high', getFlag: () => undefined });
+    assert.deepEqual(written, [], 'a target without the marker is untouched');
+    await _testing.clearMissMarkers(holder);
+    assert.deepEqual(written, [['markers.test-illusion', []]]);
+  } finally {
+    _testing.missMarkerKinds.delete('test-illusion');
+    delete globalThis.fromUuid;
+  }
+});
