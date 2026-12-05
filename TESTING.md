@@ -881,3 +881,17 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Expect:** the dialog is always the system's own; the module only widens its limits and checks the count.
 **Known limits:** whether the character had library access during a long rest is the table's call (the card is just an offer). Deep Contemplation cannot cap the system's dialog, so it reports afterwards; put extra changes back by hand. The weapon expertise of Mind and Body and the Diagnosis expertise of Emotional Intelligence are build choices on the sheet.
 **Result:** [ ] pass  [ ] fail
+
+## #50 Scholar: Artifabrian specialty
+
+**Needs:** a player-owned character `scholar` with Erudition and Overwhelm With Detail (add them from the Handbook compendium), Lore 4, Persuasion 1 (so the Lore modifier is clearly higher), at least 4 focus, and a target is not needed.
+**Steps:**
+1. **Offer.** Roll a Persuasion test (Presence) for `scholar`. A prompt card says the Lore modifier is better and offers to add the difference for 2 focus. Apply: focus drops by 2, the d20 total on the roll card rises by the difference (Lore modifier minus Persuasion modifier) and a note says so. The card is offered once; rolling it again does not duplicate.
+2. **Not offered.** Roll Lore itself, a Strength or Speed skill, an attack, or a skill whose modifier already matches or beats Lore: no card. With fewer than 2 focus: no card. Someone else's roll card never raises a card for `scholar`.
+3. **Skip.** Skip the card: nothing changes, and a reload does not raise it again.
+4. **Modes.** **Auto** pays and adds the difference at once on every qualifying test (a short card says so); **Off** does nothing.
+
+**Expect:** the final total equals what the Lore modifier would have given in place of the skill modifier; other bonuses on the roll stay.
+**Known limits:** the swap is applied after the roll (a rider on the d20 total), not as a choice in the roll dialog, because the dialog cannot add a flat bonus on request. It does not change the plot die or Opportunity range, and the hit or miss already reported to other talents is not recomputed. The Handbook id `overwhelm-with-detail` is derived; the ID check tells if it differs.
+**Manual talents of this issue:** Efficient Engineer, Experimental Tinkering, Fine Handiwork, Inventive Design, Overcharge, Prized Acquisition (README). Deep Study is part of #49.
+**Result:** [ ] pass  [ ] fail

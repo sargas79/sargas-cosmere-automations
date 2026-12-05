@@ -68,6 +68,15 @@ handle them.
 - Set at Odds (Politico): hostility between targets is a narrative result.
 - Baleful (Politico): shared with the Agent path, see above.
 
+**Scholar**
+
+- Efficient Engineer (Artifabrian): crafting is not part of the combat rolls the module watches.
+- Experimental Tinkering (Artifabrian): a crafting talent, resolved at the table.
+- Fine Handiwork (Artifabrian): a crafting talent, resolved at the table.
+- Inventive Design (Artifabrian): a crafting talent, resolved at the table.
+- Overcharge (Artifabrian): fabrial attacks are not modelled.
+- Prized Acquisition (Artifabrian): a gemstone and a crafting expertise, both story and build choices.
+
 ## Requirements
 
 - Foundry VTT v13 (13.346 or newer)

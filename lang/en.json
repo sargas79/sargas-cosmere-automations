@@ -142,7 +142,8 @@
         "deep-study": "Deep Study: Erudition gains an expertise and two skills",
         "mind-and-body": "Mind and Body: Erudition gains a skill and physical skills",
         "emotional-intelligence": "Emotional Intelligence: Erudition gains a skill and spiritual skills",
-        "deep-contemplation": "Deep Contemplation: check the number of reassigned picks"
+        "deep-contemplation": "Deep Contemplation: check the number of reassigned picks",
+        "overwhelm-with-detail": "Overwhelm With Detail: swap in the Lore modifier for focus"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -744,6 +745,12 @@
         "Title": "Deep Contemplation: {name}",
         "Summary": "Reassign at most {limit} picks in the Erudition dialog, then press Apply here to check the count.",
         "TooMany": "{changed} picks changed, but the talent allows {limit}. Put the extra ones back by hand."
+      },
+      "OverwhelmWithDetail": {
+        "Label": "Overwhelm With Detail",
+        "Title": "Overwhelm With Detail: {name}",
+        "Summary": "The Lore modifier is better for this test. Pay {cost} focus to add {bonus} to the total.",
+        "NoFocus": "{name} cannot pay {cost} focus."
       }
     },
     "AllyTests": {
