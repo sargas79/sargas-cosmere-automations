@@ -1267,3 +1267,15 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the prompt on the bonus goes to whoever owns `leader`, and only appears while `leader` has a token on the scene; whether the allies can be influenced is the table's call; the question lists every ally on the scene, not only those in range.
 **Manual talents of this issue:** Third Ideal and Fourth Ideal (README). Invested, Deepened Bond, Take Squire and Wound Regeneration are the shared bond talents checked in #59.
 **Result:** [ ] pass  [ ] fail
+
+## #87 Windrunner: bond talents
+
+**Needs:** a player-owned `radiant` with the Windrunner Ideals (First to Fourth, goal items from the Handbook compendium: ids end in `-windrunner`) and the talents First and Second Ideal (Windrunner), Invested, Deepened Bond, Take Squire and Wound Regeneration.
+**Steps:**
+1. **Ideals.** Complete the *Speak the Second Ideal* goal: a prompt offers Empowered, and *Enhance* then costs no Investiture. Nothing Windrunner-specific is coded; this only checks that the shared Ideal code reads the `-windrunner` ids.
+2. **Shared bond talents.** Repeat the checks of #58 for Invested, Deepened Bond, Take Squire and Wound Regeneration.
+
+**Expect:** the same behavior as the other orders.
+**Known limits:** Reverse Lashing and the Third and Fourth Ideal rewards are manual (README).
+**Manual talents of this issue:** Reverse Lashing, Third Ideal, Fourth Ideal (README).
+**Result:** [ ] pass  [ ] fail
