@@ -176,6 +176,7 @@
         "edgedancers-grace": "Edgedancer's Grace: Dodge costs no focus while you have Investiture",
         "elsecallers-perspicacity": "Elsecaller's Perspicacity: advantage on Deduction and reaction tests while you have Investiture",
         "cohesive-teamwork": "Cohesive Teamwork: give an ally an advantage after Gain Advantage, and keep from being knocked Prone",
+        "spiritual-cohesion": "Spiritual Cohesion: rally allies with Determined, and raise their Cognitive and Spiritual defense when they use it",
         "chs": {
           "sinkhole": "Sinkhole: offer Immobilized on a success"
         },
@@ -1100,6 +1101,18 @@
         "StoneTitle": "Cohesive Teamwork",
         "StoneText": "Is {name} standing on stone? Then Prone is lifted.",
         "Note": "{name} holds the line and stays on their feet."
+      },
+      "SpiritualCohesion": {
+        "Title": "{name}: Spiritual Cohesion",
+        "Summary": "Pick up to {max} allies to become Determined through the scene. Once per scene.",
+        "NoOne": "No ally is on the scene to rally.",
+        "PickTitle": "Spiritual Cohesion",
+        "PickLabel": "Which allies become Determined?",
+        "Cancelled": "No ally was rallied.",
+        "UsedThisScene": "{name} already used Spiritual Cohesion this scene.",
+        "GuardTitle": "{name}: Spiritual Cohesion for {ally}",
+        "GuardSummary": "{ally} used Determined. Raise their Cognitive and Spiritual defense by {bonus} through the scene.",
+        "EffectName": "Spiritual Cohesion"
       },
       "Sinkhole": {
         "Title": "{name}: Sinkhole on {target}",

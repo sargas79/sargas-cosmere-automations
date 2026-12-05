@@ -121,6 +121,7 @@ handle them.
 - Third Ideal and Fourth Ideal (Truthwatcher): the Shardblade and Shardplate rewards are handled at the table.
 - Future Sight (Truthwatcher): the visions are the GM's to give; nothing to automate.
 - Search the Past (Truthwatcher): a narrative vision after a Lore test, played at the table.
+- Third Ideal and Fourth Ideal (Willshaper): the Shardblade and Shardplate rewards are handled at the table.
 
 ## Requirements
 
