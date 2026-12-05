@@ -26,6 +26,7 @@ import { offerVigilantAtSceneStart } from './features/stances/practiced-kata.js'
 import { resetPerSceneUses } from './core/scene-uses.js';
 import { refundUse, spendUse, usesLeft } from './core/uses.js';
 import { clearMarker, hasMarker, markedTargets, setMarker } from './core/markers.js';
+import { endBrace, isBracing, startBrace } from './core/brace.js';
 import { distanceBetween, isAllyWithin, plotRolls } from './core/plot-die.js';
 import { addDamageRider, hasRider } from './core/damage-riders.js';
 import { alliesOf, isAlly } from './core/allies.js';
@@ -89,6 +90,8 @@ export const api = {
   uses: { left: usesLeft, spend: spendUse, refund: refundUse },
   /** Actor markers (relationships such as "motivation known"): `markers.set(holder, kind, target, { scope })`, `has`, `clear`, `targets`. */
   markers: { set: setMarker, has: hasMarker, clear: clearMarker, targets: markedTargets },
+  /** The Brace marker (set when the Brace action is used, gone at the character's next turn start): `brace.is(actor)`, `start`, `end`. */
+  brace: { is: isBracing, start: startBrace, end: endBrace },
   /** Plot die cards: features add buttons with the descriptor function `plotDieActions(ctx)` (see core/plot-die.js). */
   plotDie: { rolls: plotRolls, distanceBetween, isAllyWithin },
   /** Damage riders: `damageRiders.add(message, { id, label, amount })` adds extra damage to a damage card once. */

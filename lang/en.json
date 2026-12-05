@@ -168,6 +168,11 @@
       },
       "scholar": {
         "keen-insight-disadvantage": "Keen Insight: the marked enemy's disadvantage"
+      },
+      "warrior": {
+        "brace": "Brace: remember it until your next turn",
+        "formation-drills-ally": "Formation Drills: the Bracing ally's attackers have disadvantages",
+        "ignore-deflect": "Wit's End: damage from the marked card skips deflect"
       }
     },
     "Relay": {
