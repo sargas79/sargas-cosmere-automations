@@ -109,6 +109,10 @@ handle them.
 - Elsecalling and Elsegate (Transportation): realm travel, run by the GM.
 - Third Ideal and Fourth Ideal (Lightweaver): the Shardblade and Shardplate rewards are handled at the table.
 - Physical Illusion, Endless Illusions, Lingering Lightweavings, Multiplicative Lightweaving and Stormlight Reclamation (Illumination): infusion features; sargas-cosmere-infusion handles them.
+- Third Ideal and Fourth Ideal (Skybreaker): the Shardblade and Shardplate rewards are handled at the table.
+- Soaring Destruction (Skybreaker): the extra action after a Basic Lashing is played at the table.
+- Aerial Squadron, Flying Ace, Group Flight, Master of the Skies and Multiple Lashings (Gravitation): infusion features; sargas-cosmere-infusion handles them (the melee attack Flying Ace pays focus for is made by hand).
+- Stable Flight (Gravitation): the system adds no flying penalty to ranged attacks, so there is nothing to lift.
 
 ## Requirements
 

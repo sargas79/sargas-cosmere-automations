@@ -1153,3 +1153,28 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module does not check that the ally is within spren bond range or the area of the flash; the forced focus-or-flee choice of Painful Truth is only a note, played at the table. The Illumination action itself is the Handbook's.
 **Manual talents of this issue:** none here; Endless Illusions, Lingering Lightweavings, Multiplicative Lightweaving and Stormlight Reclamation (infusion features, README).
 **Result:** [ ] pass  [ ] fail
+
+## #75 Skybreaker: bond talents
+
+**Needs:** a player-owned `sky` with the Skybreaker Ideals (First to Fourth, goal items from the Handbook compendium) and the Gravitation power.
+**Steps:**
+1. **Ideals.** Complete the Second Ideal goal: a prompt offers Empowered; *Enhance* then costs no Investiture while the Second Ideal is sworn. This is the shared Ideal code of #58 and #59, so only check that the Skybreaker ids are recognised (the goal id ends in `-skybreaker`).
+2. **Shared bond talents.** Invested, Deepened Bond, Take Squire and Wound Regeneration behave as checked in #59.
+
+**Expect:** nothing new beyond the shared Radiant code.
+**Manual talents of this issue:** Third Ideal, Fourth Ideal and Soaring Destruction (README).
+**Result:** [ ] pass  [ ] fail
+
+## #76 Skybreaker: Gravitation surge talents
+
+**Needs:** a player-owned `sky` with the Gravitation power (2 ranks) and the talents Gravitational Slam and Lashing Shot (Handbook compendium), Investiture 6; a hostile `foe` with a token near `sky`'s token in a scene.
+**Steps:**
+1. **Gravitational Slam.** Target `foe` and use the talent: a prompt appears. Apply asks how many feet `foe` was moved, rolls impact damage (25 feet rolls 2d4, at any rank), asks whether `foe` succeeded on Avoid Danger, then applies the damage (half, rounded down, when yes). Undo gives the health back. With no target, or under 10 feet, an error note appears and nothing is applied.
+2. **Lashing Shot, cost.** Target `foe` and use the talent: a question asks the distance (prefilled with the measured one). The consume dialog then shows the Investiture cost as distance divided by the gravitation rate (25 feet, 40 with Flying Ace), rounded up, never under 1. Whether the question or the dialog comes first, the dialog ends up with the new cost. Closing the question leaves the dialog as the Handbook made it.
+3. **Lashing Shot, no entry.** If the Handbook item shows no Investiture entry in its dialog, the module takes the cost itself after the use (a warning shows when `sky` cannot pay). Check the Investiture total is charged once either way.
+4. **Modes.** Both default to **Prompt**. **Off**: nothing happens.
+
+**Expect:** Investiture is never charged twice for the same use.
+**Known limits:** the module does not check that the target was moved into a solid surface or the Avoid Danger test itself; the Lashing Shot attack roll and its damage are the Handbook's. Flying Ace is found by the talent item being on the sheet, whatever its mode in sargas-cosmere-infusion.
+**Manual talents of this issue:** Stable Flight (README). Aerial Squadron, Flying Ace, Group Flight, Master of the Skies and Multiple Lashings are infusion features.
+**Result:** [ ] pass  [ ] fail
