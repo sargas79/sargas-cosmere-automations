@@ -1034,3 +1034,19 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module cannot know whether the attack came in the middle of a Move, so the prompt asks. The Prone risk from a complication stays with the GM. The graze rule is only flagged, not enforced. The Reactive Strike is recognised by the action id `reactive_strike`.
 **Manual talents of this issue:** Reverse Abrasion; Distant Surgebinding, Frictionless Motion, Graceful Skating, Smooth Operator and Stormlight Reclamation belong to sargas-cosmere-infusion (README).
 **Result:** [ ] pass  [ ] fail
+
+## #63 Dustbringer: Division talents
+
+**Needs:** a player-owned `burner` with the Division power (Division skill 2 or more), Bodily Decay, Devastating Division, Eroding Escape and Igniting Division (Handbook compendium), Investiture 5, a hostile `foe` and a friendly `buddy`, tokens in a started combat. The Handbook Division action does the rolling.
+**Steps:**
+1. **Division attack.** Use *Division* on `foe` with `foe` targeted. The hit is measured against the target's **Spiritual** defense (the card's hit and miss marks and the module's prompts agree).
+2. **Bodily Decay.** On a hit a prompt offers an injury roll on `foe`. Apply: the system's injury roll appears in chat for `foe`. A miss raises nothing. The talent's cost is paid by hand.
+3. **Devastating Division.** On a hit (Auto) the damage card gets one more die of the same size as the Division die (3d4 becomes 3d4 + 1d4) with a rider note. A card whose formula already has more dice than the base is left alone. A graze gets nothing.
+4. **Igniting Division.** On a hit or graze a prompt offers to set `foe` alight. Apply, answer 2: Investiture drops by 2, `foe` gets an Afflicted instance named with the Division modifier and energy damage, lasting 2 rounds; at the end of `foe`'s turn the Afflicted prompt rolls it. Undo removes it and gives the Investiture back. Answering nothing changes nothing.
+5. **Eroding Escape.** Give `buddy` the Restrained and Immobilized conditions, target `buddy`, use the *Eroding Escape* talent: Apply opens a list of the two effects; pick one: Investiture drops by 1 and that condition is gone. Target nothing: it acts on `burner`. With nothing to end, or no Investiture, an error note appears.
+6. **Modes.** Bodily Decay and Igniting Division, Eroding Escape default to **Prompt**; Devastating Division to **Auto**. **Off**: nothing happens.
+
+**Expect:** each prompt appears once per hit and target.
+**Known limits:** the module does not check that Division was the attack made, apart from the action id (`division` or `division-attack`) and the surge power (`dvs`) for the talents. The burning area, its spread, the Division test the talent may need and the opposed test to put the fire out stay at the table (sargas-cosmere-infusion has no tracking for them either). Eroding Escape only lists Restrained and Immobilized effects; effects that add a disadvantage to physical tests are ended by hand, and an effect whose source remains returns by the GM's call.
+**Manual talents of this issue:** Gout of Flame, Inescapable Spark, Spark Sending, Unleashed Entropy (README).
+**Result:** [ ] pass  [ ] fail

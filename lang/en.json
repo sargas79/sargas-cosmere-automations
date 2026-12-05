@@ -176,6 +176,12 @@
         "abr": {
           "slick-combatant": "Slick Combatant: an extra die on a melee hit while infused with Abrasion",
           "slippery-target": "Slippery Target: Reactive Strikes against you have a disadvantage, no grazes while infused"
+        },
+        "dvs": {
+          "bodily-decay": "Bodily Decay: roll an injury on a Division hit",
+          "devastating-division": "Devastating Division: one more damage die on Division",
+          "eroding-escape": "Eroding Escape: spend Investiture to end Restrained or Immobilized effects",
+          "igniting-division": "Igniting Division: set a Division target alight"
         }
       },
       "envoy": {
@@ -970,6 +976,32 @@
         "RollLabel": "Slippery Target",
         "NoGraze": "{name} is infused with Abrasion: attacks cannot graze them. Apply full damage or none.",
         "Note": "{name} cannot be grazed while infused with Abrasion."
+      },
+      "BodilyDecay": {
+        "Title": "{name}: Bodily Decay on {target}",
+        "Summary": "Roll an injury on {target}. The cost of the talent is paid by hand."
+      },
+      "DevastatingDivision": {
+        "Title": "{name}: Devastating Division",
+        "Summary": "Add one more die of the same size to the damage.",
+        "Label": "Devastating Division"
+      },
+      "ErodingEscape": {
+        "Title": "{name}: Eroding Escape",
+        "Summary": "End Restrained or Immobilized effects on the targeted character (or yourself), one per Investiture. Effects that only add a disadvantage are ended by hand.",
+        "PickTitle": "Eroding Escape: {name}",
+        "PickLabel": "Effects to end",
+        "Nothing": "{name} has no Restrained or Immobilized effect to end.",
+        "NoInvestiture": "{name} has no Investiture to spend.",
+        "Cancelled": "No effect was chosen."
+      },
+      "IgnitingDivision": {
+        "Title": "{name}: set {target} alight",
+        "Summary": "Spend Investiture to set {target} burning for that many rounds, {amount} energy damage at the end of each of their turns. The burning area, spread and any Division test are handled at the table.",
+        "AskTitle": "Igniting Division",
+        "AskLabel": "Investiture to spend (rounds it burns)",
+        "NoInvestiture": "{name} has no Investiture to spend.",
+        "Cancelled": "Nothing was set alight."
       }
     },
     "AllyTests": {

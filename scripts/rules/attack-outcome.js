@@ -35,6 +35,8 @@ export function hitOrMiss(total, defense) {
 export const TALENT_DEFENSES = Object.freeze({
   'cheap-shot': 'cog',
   'close-the-case': 'cog',
+  'division': 'spi',
+  'division-attack': 'spi',
   'fatal-thrust': 'cog',
   'feinting-strike': 'cog',
   'get-em-talking': 'spi',
