@@ -176,6 +176,9 @@
         "edgedancers-grace": "Edgedancer's Grace: Dodge costs no focus while you have Investiture",
         "elsecallers-perspicacity": "Elsecaller's Perspicacity: advantage on Deduction and reaction tests while you have Investiture",
         "cohesive-teamwork": "Cohesive Teamwork: give an ally an advantage after Gain Advantage, and keep from being knocked Prone",
+        "chs": {
+          "sinkhole": "Sinkhole: offer Immobilized on a success"
+        },
         "abr": {
           "slick-combatant": "Slick Combatant: an extra die on a melee hit while infused with Abrasion",
           "slippery-target": "Slippery Target: Reactive Strikes against you have a disadvantage, no grazes while infused"
@@ -1094,6 +1097,10 @@
         "StoneTitle": "Cohesive Teamwork",
         "StoneText": "Is {name} standing on stone? Then Prone is lifted.",
         "Note": "{name} holds the line and stays on their feet."
+      },
+      "Sinkhole": {
+        "Title": "{name}: Sinkhole on {target}",
+        "Summary": "{target} sinks into the ground and becomes Immobilized until freed."
       },
       "Realmwalker": {
         "Note": "Realmwalker: succeeds without a roll"

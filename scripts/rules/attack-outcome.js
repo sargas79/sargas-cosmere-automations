@@ -44,6 +44,7 @@ export const TALENT_DEFENSES = Object.freeze({
   'living-soulcasting': 'spi',
   'painful-truth': 'spi',
   'sharp-eye': 'cog',
+  'sinkhole': 'cog',
   'startling-blow': 'cog',
   'steadfast-challenge': 'spi',
   'synchronized-assault': 'cog',

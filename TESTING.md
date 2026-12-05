@@ -1193,3 +1193,16 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module does not check whether the ally is near `foe` or whether `stone` stands on stone (the question asks), and it does not stop the Stoneward from being moved against their will (the prompt says so).
 **Manual talents of this issue:** Third Ideal and Fourth Ideal (README). Invested, Deepened Bond, Take Squire and Wound Regeneration are the shared bond talents checked in #59.
 **Result:** [ ] pass  [ ] fail
+
+## #79 Cohesion surge talents
+
+**Needs:** a player-owned `stone` with the Cohesion power and the Sinkhole talent (Handbook compendium), Investiture 3; hostile `foe` with a token in a scene.
+**Steps:**
+1. **Defense.** Target `foe` and use Sinkhole: the card's hit or miss is read against `foe`'s Cognitive defense.
+2. **Offer.** On a success a prompt offers Immobilized for `foe`; applying it adds the condition (no timer) and undo removes it. On a miss nothing is offered; with several targets there is one prompt per target hit.
+3. **Mode.** Default **Prompt**. **Off**: nothing happens.
+
+**Expect:** the Investiture is taken by the Handbook action's own consume dialog, once.
+**Known limits:** freeing the target is played at the table (remove Immobilized by hand); the area and the surge size are not checked.
+**Manual talents of this issue:** Flowing Earth, Memories of Stone, Stone Spear, True Stoneshaping and Unbound Cohesion (README); Through the Stone and Tunneling are infusion features.
+**Result:** [ ] pass  [ ] fail
