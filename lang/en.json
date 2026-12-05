@@ -173,6 +173,7 @@
         "fourth-ideal": "Fourth Ideal: offer Empowered when the goal completes",
         "second-ideal-enhance": "Second Ideal: Enhance costs no Investiture",
         "searing-dust-storm": "Searing Dust Storm: spend Investiture to start a dust cloud",
+        "edgedancers-grace": "Edgedancer's Grace: Dodge costs no focus while you have Investiture",
         "abr": {
           "slick-combatant": "Slick Combatant: an extra die on a melee hit while infused with Abrasion",
           "slippery-target": "Slippery Target: Reactive Strikes against you have a disadvantage, no grazes while infused"
@@ -965,6 +966,9 @@
         "HitSummary": "If {name} stands in {owner}'s cloud and has not taken damage there this round, add {amount} damage.",
         "Label": "Searing Dust Storm",
         "Already": "{name} already took the cloud's bonus damage this round."
+      },
+      "EdgedancersGrace": {
+        "CostLabel": "Edgedancer's Grace"
       },
       "SlickCombatant": {
         "Title": "{name}: Slick Combatant",
