@@ -26,9 +26,13 @@ import { hardy } from './talents/agent/hardy.js';
 import { collected, mighty, sureOutcome } from './talents/agent/spy.js';
 import { cheapShot, doubleDown, surefooted } from './talents/agent/thief.js';
 import { closeTheCase, gatherEvidence, getEmTalking, sleuthsInstincts, watchfulEye } from './talents/agent/investigator.js';
+import { rousingPresence } from './talents/envoy/rousing-presence.js';
+import { guidedAdvantage, guidingOration, instillConfidence, lessonsInPatience, practicalDemonstration, rallyingShout, soundAdvice } from './talents/envoy/mentor.js';
+import { appliedMotivation, composed, customaryGarb, devotedPresence, galvanize, inspiredZeal, sageCounsel, stalwartPresence } from './talents/envoy/faithful.js';
+import { calmAppeal, peacefulSolution, practicedOratory, steadfastChallenge, wellDressed } from './talents/envoy/diplomat.js';
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
-export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious, stanceFramework, vigilantStance, practicedKata, flamestance, ironstance, vinestance, stonestance, windstance, bloodstance, recoverSplit, resetUses, opportunist, watchfulEye, getEmTalking, sleuthsInstincts, closeTheCase, gatherEvidence, hardy, collected, mighty, sureOutcome, cheapShot, doubleDown, surefooted];
+export const FEATURES = [afflicted, determined, disoriented, empowered, enhanced, exhausted, focused, immobilized, restrained, slowed, prone, stunned, surprised, unconscious, stanceFramework, vigilantStance, practicedKata, flamestance, ironstance, vinestance, stonestance, windstance, bloodstance, recoverSplit, resetUses, opportunist, watchfulEye, getEmTalking, sleuthsInstincts, closeTheCase, gatherEvidence, hardy, collected, mighty, sureOutcome, cheapShot, doubleDown, surefooted, rousingPresence, steadfastChallenge, calmAppeal, peacefulSolution, practicedOratory, wellDressed, customaryGarb, composed, appliedMotivation, galvanize, devotedPresence, stalwartPresence, inspiredZeal, sageCounsel, instillConfidence, lessonsInPatience, rallyingShout, practicalDemonstration, soundAdvice, guidingOration, guidedAdvantage];
 
 /** @type {import('../rules/feature-descriptor.js').FeatureDescriptor[]} */
 export const DEV_FEATURES = [devSample];

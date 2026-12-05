@@ -4,7 +4,8 @@
  * the Opportunity on the card and removes the condition. The button is the choice, so Auto and Prompt behave alike.
  * See rules/determined.js for what "failed" can mean here.
  */
-import { SYSTEM_ID } from '../../constants.js';
+import { MODULE_HOOKS, SYSTEM_ID } from '../../constants.js';
+import { isAlly, sceneActors } from '../../core/allies.js';
 import { addMessageNote } from '../../core/chat-notes.js';
 import { removeCondition } from '../../core/conditions.js';
 import { offersDetermined, testOutcome } from '../../rules/determined.js';
@@ -40,6 +41,7 @@ export const determined = {
         try {
           await addMessageNote(message, 'determined', { key: 'SARGAS_CA.Conditions.Determined.Marked', icon: 'cosmere-icon opportunity' });
           await removeCondition(actor, 'determined');
+          Hooks.callAll(MODULE_HOOKS.determinedUsed, { user: actor, message, candidates: sceneActors().filter((other) => isAlly(actor, other)) });
         } catch (err) {
           warn('Could not use Determined', err);
           button.disabled = false;

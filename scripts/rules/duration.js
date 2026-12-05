@@ -7,19 +7,21 @@
  *   N rounds later (N = 1 means the same phase next round).
  * - `turnEnd`: lasts until the end of the affected character's next turn, fast or slow.
  * - `turnStart`: lasts until the start of the affected character's next turn.
+ * - `scene`: lasts until the scene ends (the module's `sceneEnd` signal).
  *
  * An expiry is stored with the effect; `hasExpired` answers whether a timing event (a phase starting, or a turn
  * ending) makes it run out.
  */
-import { phaseIndex } from './phase.js';
+import { PHASES, phaseIndex } from './phase.js';
 
 /**
  * @typedef {import('./phase.js').Phase} Phase
  * @typedef {{ kind?: 'phase', round: number, phase: Phase }} PhaseExpiry
  * @typedef {{ kind: 'turnEnd', round: number }} TurnEndExpiry
  * @typedef {{ kind: 'turnStart', round: number }} TurnStartExpiry
- * @typedef {PhaseExpiry | TurnEndExpiry | TurnStartExpiry} Expiry
- * @typedef {{ type: 'phaseStart', round: number, phase: Phase } | { type: 'turnEnd', round: number } | { type: 'turnStart', round: number }} TimingEvent
+ * @typedef {{ kind: 'scene' }} SceneExpiry
+ * @typedef {PhaseExpiry | TurnEndExpiry | TurnStartExpiry | SceneExpiry} Expiry
+ * @typedef {{ type: 'phaseStart', round: number, phase: Phase } | { type: 'turnEnd', round: number } | { type: 'turnStart', round: number } | { type: 'sceneEnd' }} TimingEvent
  */
 
 /**
@@ -56,6 +58,19 @@ export function expiryAtNextTurnStart({ round, ownTurn }) {
 }
 
 /**
+ * Expiry for "until the end of the next round": the first phase start of the round after the next one.
+ * @param {number} round The round the effect begins in.
+ * @returns {PhaseExpiry}
+ */
+export const expiryAtNextRoundEnd = (round) => ({ kind: 'phase', round: round + 2, phase: PHASES[0] });
+
+/**
+ * Expiry for "until the end of the scene".
+ * @returns {SceneExpiry}
+ */
+export const expiryAtSceneEnd = () => ({ kind: 'scene' });
+
+/**
  * Does this timing event end the effect?
  * Phase expiry reacts to `phaseStart` events; turn-end expiry to `turnEnd` events of the affected character
  * (the caller passes only that character's turn ends).
@@ -64,6 +79,7 @@ export function expiryAtNextTurnStart({ round, ownTurn }) {
  */
 export function hasExpired(expiry, event) {
   if (!expiry) return false;
+  if (expiry.kind === 'scene') return event.type === 'sceneEnd';
   if (expiry.kind === 'turnStart') {
     return event.type === 'turnStart' && event.round >= expiry.round;
   }

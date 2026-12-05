@@ -14,7 +14,7 @@
 import { run as relayRun } from './relay.js';
 import { adjustStatusStacks, applyEffect } from './effects.js';
 import { getPhaseInfo, ownTurnPosition } from './timing.js';
-import { expiryAfter, expiryAtNextTurnEnd } from '../rules/duration.js';
+import { expiryAfter, expiryAtNextTurnEnd, expiryAtSceneEnd } from '../rules/duration.js';
 import { INSTANCE_CONDITIONS, normalizeConditionData } from '../rules/conditions.js';
 import { managedMeta } from '../rules/effect-changes.js';
 
@@ -25,6 +25,7 @@ export const INSTANCE_FEATURE = 'conditions';
  * @typedef {Object} ConditionOptions
  * @property {number} [rounds] Lasts until the same phase starts again this many rounds later.
  * @property {boolean} [untilEndOfNextTurn] Lasts until the end of the character's next turn.
+ * @property {boolean} [untilSceneEnd] Lasts until the scene ends (the `sceneEnd` signal; no combat needed).
  * @property {Record<string, unknown>} [data] Bracket data: `{ formula, damageType }` (Afflicted), `{ attribute, bonus }` (Enhanced), `{ penalty }` (Exhausted).
  * @property {any} [combat] Defaults to the active combat.
  */
@@ -64,7 +65,7 @@ export async function applyCondition(actor, status, options = {}) {
   }
 
   const timed = !!(options.rounds || options.untilEndOfNextTurn);
-  if (!timed && !INSTANCE_CONDITIONS.includes(status)) {
+  if (!timed && !options.untilSceneEnd && !INSTANCE_CONDITIONS.includes(status)) {
     if (actor.statuses?.has(status)) return { ok: true, action: 'unchanged' };
     const result = await relayRun('toggleStatus', { actorUuid: actor.uuid, statusId: status, active: true });
     return { ok: result.ok, action: 'created', error: result.error };
@@ -75,7 +76,9 @@ export async function applyCondition(actor, status, options = {}) {
   let expires = null;
   /** @type {{ round: number, phase: string } | null} */
   let until = null;
-  if (timed) {
+  if (options.untilSceneEnd) {
+    expires = expiryAtSceneEnd();
+  } else if (timed) {
     if (!combat?.started) {
       ui.notifications.warn('SARGAS_CA.Conditions.NoCombat', { localize: true });
     } else {
@@ -97,7 +100,7 @@ export async function applyCondition(actor, status, options = {}) {
     img: statusConfig(status)?.img,
     statuses: [status],
     expires,
-    data: { ...(data ?? {}), rounds: options.rounds ?? null, untilEndOfNextTurn: !!options.untilEndOfNextTurn },
+    data: { ...(data ?? {}), rounds: options.rounds ?? null, untilEndOfNextTurn: !!options.untilEndOfNextTurn, untilSceneEnd: !!options.untilSceneEnd },
   });
 }
 

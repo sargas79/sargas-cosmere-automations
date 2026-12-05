@@ -88,7 +88,30 @@
         "sure-outcome": "Sure Outcome: spend focus to set the plot die",
         "cheap-shot": "Cheap Shot: Stunned on a hit",
         "double-down": "Double Down: a second Opportunist reroll",
-        "surefooted": "Surefooted: movement +10 feet"
+        "surefooted": "Surefooted: movement +10 feet",
+        "rousing-presence": "Rousing Presence: Determined for an ally through the scene",
+        "steadfast-challenge": "Steadfast Challenge: Disoriented and a disadvantage against you",
+        "calm-appeal": "Calm Appeal: pacify a challenged target, drain focus on a resist",
+        "peaceful-solution": "Peaceful Solution: notice when every enemy is pacified",
+        "practiced-oratory": "Practiced Oratory: focus for extra targets",
+        "well-dressed": "Well Dressed: advantage on the first social test of the scene",
+        "customary-garb": "Customary Garb: Physical and Spiritual defense +2 in fitting dress",
+        "composed": "Composed: maximum focus +tier",
+        "applied-motivation": "Applied Motivation: extra focus when you restore an ally's",
+        "galvanize": "Galvanize: an ally rolls their recovery die for focus",
+        "devoted-presence": "Devoted Presence: lift conditions after Rousing Presence",
+        "stalwart-presence": "Stalwart Presence: +2 to a defense after Rousing Presence",
+        "inspired-zeal": "Inspired Zeal: allies recover focus when an ally uses Determined",
+        "sage-counsel": "Sage Counsel: Rousing Presence after Aid",
+        "instill-confidence": "Instill Confidence: Rousing Presence may give Focused",
+        "lessons-in-patience": "Lessons in Patience: the target recovers 1 focus",
+        "rallying-shout": "Rallying Shout: Rousing Presence wakes an Unconscious ally",
+        "practical-demonstration": "Practical Demonstration: Rousing Presence after a hit or Gain Advantage",
+        "sound-advice": "Sound Advice: Rousing Presence on an ally's failed test",
+        "guiding-oration": "Guiding Oration: an ally's advantage against your Gain Advantage target"
+      },
+      "envoy": {
+        "guided-advantage": "Guiding Oration: the marked ally's advantage"
       }
     },
     "Relay": {
@@ -307,7 +330,8 @@
       "ResetActor": "Reset {items} per-scene use(s) on {name}."
     },
     "Dialogs": {
-      "Ok": "OK"
+      "Ok": "OK",
+      "UpTo": "up to {max}"
     },
     "PlotDie": {
       "Face": {
@@ -378,7 +402,132 @@
       },
       "Surefooted": {
         "EffectName": "Surefooted: movement +10 feet"
+      },
+      "RousingPresence": {
+        "Title": "Rousing Presence: {name}",
+        "Summary": "Make {targets} Determined through the end of the scene. Costs {cost} focus.",
+        "SummaryPick": "Choose the allies on Apply, then make them Determined through the end of the scene. Costs {cost} focus plus 1 per extra target.",
+        "Ignored": "Rousing Presence reaches only the targets Practiced Oratory pays for: {count} target(s) left out.",
+        "PickTitle": "Rousing Presence",
+        "PickLabel": "Allies to rouse",
+        "NoTarget": "No ally was chosen.",
+        "ChoiceTitle": "Rousing Presence",
+        "ChoiceLabel": "Condition to give",
+        "Determined": "Determined",
+        "Focused": "Focused",
+        "Cancelled": "Cancelled.",
+        "NoFocus": "Not enough focus: {cost} needed.",
+        "NotApplied": "Could not apply the condition to {name}."
+      },
+      "SteadfastChallenge": {
+        "Title": "Steadfast Challenge: {name} against {target}",
+        "Summary": "The challenge succeeded. Make {target} Disoriented through their next turn, with a disadvantage on attacks against you until then?",
+        "NeedsCombat": "{name} is not in a started combat, so Disoriented (through the next turn) was not applied.",
+        "RollLabel": "Steadfast Challenge"
+      },
+      "CalmAppeal": {
+        "Title": "Calm Appeal: {name} and {target}",
+        "Summary": "Pacify {target} until the end of the scene for {cost} focus?",
+        "NoFocus": "{name} needs 1 focus for Calm Appeal.",
+        "DrainTitle": "Calm Appeal: {target} resisted",
+        "DrainSummary": "{target} resisted the challenge and loses {ranks} focus (your Discipline ranks).",
+        "Drained": "{target} loses {lost} focus."
+      },
+      "PeacefulSolution": {
+        "Title": "Peaceful Solution: {name}",
+        "Summary": "Every non-minion enemy in this combat is pacified. If everyone else agrees to stand down, the combat can end as a conversation."
+      },
+      "PracticedOratory": {
+        "Title": "Practiced Oratory: {name}",
+        "Summary": "Pay {count} focus for the extra targets of this Steadfast Challenge?",
+        "Ignored": "Practiced Oratory pays for only so many extra targets: {count} target(s) are not covered.",
+        "NoFocus": "{name} needs {count} focus for the extra targets."
+      },
+      "WellDressed": {
+        "RollLabel": "Well Dressed"
+      },
+      "Composed": {
+        "EffectName": "Composed: maximum focus"
+      },
+      "CustomaryGarb": {
+        "EffectName": "Customary Garb: Physical and Spiritual defense"
+      },
+      "DevotedPresence": {
+        "Title": "Devoted Presence: {name}",
+        "Summary": "Lift Prone, Slowed, Stunned and Surprised from {targets} for {cost} focus?",
+        "NoFocus": "Not enough focus: {cost} needed."
+      },
+      "StalwartPresence": {
+        "Title": "Stalwart Presence: {name}",
+        "Summary": "Give {targets} +{bonus} to a defense through the next round for {cost} focus?",
+        "ChoiceTitle": "Stalwart Presence",
+        "ChoiceLabel": "Defense to raise",
+        "Defense": {
+          "phy": "Physical",
+          "cog": "Cognitive",
+          "spi": "Spiritual"
+        },
+        "EffectName": "Stalwart Presence: {defense} defense +{bonus}",
+        "NeedsCombat": "Stalwart Presence needs a started combat to count the rounds, so nothing was applied.",
+        "NoFocus": "Not enough focus: {cost} needed.",
+        "Cancelled": "Cancelled."
+      },
+      "Galvanize": {
+        "Title": "Galvanize: {name}",
+        "Summary": "Roll {target}'s recovery die and restore that much focus to them?",
+        "SummaryPick": "Choose an ally on Apply, roll their recovery die and restore that much focus to them.",
+        "PickTitle": "Galvanize",
+        "PickLabel": "Ally to galvanize",
+        "NoTarget": "No ally was chosen.",
+        "NoDie": "{name} has no recovery die.",
+        "Flavor": "Galvanize: {name}'s recovery die (by {envoy})",
+        "Result": "{name} recovers {gained} focus."
+      },
+      "InspiredZeal": {
+        "Title": "Inspired Zeal: {name}",
+        "Summary": "{ally} used Determined. Choose up to {max} other allies to recover 1 focus.",
+        "PickTitle": "Inspired Zeal",
+        "PickLabel": "Allies who recover 1 focus",
+        "NoOne": "No other allies to inspire."
+      },
+      "SageCounsel": {
+        "Title": "Sage Counsel: {name} aids {ally}"
+      },
+      "LessonsInPatience": {
+        "Title": "Lessons in Patience: {name}",
+        "Summary": "{targets} recover 1 focus."
+      },
+      "RallyingShout": {
+        "Title": "Rallying Shout: {name}",
+        "Summary": "Wake {targets}. At 0 health they also recover their recovery die plus {ranks} (your Leadership ranks).",
+        "Flavor": "Rallying Shout: {name}'s recovery die (by {envoy})"
+      },
+      "PracticalDemonstration": {
+        "Title": "Practical Demonstration: {name}"
+      },
+      "SoundAdvice": {
+        "Button": "Sound Advice for {name} ({cost} focus)",
+        "Title": "Sound Advice: {name} and {ally}"
+      },
+      "GuidingOration": {
+        "Title": "Guiding Oration: {name} against {target}",
+        "Summary": "Gain Advantage succeeded. Choose an ally within {range} feet of {target} who gets an advantage on their next test against {target}.",
+        "PickTitle": "Guiding Oration",
+        "PickLabel": "Ally to guide against {target}",
+        "NoOne": "No ally is within {range} feet of the target.",
+        "Cancelled": "Cancelled.",
+        "RollLabel": "Guiding Oration"
       }
+    },
+    "AllyTests": {
+      "Failed": "That action failed. See the console for details."
+    },
+    "Outfit": {
+      "Button": "Outfit",
+      "Title": "Outfit: {name}",
+      "Hint": "Presentable armor is detected on its own. Tick what the character wears when no armor says it.",
+      "Fashionable": "Wearing fashionable clothing",
+      "Appropriate": "Wearing clothing that suits their station"
     }
   }
 }

@@ -36,6 +36,7 @@ export const TALENT_DEFENSES = Object.freeze({
   'cheap-shot': 'cog',
   'close-the-case': 'cog',
   'get-em-talking': 'spi',
+  'steadfast-challenge': 'spi',
   'subtle-takedown': 'cog',
 });
 

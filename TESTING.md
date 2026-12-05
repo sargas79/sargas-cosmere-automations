@@ -652,3 +652,75 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** stealing an item with Cheap Shot, and reducing falling or terrain damage with Surefooted, are left to the table. The attack must come from an action whose `system.id` is `cheap-shot`; if no prompt appears, check the id of the action the talent grants.
 **Manual talents of this issue:** Fast Talker, Risky Behavior (raising the stakes is already in the roll dialog; its focus cost is paid by hand), Shadow Step, Trickster's Hand, Underworld Contacts (README).
 **Result:** [ ] pass  [ ] fail
+
+## #34 Envoy: Rousing Presence
+
+**Needs:** a player-owned character `envoy` with Rousing Presence (add it from the Handbook compendium) and at least 6 focus; an ally token `ally` (friendly disposition) and a second one `friend`, in a started combat. Optional for steps 3 and 4: Practiced Oratory and Persuasion 2 on `envoy`, Instill Confidence.
+**Steps:**
+1. **Use it.** Target `ally` and use *Rousing Presence*. A prompt card offers Determined for `ally` through the end of the scene. Apply: `ally` gets Determined (the effect name says it lasts to the scene end), the existing Determined button then shows on `ally`'s failed tests. Undo removes the condition.
+2. **Scene end.** End the scene (*End scene* button, or delete the combat): the Determined from this talent is gone. A Determined from another source is not touched.
+3. **No target.** Use it with nothing targeted: the card says so, and Apply asks which allies to pick (up to 1, or 1 + Persuasion ranks with Practiced Oratory).
+4. **Extra targets.** With Practiced Oratory, target `ally` and `friend` and use it: the card costs 1 focus. Apply: focus drops by 1 and both are Determined. Without Practiced Oratory only the first target counts and a notice says how many were left out.
+5. **Instill Confidence.** With the talent, Apply first asks Determined or Focused; Focused also lasts to the scene end.
+6. **Riders.** The module hook `sargas-cosmere-automations.rousingPresence` fires after Apply (`api.registry` features can use the hook key `rousingPresence`). In the console: `Hooks.on('sargas-cosmere-automations.rousingPresence', console.log)`, then Apply: it logs `{ actor, targets, condition, source }`.
+7. **Modes.** *Auto* applies without the card, *Off* does nothing.
+
+**Expect:** Determined (or Focused) on each chosen ally until the scene ends; focus is charged only for extra targets.
+**Known limits:** the action id is assumed to equal the talent id (`rousing-presence`); if no prompt appears, check the id of the action the talent grants and run the Handbook ID check. Choosing the ally is by targeting a token (or the picker); "can influence" is left to the table.
+**Result:** [ ] pass  [ ] fail
+
+## #35 Envoy: Diplomat specialty
+
+**Needs:** a player-owned character `envoy` with Rousing Presence, Steadfast Challenge, Calm Appeal, Peaceful Solution, Practiced Oratory, Well Dressed and Collected (add them from the Handbook compendium), Discipline 3 and Persuasion 2, at least 6 focus; an ally token `ally` (friendly) and two hostile NPCs `guard` (rival) and `captain` (boss), all in a started combat. Scene units must be feet.
+**Steps:**
+1. **Steadfast Challenge, hit.** Target `guard` and use *Steadfast Challenge* (the item spends 1 focus). The card's hit or miss uses Spiritual defense. On a hit a prompt offers Disoriented. Apply: `guard` is Disoriented through the end of its next turn and is marked. Have `guard` attack `envoy` in that window: the attack dialog is pre-set to disadvantage and the note says "Steadfast Challenge". After `guard`'s next turn ends, the condition and the disadvantage are gone. An attack by `guard` on `ally` is not affected. Undo on the card removes both. Out of combat the prompt applies nothing and says why.
+2. **Steadfast Challenge, several targets.** Target `guard`, `captain` and `ally`; use it. Practiced Oratory offers to charge 1 focus for each extra target (up to Persuasion ranks, 2 here); with a fourth target a notice says it is not covered.
+3. **Calm Appeal, pacify.** After step 1 is applied, a second prompt offers to pacify `guard` for 1 focus. Apply: focus drops by 1 and `game.modules.get('sargas-cosmere-automations').api.markers.targets(game.actors.getName('envoy'), 'pacified')` lists `guard`. Undo removes the marker and refunds the focus. With 0 focus the card fails and nothing is marked.
+4. **Calm Appeal, resisted.** On a *miss* of Steadfast Challenge a prompt offers to drain `guard`'s focus by 3 (Discipline ranks), never below 0.
+5. **Scene end.** End the scene: the pacified marker is gone.
+6. **Peaceful Solution.** Pacify `guard` and then `captain`: when the last non-minion enemy is pacified a chat notice appears for the owner and the GM. Nothing appears while one non-minion enemy is not pacified, and minions are not counted.
+7. **Well Dressed.** Open `envoy`'s sheet: a shirt button in the window header opens *Outfit*. Without Presentable armor and without the *fashionable clothing* box, a Persuasion test has no advantage. Tick the box (or equip armor whose Presentable trait is active): the first Deception, Leadership or Persuasion test of the scene is pre-set to advantage (note "Well Dressed"); the next one is not. Other skills never get it. A cancelled roll dialog does not use it up. End the scene: it is back. Unequipping the armor (or unticking the box) removes the advantage.
+8. **Collected.** Cognitive and Spiritual defense are +2 each (shared with the Agent path, no second effect when the Handbook item has one).
+9. **Modes.** Set Steadfast Challenge, Calm Appeal and Practiced Oratory to **Auto**: effects apply without the card. **Off**: nothing happens.
+
+**Expect:** each talent acts only on its own trigger; Disoriented is the module's timed condition.
+**Known limits:** a pacified character does not stop being pacified when attacked: clear the marker by hand (`api.markers.clear`). The disadvantage covers attacks against `envoy`, not other kinds of test. The action id is assumed to equal the talent id (`steadfast-challenge`): if no prompt appears, check the id of the action the talent grants.
+**Manual talents of this issue:** Withering Retort, High Society Contacts (README).
+**Result:** [ ] pass  [ ] fail
+
+## #36 Envoy: Faithful specialty
+
+**Needs:** a player-owned character `envoy` at level 6 (tier 2) with Rousing Presence, Composed, Customary Garb, Applied Motivation, Galvanize, Devoted Presence, Stalwart Presence, Inspired Zeal and Sage Counsel (add them from the Handbook compendium), Lore 3, Discipline 3, at least 6 focus; two allies `ally` and `friend` (player characters or friendly tokens, with some focus missing), all in a started combat. Give `ally` Prone and Slowed for step 4.
+**Steps:**
+1. **Composed.** Note `envoy`'s maximum and current focus, then add Composed: both rise by the tier (2). An effect "Composed: maximum focus" is on the character. At the next tier both rise again. If the Handbook item already ships a focus effect, no second one appears.
+2. **Customary Garb.** Open the sheet and press the shirt button in the window header (*Outfit*). Tick *clothing that suits their station*: Physical and Spiritual defense each rise by 2 (an effect "Customary Garb: Physical and Spiritual defense"); Cognitive does not. Untick it: the effect goes within a moment. Equipping armor whose Presentable trait is active does the same; unequipping it removes the effect. The *fashionable clothing* box does not count here (it is for Well Dressed).
+3. **Applied Motivation.** After a rider below restores focus to another character, that character recovers more by half of `envoy`'s Lore ranks, rounded up (Lore 3 gives +2). `envoy`'s own focus is never increased by it. Set the feature to **Off**: the bonus is gone.
+4. **Devoted Presence.** Target `ally` and use *Rousing Presence*, apply it. A second prompt offers to lift Prone, Slowed, Stunned and Surprised from `ally` for 1 focus per target that has any of them. Apply: those conditions go, other conditions stay, focus drops by 1. With nothing to lift, no prompt appears.
+5. **Stalwart Presence.** The same Rousing Presence also offers +2 to one defense for 1 focus per target. Apply: a dialog asks which defense, then `ally` gets an effect "Stalwart Presence: ... defense +2". It is removed when the next round ends (advance the combat two round changes after applying: it should be gone as the second new round begins). Undo removes it and refunds the focus. Out of combat nothing is applied and a notice says why.
+6. **Galvanize.** Target `ally` and use *Galvanize*. A prompt offers to roll `ally`'s recovery die for focus. Apply: the die is rolled in chat and `ally` gains that much focus (plus Applied Motivation), never above their maximum, and a notice says how much. With nothing targeted, Apply asks which ally.
+7. **Inspired Zeal.** Give `ally` Determined and let them fail a test, then press *Add Opportunity (Determined)* on the card. `envoy`'s player gets a prompt (once per card): Apply opens a picker for up to 3 other allies (not `ally`); each ticked ally recovers 1 focus (plus Applied Motivation).
+8. **Sage Counsel.** Target `ally` and use *Aid* as `envoy`: a prompt offers Rousing Presence on `ally` for 1 focus. Apply: `ally` becomes Determined and focus drops by 1; Devoted and Stalwart then offer their riders as in steps 4 and 5. Another action, or an Aid with no other ally targeted, offers nothing.
+9. **Modes.** Set Devoted Presence and Stalwart Presence to **Auto** (they apply without the card, but Stalwart still asks which defense), **Off** for each: nothing happens.
+
+**Expect:** focus is only ever charged for riders that were applied, and recovery never overfills.
+**Known limits:** Stalwart Presence is charged 1 focus per target of the Rousing Presence (the talent speaks of one target). "Allies you can influence" and "can sense" are left to the table: the pickers list the scene's allies. The bonus from Customary Garb follows the outfit toggle, which the module cannot check against what the sheet shows. Aid is matched by the action id `aid`.
+**Shared talents:** Composed and Customary Garb are done here for every path that offers them; Collected and High Society Contacts were done with the Agent path.
+**Result:** [ ] pass  [ ] fail
+
+## #37 Envoy: Mentor specialty
+
+**Needs:** a player-owned character `envoy` with Rousing Presence, Instill Confidence, Lessons in Patience, Rallying Shout, Practical Demonstration, Sound Advice, Guiding Oration and Mighty (add them from the Handbook compendium), Leadership 3, at least 6 focus; allies `ally` and `friend` (friendly tokens, `friend` more than 10 feet from the enemy, `ally` within 10 feet) and a hostile NPC `guard`, in a started combat. Scene units must be feet.
+**Steps:**
+1. **Instill Confidence.** Target `ally`, use *Rousing Presence* and Apply: a dialog asks Determined or Focused. Choosing Focused makes `ally` Focused through the end of the scene. Without the talent no question is asked.
+2. **Lessons in Patience.** After a Rousing Presence is applied, `ally` recovers 1 focus (a short card, applied automatically; Applied Motivation adds to it when the Envoy has it). With the feature on **Prompt** a card asks first.
+3. **Rallying Shout.** Make `ally` Unconscious at 0 health, target them and use Rousing Presence: after Apply a second prompt offers to wake them. Apply: Unconscious is gone, their recovery die is rolled in chat and they heal that plus 3 (Leadership ranks). An Unconscious ally with health left is only woken. A conscious target offers nothing.
+4. **Practical Demonstration.** Hit `guard` with an attack, or succeed on a Gain Advantage test against `guard` (target it): a prompt offers a Rousing Presence with no action cost and no focus. Apply: a picker asks which ally, then the Rousing Presence applies as in the Rousing Presence section. A miss offers nothing; each card is offered once. Gain Advantage must have a target for the module to see its result.
+5. **Sound Advice.** As `envoy`'s player, with `envoy` selected or set as your character, have `ally` roll a skill test: a **Sound Advice for Ally (1 focus)** button appears on the card for `envoy` only (no button on `envoy`'s own tests, none with 0 focus, none on a test against targets that clearly succeeded). Press it: a prompt offers Rousing Presence on `ally` for 1 focus; Apply charges the focus and applies it. The button works once per card.
+6. **Guiding Oration.** Succeed on a Gain Advantage test against `guard`: a prompt offers to guide an ally. Apply: a dialog lists the allies within 10 feet of `guard` (not `friend`, not `envoy`); pick `ally`. `ally`'s next test with `guard` targeted is pre-set to advantage (note "Guiding Oration") and the marker is spent by that test (a second test has no advantage). If `ally` does not roll before the end of their next turn, the marker is gone. Undo on the card removes it.
+7. **Mighty.** Shared with the Agent path (see #31): hit with a weapon attack and the Mighty prompt appears for `envoy` too.
+8. **Modes.** Set Guiding Oration, Practical Demonstration and Sound Advice to **Auto**: the offers apply without a card (the pickers still ask). **Off**: nothing happens. The always-on entry *Guiding Oration: the marked ally's advantage* can be switched off on its own.
+
+**Expect:** each trigger fires once per card; focus is only charged for what was applied.
+**Known limits:** "can influence" and distance for Sound Advice are left to the table (any ally of the roller with a button); Guiding Oration measures 10 feet between tokens on the scene; Gain Advantage results are seen only when the roll has a target. The marker is spent by the next test with `guard` targeted, whichever skill it uses. Foresight is manual.
+**Manual talents of this issue:** Foresight (README). Mighty was done with the Agent path.
+**Result:** [ ] pass  [ ] fail

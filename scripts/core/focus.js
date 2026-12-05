@@ -4,7 +4,7 @@
  * any actor). The arithmetic is in rules/focus.js.
  */
 import { PATHS } from '../rules/paths.js';
-import { afterLosing, afterSpending } from '../rules/focus.js';
+import { afterGaining, afterLosing, afterSpending } from '../rules/focus.js';
 import { run as relayRun } from './relay.js';
 
 /** The actor's current focus. @param {any} actor */
@@ -41,4 +41,51 @@ export async function refundFocus(actor, amount) {
   const max = Number(actor?.system?.resources?.foc?.max?.value ?? Infinity);
   const next = Math.min(max, currentFocus(actor) + amount);
   await relayRun('updateActor', { actorUuid: actor.uuid, changes: { [PATHS.resourceValue('foc')]: next } });
+}
+
+/**
+ * Providers that add focus when one character makes another recover focus (Applied Motivation). Each is called with
+ * `{ source, target, amount }` and returns extra focus (0 for none).
+ * @type {Array<(info: { source: any, target: any, amount: number }) => number>}
+ */
+const bonusProviders = [];
+
+/** @param {(info: { source: any, target: any, amount: number }) => number} provider */
+export function registerFocusBonus(provider) {
+  bonusProviders.push(provider);
+}
+
+/**
+ * Extra focus the providers add for this recovery. Nothing for a character's own recovery.
+ * @param {any} source @param {any} target @param {number} amount
+ */
+export function focusBonusFor(source, target, amount) {
+  if (!source?.uuid || !target?.uuid || source.uuid === target.uuid || !(amount > 0)) return 0;
+  let bonus = 0;
+  for (const provider of bonusProviders) {
+    try {
+      const extra = Number(provider({ source, target, amount }));
+      if (Number.isFinite(extra) && extra > 0) bonus += Math.trunc(extra);
+    } catch {
+      // a failing provider adds nothing
+    }
+  }
+  return bonus;
+}
+
+/**
+ * Makes a character recover focus because of another one (a talent of `source`), up to the target's maximum. The
+ * providers registered with `registerFocusBonus` may add to it.
+ * @param {any} target
+ * @param {number} amount
+ * @param {{ source?: any }} [options]
+ * @returns {Promise<{ gained: number, bonus: number }>} What the target actually gained.
+ */
+export async function giveFocus(target, amount, { source = null } = {}) {
+  const bonus = focusBonusFor(source, target, amount);
+  const max = target?.system?.resources?.foc?.max?.value ?? target?.system?.resources?.foc?.max;
+  const { next, gained } = afterGaining(currentFocus(target), max, amount + bonus);
+  if (gained === 0) return { gained: 0, bonus };
+  const result = await relayRun('updateActor', { actorUuid: target.uuid, changes: { [PATHS.resourceValue('foc')]: next } });
+  return { gained: result.ok ? gained : 0, bonus };
 }
