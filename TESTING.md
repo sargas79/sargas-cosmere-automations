@@ -818,3 +818,21 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Expect:** the die size is d4, plus one step for each of Demonstrative, Confident and Shrewd Command the Leader has switched on (see #45 to #47).
 **Known limits:** the die is added to the d20 roll after the test was rolled (the module cannot add it before). "Can influence" is read as an ally on the scene; the reach is measured between tokens (center to center).
 **Result:** [ ] pass  [ ] fail
+
+## #45 Leader: Champion specialty
+
+**Needs:** a player-owned character `leader` at level 6 (tier 2) with Decisive Command, Combat Coordination, Demonstrative Command, Hardy, Mighty, Resilient Hero, Resolute Stand and Valiant Intervention (add them from the Handbook compendium), Athletics 3 and Leadership 2, 4 focus and a weapon; a friendly `ally`, a hostile `guard` and a second hostile `thug`, all with tokens on a scene whose units are feet, in a started combat.
+**Steps:**
+1. **Combat Coordination.** Make a Strike with `leader` against `guard`. On a hit a prompt offers Decisive Command for 1 focus (a miss offers it for no focus, a graze nothing). Apply: a picker lists allies within 20 feet; choose `ally`. Focus drops by 1 after a hit and `ally` holds a command die (see #44). The offer comes once per card. Undo gives the focus back and takes the die. With no focus nothing is offered after a hit.
+2. **Demonstrative Command.** The die `leader` gives is now a d6. On `leader`'s own Athletics, Agility or Leadership test card a button *Add your command die (d6, 1 focus)* appears (not on other skills): press it, focus drops by 1, a d6 is added to the d20 roll with a note. It works once per card.
+3. **Resilient Hero, Prompt (default).** Take `leader` to 0 health with one damage application: a prompt appears. Apply: health becomes 3 (the Athletics modifier), Unconscious is removed if it was applied. A second time in the scene the prompt is not offered (and Apply refuses). Undo sets health back to 0 and gives the use back.
+4. **Resilient Hero, Auto.** Set it to **Auto**. Apply damage that would take `leader` to 0 (for example 9 damage at 6 health): health ends at 3 and a chat note says so, with no Unconscious prompt. Damage that does not reach 0 changes nothing. Once per scene (end the scene to reset).
+5. **Valiant Intervention.** Target `guard` and use *Valiant Intervention* (the test is Athletics against Spiritual defense). On a hit a prompt offers a marker. Apply: `guard` has disadvantage on tests that target `leader`'s allies (roll `guard`'s attack at `ally`: the dialog is pre-set to disadvantage, note "Valiant Intervention"). Tests against `leader` or nobody are unaffected. At the end of `guard`'s next turn the marker is gone. A miss offers nothing. Undo clears it.
+6. **Resolute Stand.** Target `guard` and `thug` together and use *Valiant Intervention*: a card charges 1 focus for the extra target (up to 2, the Leadership ranks). After a hit a second card posts a chat note that the target makes no Reactive Strikes against `leader`'s allies.
+7. **Hardy, Mighty.** Shared with the Agent path (see #29 and #31): maximum health rises by 6 at level 6; hitting with a weapon attack offers the Mighty damage.
+8. **Modes.** Combat Coordination, Valiant Intervention and Resolute Stand default to **Prompt**, Resilient Hero to **Prompt** (Auto changes the damage in place). **Off**: nothing happens. The always-on entry *Valiant Intervention: the marked enemy's disadvantage* can be switched off alone.
+
+**Expect:** each trigger fires once per card; focus is only charged for what was applied.
+**Known limits:** a target's choice to resist the influence of Valiant Intervention (which gives the Leader an advantage) is not an event the module sees; claim that advantage by hand. The Athletics test of Valiant Intervention is matched by its action id (`valiant-intervention`) and uses Spiritual defense through the module's talent list. The 10 feet of movement is the player's. Resilient Hero has no way to be a reaction here: in Prompt mode the damage lands first and the card puts health back. In Auto mode, damage that reaches 0 in two instances applied separately is judged one at a time.
+**Manual talents of this issue:** Imposing Posture (README). Hardy and Mighty were done with the Agent path.
+**Result:** [ ] pass  [ ] fail

@@ -125,7 +125,12 @@
         "feral-connection": "Feral Connection: stronger companion, Survival on its tests",
         "hunters-edge": "Hunter's Edge: the companion has advantage against your quarry",
         "pack-hunting": "Pack Hunting: Survival ranks on an ally's attack against your quarry",
-        "decisive-command": "Decisive Command: give an ally a command die"
+        "decisive-command": "Decisive Command: give an ally a command die",
+        "combat-coordination": "Combat Coordination: Decisive Command after a Strike",
+        "demonstrative-command": "Demonstrative Command: a larger command die, your own die on physical and leadership tests",
+        "resilient-hero": "Resilient Hero: land on your Athletics modifier instead of 0 health",
+        "valiant-intervention": "Valiant Intervention: the target tests at a disadvantage against your allies",
+        "resolute-stand": "Resolute Stand: extra Valiant Intervention targets, no Reactive Strikes"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -133,6 +138,9 @@
       "hunter": {
         "companion-track": "Animal Bond: the companion's Track sets your quarry",
         "bond-ally": "Protective Bond: the guarded ally's defense bonus"
+      },
+      "leader": {
+        "valiant-disadvantage": "Valiant Intervention: the marked enemy's disadvantage"
       }
     },
     "Relay": {
@@ -663,6 +671,30 @@
         "NoTarget": "No ally was chosen.",
         "NoFocus": "Not enough focus ({cost}) for Decisive Command.",
         "NotGiven": "Could not give {name} a command die."
+      },
+      "CombatCoordination": {
+        "Title": "Combat Coordination: {name}"
+      },
+      "ResilientHero": {
+        "Title": "Resilient Hero: {name}",
+        "Summary": "Set health to {health} (the Athletics modifier) and lift Unconscious. Once per scene.",
+        "Note": "{name} digs deep and stays up at {health} health.",
+        "NoModifier": "{name} has no Athletics modifier to land on.",
+        "Used": "{name} already used Resilient Hero this scene."
+      },
+      "ValiantIntervention": {
+        "Title": "Valiant Intervention: {name} against {target}",
+        "Summary": "{target} tests at a disadvantage against the allies through the end of its next turn.",
+        "RollLabel": "Valiant Intervention"
+      },
+      "ResoluteStand": {
+        "Title": "Resolute Stand: {name}",
+        "Summary": "Pay {count} focus for extra Valiant Intervention targets.",
+        "Ignored": "{count} extra target(s) skipped: beyond your Leadership ranks.",
+        "NoFocus": "{name} needs {count} focus for the extra targets.",
+        "NoteTitle": "Resolute Stand: {name} and {target}",
+        "NoteSummary": "Post a note that {target} makes no Reactive Strikes against the allies until the end of its next turn.",
+        "Note": "{target} makes no Reactive Strikes against {name}'s allies through the end of its next turn."
       }
     },
     "AllyTests": {

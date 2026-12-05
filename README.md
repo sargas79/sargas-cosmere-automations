@@ -58,6 +58,10 @@ handle them.
 - Deadly Trap (Tracker): placing and triggering traps is run by the GM at the table.
 - Experienced Trapper (Tracker): foraging and tool-making upgrades, and the trap upgrades that follow Deadly Trap.
 
+**Leader**
+
+- Imposing Posture (Champion): resisting influence is not an event the module can see, so the Disoriented rider is applied by hand.
+
 ## Requirements
 
 - Foundry VTT v13 (13.346 or newer)
