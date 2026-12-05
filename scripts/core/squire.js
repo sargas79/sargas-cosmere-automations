@@ -61,11 +61,12 @@ export const squireSurges = (squire) => getSquireLink(squire)?.surges ?? [];
 /**
  * How many squires a Radiant has against what their Ideal allows.
  * @param {any} radiant
+ * @param {{ minIdeal?: number }} [options] `minIdeal`: an Ideal the Radiant is known to have spoken even when no goal item says so (Take Squire needs the Third).
  * @returns {{ count: number, max: number, full: boolean, over: boolean }}
  */
-export function squireSpace(radiant) {
+export function squireSpace(radiant, { minIdeal = 0 } = {}) {
   const count = squiresOf(radiant).length;
-  return { count, ...roomFor({ count, ideal: spokenIdeal(radiant) }) };
+  return { count, ...roomFor({ count, ideal: Math.max(spokenIdeal(radiant), minIdeal) }) };
 }
 
 /**

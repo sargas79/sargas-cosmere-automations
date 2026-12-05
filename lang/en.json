@@ -162,7 +162,11 @@
         "defensive-position": "Defensive Position: attacks against you while Bracing have two disadvantages",
         "formation-drills": "Formation Drills: Bracing allies within 10 feet get Defensive Position",
         "devastating-blow": "Devastating Blow: extra damage dice on a hit",
-        "wary": "Wary: no Surprised while you have focus, smaller involuntary focus loss"
+        "wary": "Wary: no Surprised while you have focus, smaller involuntary focus loss",
+        "invested": "Invested: maximum Investiture rises with tier",
+        "deepened-bond": "Deepened Bond: spren bond range of 100 feet",
+        "take-squire": "Take Squire: link a squire and the surges shared",
+        "wound-regeneration": "Wound Regeneration: pay Investiture to heal an injury after Regenerate"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -891,6 +895,35 @@
       },
       "Wary": {
         "Note": "{name} was on guard: no Surprised while there is focus left."
+      },
+      "Invested": {
+        "EffectName": "Invested: Investiture"
+      },
+      "TakeSquire": {
+        "Title": "{name} takes a squire",
+        "Summary": "Link the targeted character as a squire and pick the surges to share ({count} of {max} squires so far).",
+        "NeedTarget": "Target the character to take as a squire first.",
+        "PickTitle": "Take a squire",
+        "PickLabel": "Which target becomes the squire?",
+        "Full": "{name} already has {max} squire(s), the most the Ideals spoken allow. One has to be dismissed first.",
+        "DismissTitle": "Dismiss a squire",
+        "DismissLabel": "Squire to dismiss",
+        "SurgesTitle": "Surges for {name}",
+        "SurgesLabel": "Surges to share",
+        "Cancelled": "No squire was taken.",
+        "CannotLink": "{name} cannot be linked as a squire (a character with their own spren cannot).",
+        "Done": "{squire} is now a squire ({count} surge(s) shared)."
+      },
+      "WoundRegeneration": {
+        "Title": "{name}: Wound Regeneration",
+        "Summary": "Spend {temporary} Investiture to heal a temporary injury, or {permanent} for a permanent one.",
+        "PickTitle": "Wound Regeneration",
+        "PickLabel": "Injury to heal",
+        "Option": "{name} ({cost} Investiture)",
+        "Nothing": "No injury can be healed with the Investiture left.",
+        "Cancelled": "No injury was chosen.",
+        "NoInvestiture": "{name} cannot pay {cost} Investiture.",
+        "Failed": "The injury could not be removed. See the console for details."
       }
     },
     "AllyTests": {
