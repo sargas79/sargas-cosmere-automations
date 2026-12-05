@@ -90,6 +90,7 @@ handle them.
 **Radiant**
 
 - Deepened Bond (all orders): the 100-foot range is automated; the one-focus discount on giving the spren a task is paid by hand.
+- Third Ideal and Fourth Ideal (Dustbringer): the Shardblade and Shardplate rewards are handled at the table.
 
 ## Requirements
 

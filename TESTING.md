@@ -1005,3 +1005,18 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the goal items are matched by the pattern `speak-the-<first..fourth>-ideal` with an optional `-<order>` suffix (real ids end in the order, e.g. `-windrunner`). Paying to maintain Enhance at the end of each turn is not tracked here (sargas-cosmere-infusion asks for it, and treats it as free after the Second Ideal). Only the Enhance cost in the consume dialog is lowered, not a use that skips the dialog.
 **Manual talents of this issue:** none.
 **Result:** [ ] pass  [ ] fail
+
+## #61 Dustbringer: Searing Dust Storm and the Ideals
+
+**Needs:** a player-owned Dustbringer `dust`, tier 2, Investiture 5 of 6, Discipline 3 ranks, with First to Fourth Ideal (Dustbringer) and Searing Dust Storm (Handbook compendium) and the goals *Speak the First Ideal* to *Fourth*; a hostile NPC `foe` and a friendly NPC `buddy`, all with tokens on a feet scene, in a started combat. Also a character `ally` who can attack `foe`.
+**Steps:**
+1. **Ideals (verify, from #59).** Complete *Speak the First Ideal* (Dustbringer): a prompt offers Empowered until the scene ends. Same for the Second to Fourth. Enhance is free after the Second Ideal while Investiture remains.
+2. **Raise the cloud.** Use the *Searing Dust Storm* talent: a prompt appears. Apply, answer 2: Investiture drops to 3 and `dust` gets a duration mark (the flag `markers.dust-storm` on the actor shows an expiry two rounds ahead). Undo gives the Investiture back and clears the mark. Answering nothing spends nothing. At 0 Investiture an error note appears on the card.
+3. **Enemy takes damage.** With the cloud up, have `ally` hit `foe`: a prompt titled for `foe` asks whether it stands in the cloud; Apply adds 3 (Discipline ranks) to the damage card (a rider note appears). A second hit on `foe` in the same round raises no prompt; next round it does again. Hits on `buddy` (an ally of `dust`) and graze results raise nothing. Undo of the prompt gives the round's use back.
+4. **Cloud over.** Two rounds later (or at scene end) the mark is gone and no prompt appears.
+5. **Modes.** Searing Dust Storm and *Searing Dust Storm: extra damage to enemies in the cloud* default to **Prompt**. **Off**: nothing happens.
+
+**Expect:** the prompts appear once per card; Investiture is only spent when Apply is pressed.
+**Known limits:** sargas-cosmere-infusion does not track this cloud, so the module keeps its own mark. Where the cloud lies is not measured: the prompt asks the table, and any Dustbringer's cloud counts against anyone who is not their ally. Only hits are offered the bonus (a rider is never added to a graze). The first damage of the round is counted per target, not per cloud. The module matches the talent by its id; the Handbook ID check confirms it.
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README).
+**Result:** [ ] pass  [ ] fail
