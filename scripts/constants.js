@@ -95,6 +95,11 @@ export const SYSTEM_HOOKS = Object.freeze({
   chatMessageInteract: `${SYSTEM_ID}.chatMessageInteract`,
   /** `(item)`: a goal item reached its last level. */
   completeGoal: `${SYSTEM_ID}.completeGoal`,
+  /** `(roll, source, config)`: a damage or healing roll is built (`preDamageRoll`) or evaluated (`damageRoll`); `source` is the item. */
+  preDamageRoll: `${SYSTEM_ID}.preDamageRoll`,
+  damageRoll: `${SYSTEM_ID}.damageRoll`,
+  /** `(roll, actor)`: the d20 roll that decides an injury is built, before it is rolled. */
+  preInjuryTypeRoll: `${SYSTEM_ID}.preInjuryTypeRoll`,
 });
 
 /** Modules this one cooperates with. */
