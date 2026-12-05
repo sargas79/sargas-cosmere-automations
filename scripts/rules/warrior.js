@@ -182,3 +182,20 @@ export const pushDistance = (strength) => 5 + 5 * Math.max(0, Math.trunc(Number(
 
 /** The dice of fall damage for a push into a large object: 1d6 per 10 feet. @param {number} feet */
 export const pushFallDice = (feet) => Math.floor(Math.max(0, feet) / 10);
+
+/* --- Soldier --- */
+
+/** Defensive Position: the disadvantages attacks against a Bracing character get. */
+export const DEFENSIVE_POSITION_DISADVANTAGES = 2;
+
+/** Formation Drills: how close the ally must be, in feet. */
+export const FORMATION_RANGE = 10;
+
+/**
+ * The extra dice Devastating Blow adds: 2d8, then one more die per tier from tier 3 (never past tier 5).
+ * @param {number} tier
+ */
+export function devastatingBlowDice(tier) {
+  const t = Math.min(5, Math.max(1, Math.trunc(Number(tier)) || 1));
+  return `${2 + Math.max(0, t - 2)}d8`;
+}

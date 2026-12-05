@@ -26,6 +26,17 @@ export const afterSpending = (current, cost) => (canAfford(current, cost) ? curr
 export const afterLosing = (current, amount) => Math.max(0, Math.trunc(current) - Math.max(0, Math.trunc(amount)));
 
 /**
+ * The focus actually lost after a reduction (Wary): the amount less the reduction, but at least 1 when anything is lost.
+ * @param {number} amount
+ * @param {number} reduction
+ */
+export function reducedLoss(amount, reduction) {
+  const n = Math.max(0, Math.trunc(amount) || 0);
+  if (n === 0) return 0;
+  return Math.max(1, n - Math.max(0, Math.trunc(reduction) || 0));
+}
+
+/**
  * Focus after gaining some, never above the maximum.
  * @param {number} current
  * @param {number | null | undefined} max The maximum; a missing one means no cap.

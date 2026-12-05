@@ -158,7 +158,11 @@
         "signature-weapon": "Signature Weapon: wider Opportunity range with your chosen weapon type",
         "wits-end": "Wit's End: extra dice, damage skips deflect, no graze",
         "meteoric-leap": "Meteoric Leap: doubled damage dice, Prone on smaller targets, advantage in Shardplate",
-        "shattering-blow": "Shattering Blow: focus to take a charge off the target's armor"
+        "shattering-blow": "Shattering Blow: focus to take a charge off the target's armor",
+        "defensive-position": "Defensive Position: attacks against you while Bracing have two disadvantages",
+        "formation-drills": "Formation Drills: Bracing allies within 10 feet get Defensive Position",
+        "devastating-blow": "Devastating Blow: extra damage dice on a hit",
+        "wary": "Wary: no Surprised while you have focus, smaller involuntary focus loss"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -873,6 +877,20 @@
         "NoFocus": "{name} cannot pay {cost} focus.",
         "NoteCharge": "{target}'s armor lost a charge. If {target} lost health, it is pushed {feet} feet; hitting a large object costs {dice}d6 impact damage.",
         "NoteNoCharge": "{target}'s armor has no charge to lose. If {target} lost health, it is pushed {feet} feet; hitting a large object costs {dice}d6 impact damage."
+      },
+      "DefensivePosition": {
+        "RollLabel": "Defensive Position"
+      },
+      "FormationDrills": {
+        "RollLabel": "Formation Drills"
+      },
+      "DevastatingBlow": {
+        "Label": "Devastating Blow",
+        "Title": "Devastating Blow: {name}",
+        "Summary": "Add {dice} to the damage."
+      },
+      "Wary": {
+        "Note": "{name} was on guard: no Surprised while there is focus left."
       }
     },
     "AllyTests": {

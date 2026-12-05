@@ -4,7 +4,7 @@
  * any actor). The arithmetic is in rules/focus.js.
  */
 import { PATHS } from '../rules/paths.js';
-import { afterGaining, afterLosing, afterSpending } from '../rules/focus.js';
+import { afterGaining, afterLosing, afterSpending, reducedLoss } from '../rules/focus.js';
 import { run as relayRun } from './relay.js';
 
 /** The actor's current focus. @param {any} actor */
@@ -23,14 +23,44 @@ export async function spendFocus(actor, cost) {
 }
 
 /**
- * Loses focus as a penalty: as much as the actor has, down to 0.
+ * Providers that soften an involuntary focus loss (Wary). Each is called with the actor and returns how much to take off
+ * (0 for none).
+ * @type {Array<(actor: any) => number>}
+ */
+const lossReducers = [];
+
+/** @param {(actor: any) => number} provider */
+export function registerFocusLossReducer(provider) {
+  lossReducers.push(provider);
+}
+
+/**
+ * How much the providers take off a focus loss of this actor.
+ * @param {any} actor
+ */
+export function focusLossReduction(actor) {
+  let total = 0;
+  for (const provider of lossReducers) {
+    try {
+      const value = Number(provider(actor));
+      if (Number.isFinite(value) && value > 0) total += Math.trunc(value);
+    } catch {
+      // a failing provider reduces nothing
+    }
+  }
+  return total;
+}
+
+/**
+ * Loses focus as a penalty: as much as the actor has, down to 0. Providers registered with `registerFocusLossReducer` soften
+ * the loss (never below 1).
  * @param {any} actor
  * @param {number} amount
  * @returns {Promise<number>} How much was actually lost.
  */
 export async function loseFocus(actor, amount) {
   const before = currentFocus(actor);
-  const next = afterLosing(before, amount);
+  const next = afterLosing(before, reducedLoss(amount, focusLossReduction(actor)));
   if (next === before) return 0;
   const result = await relayRun('updateActor', { actorUuid: actor.uuid, changes: { [PATHS.resourceValue('foc')]: next } });
   return result.ok ? before - next : 0;
