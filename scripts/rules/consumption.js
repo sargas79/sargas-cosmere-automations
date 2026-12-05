@@ -21,7 +21,8 @@ export function adjustCost(value, delta, floor = 0) {
 }
 
 /**
- * @typedef {{ resource: string, delta: number, label?: string, floor?: number }} CostMod
+ * @typedef {{ resource: string, delta: number, label?: string, floor?: number, set?: number }} CostMod
+ * `set` makes the cost exactly that amount (a fixed cost) instead of moving it by `delta`.
  */
 
 /**
@@ -36,6 +37,14 @@ export function applyCostMods(entries, mods) {
   for (const entry of entries) {
     if (entry.type !== 'resource') continue;
     for (const mod of mods) {
+      if (mod.resource === entry.resource && Number.isFinite(mod.set)) {
+        const set = Math.max(0, Math.trunc(/** @type {number} */ (mod.set)));
+        if (entry.value.min !== set || entry.value.max !== set) changed = true;
+        entry.value.min = set;
+        entry.value.max = set;
+        entry.value.actual = set;
+        continue;
+      }
       if (mod.resource !== entry.resource || !Number.isFinite(mod.delta) || mod.delta === 0) continue;
       if (entry.value.min <= 0 && entry.value.max <= 0) continue;
       const next = adjustCost(entry.value, mod.delta, mod.floor ?? 0);
