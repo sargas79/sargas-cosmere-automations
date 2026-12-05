@@ -1005,3 +1005,48 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the goal items are matched by the pattern `speak-the-<first..fourth>-ideal` with an optional `-<order>` suffix (real ids end in the order, e.g. `-windrunner`). Paying to maintain Enhance at the end of each turn is not tracked here (sargas-cosmere-infusion asks for it, and treats it as free after the Second Ideal). Only the Enhance cost in the consume dialog is lowered, not a use that skips the dialog.
 **Manual talents of this issue:** none.
 **Result:** [ ] pass  [ ] fail
+
+## #61 Dustbringer: Searing Dust Storm and the Ideals
+
+**Needs:** a player-owned Dustbringer `dust`, tier 2, Investiture 5 of 6, Discipline 3 ranks, with First to Fourth Ideal (Dustbringer) and Searing Dust Storm (Handbook compendium) and the goals *Speak the First Ideal* to *Fourth*; a hostile NPC `foe` and a friendly NPC `buddy`, all with tokens on a feet scene, in a started combat. Also a character `ally` who can attack `foe`.
+**Steps:**
+1. **Ideals (verify, from #59).** Complete *Speak the First Ideal* (Dustbringer): a prompt offers Empowered until the scene ends. Same for the Second to Fourth. Enhance is free after the Second Ideal while Investiture remains.
+2. **Raise the cloud.** Use the *Searing Dust Storm* talent: a prompt appears. Apply, answer 2: Investiture drops to 3 and `dust` gets a duration mark (the flag `markers.dust-storm` on the actor shows an expiry two rounds ahead). Undo gives the Investiture back and clears the mark. Answering nothing spends nothing. At 0 Investiture an error note appears on the card.
+3. **Enemy takes damage.** With the cloud up, have `ally` hit `foe`: a prompt titled for `foe` asks whether it stands in the cloud; Apply adds 3 (Discipline ranks) to the damage card (a rider note appears). A second hit on `foe` in the same round raises no prompt; next round it does again. Hits on `buddy` (an ally of `dust`) and graze results raise nothing. Undo of the prompt gives the round's use back.
+4. **Cloud over.** Two rounds later (or at scene end) the mark is gone and no prompt appears.
+5. **Modes.** Searing Dust Storm and *Searing Dust Storm: extra damage to enemies in the cloud* default to **Prompt**. **Off**: nothing happens.
+
+**Expect:** the prompts appear once per card; Investiture is only spent when Apply is pressed.
+**Known limits:** sargas-cosmere-infusion does not track this cloud, so the module keeps its own mark. Where the cloud lies is not measured: the prompt asks the table, and any Dustbringer's cloud counts against anyone who is not their ally. Only hits are offered the bonus (a rider is never added to a graze). The first damage of the round is counted per target, not per cloud. The module matches the talent by its id; the Handbook ID check confirms it.
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README).
+**Result:** [ ] pass  [ ] fail
+
+## #62 Dustbringer: Abrasion talents
+
+**Needs:** a player-owned `skater` with the Abrasion power (3 ranks is fine, the die is 1d8) and the Slick Combatant and Slippery Target talents (Handbook compendium), a melee weapon, tokens for `skater` and a hostile `foe` in a started combat. Without sargas-cosmere-infusion: tick Abrasion in the wand button of `skater`'s sheet header; with it, infuse `skater` with Abrasion through that module.
+**Steps:**
+1. **Slick Combatant.** Hit `foe` with the melee weapon: a prompt offers one extra die (d4 at 1 rank, d6 at 2, d8 at 3, d10 at 4, d12 at 5). Apply: the damage card total rises and a rider note appears. Hit again the same round: no prompt. The next round it comes back. Undo gives the use back. A ranged attack, a miss, or a skater who is not infused with Abrasion raises nothing.
+2. **Slippery Target.** Have `foe` make a *Reactive Strike* against `skater`: the roll dialog lists *Slippery Target* with a disadvantage. A normal Strike shows nothing. Untick the Abrasion infusion: no disadvantage.
+3. **No grazes.** Apply a card against `skater` with the graze switch on: a warning appears and a note is added to the card saying the character cannot be grazed. Nothing else is changed; the table applies no damage for a graze.
+4. **Modes.** Slick Combatant defaults to **Prompt**, Slippery Target to **Auto**. **Off**: nothing happens.
+
+**Expect:** the Abrasion base action and every infusion talent need nothing from this module.
+**Known limits:** the module cannot know whether the attack came in the middle of a Move, so the prompt asks. The Prone risk from a complication stays with the GM. The graze rule is only flagged, not enforced. The Reactive Strike is recognised by the action id `reactive_strike`.
+**Manual talents of this issue:** Reverse Abrasion; Distant Surgebinding, Frictionless Motion, Graceful Skating, Smooth Operator and Stormlight Reclamation belong to sargas-cosmere-infusion (README).
+**Result:** [ ] pass  [ ] fail
+
+## #63 Dustbringer: Division talents
+
+**Needs:** a player-owned `burner` with the Division power (Division skill 2 or more), Bodily Decay, Devastating Division, Eroding Escape and Igniting Division (Handbook compendium), Investiture 5, a hostile `foe` and a friendly `buddy`, tokens in a started combat. The Handbook Division action does the rolling.
+**Steps:**
+1. **Division attack.** Use *Division* on `foe` with `foe` targeted. The hit is measured against the target's **Spiritual** defense (the card's hit and miss marks and the module's prompts agree).
+2. **Bodily Decay.** On a hit a prompt offers an injury roll on `foe`. Apply: the system's injury roll appears in chat for `foe`. A miss raises nothing. The talent's cost is paid by hand.
+3. **Devastating Division.** On a hit (Auto) the damage card gets one more die of the same size as the Division die (3d4 becomes 3d4 + 1d4) with a rider note. A card whose formula already has more dice than the base is left alone. A graze gets nothing.
+4. **Igniting Division.** On a hit or graze a prompt offers to set `foe` alight. Apply, answer 2: Investiture drops by 2, `foe` gets an Afflicted instance named with the Division modifier and energy damage, lasting 2 rounds; at the end of `foe`'s turn the Afflicted prompt rolls it. Undo removes it and gives the Investiture back. Answering nothing changes nothing.
+5. **Eroding Escape.** Give `buddy` the Restrained and Immobilized conditions, target `buddy`, use the *Eroding Escape* talent: Apply opens a list of the two effects; pick one: Investiture drops by 1 and that condition is gone. Target nothing: it acts on `burner`. With nothing to end, or no Investiture, an error note appears.
+6. **Modes.** Bodily Decay and Igniting Division, Eroding Escape default to **Prompt**; Devastating Division to **Auto**. **Off**: nothing happens.
+
+**Expect:** each prompt appears once per hit and target.
+**Known limits:** the module does not check that Division was the attack made, apart from the action id (`division` or `division-attack`) and the surge power (`dvs`) for the talents. The burning area, its spread, the Division test the talent may need and the opposed test to put the fire out stay at the table (sargas-cosmere-infusion has no tracking for them either). Eroding Escape only lists Restrained and Immobilized effects; effects that add a disadvantage to physical tests are ended by hand, and an effect whose source remains returns by the GM's call.
+**Manual talents of this issue:** Gout of Flame, Inescapable Spark, Spark Sending, Unleashed Entropy (README).
+**Result:** [ ] pass  [ ] fail

@@ -19,7 +19,7 @@
  */
 import { FLAGS, MODULE_HOOKS, MODULE_ID, SYSTEM_ID } from '../constants.js';
 import { currentPhase, initialState, reduce } from '../rules/turn-tracker.js';
-import { expiryAtNextRoundEnd, expiryAtNextTurnEnd, expiryAtNextTurnStart, expiryAtThisTurnEnd } from '../rules/duration.js';
+import { expiryAfter, expiryAtNextRoundEnd, expiryAtNextTurnEnd, expiryAtNextTurnStart, expiryAtThisTurnEnd } from '../rules/duration.js';
 import { activationFromChanges, phaseOf, phasesOfCombatant, speedOfActivation } from '../rules/phase.js';
 import { isActiveGM } from './env.js';
 import { error, warn } from './log.js';
@@ -291,4 +291,19 @@ export function initTiming() {
       onChange: () => void endScene(),
     };
   });
+}
+
+/**
+ * The expiry "this many rounds from now" in the started combat the actor fights in, or null outside one.
+ * @param {any} actor
+ * @param {number} rounds
+ * @returns {import('../rules/duration.js').PhaseExpiry | null}
+ */
+export function roundsExpiry(actor, rounds) {
+  for (const combat of game.combats ?? []) {
+    if (!combat.started || !Array.from(combat.combatants ?? []).some((/** @type {any} */ c) => c.actor?.uuid === actor?.uuid)) continue;
+    const { round, phase } = getPhaseInfo(combat);
+    return expiryAfter({ round, phase }, rounds);
+  }
+  return null;
 }

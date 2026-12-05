@@ -171,7 +171,18 @@
         "second-ideal": "Second Ideal: offer Empowered when the goal completes",
         "third-ideal": "Third Ideal: offer Empowered when the goal completes",
         "fourth-ideal": "Fourth Ideal: offer Empowered when the goal completes",
-        "second-ideal-enhance": "Second Ideal: Enhance costs no Investiture"
+        "second-ideal-enhance": "Second Ideal: Enhance costs no Investiture",
+        "searing-dust-storm": "Searing Dust Storm: spend Investiture to start a dust cloud",
+        "abr": {
+          "slick-combatant": "Slick Combatant: an extra die on a melee hit while infused with Abrasion",
+          "slippery-target": "Slippery Target: Reactive Strikes against you have a disadvantage, no grazes while infused"
+        },
+        "dvs": {
+          "bodily-decay": "Bodily Decay: roll an injury on a Division hit",
+          "devastating-division": "Devastating Division: one more damage die on Division",
+          "eroding-escape": "Eroding Escape: spend Investiture to end Restrained or Immobilized effects",
+          "igniting-division": "Igniting Division: set a Division target alight"
+        }
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -191,6 +202,9 @@
         "brace": "Brace: remember it until your next turn",
         "formation-drills-ally": "Formation Drills: the Bracing ally's attackers have disadvantages",
         "ignore-deflect": "Wit's End: damage from the marked card skips deflect"
+      },
+      "radiant": {
+        "searing-dust-storm-hit": "Searing Dust Storm: extra damage to enemies in the cloud"
       }
     },
     "Relay": {
@@ -938,6 +952,56 @@
         "Title": "{name} spoke the {ordinal} Ideal",
         "Summary": "Become Empowered until the scene ends.",
         "EnhanceLabel": "Second Ideal"
+      },
+      "SearingDustStorm": {
+        "Title": "{name}: Searing Dust Storm",
+        "Summary": "Spend Investiture to raise a dust cloud for that many rounds.",
+        "AskTitle": "Searing Dust Storm",
+        "AskLabel": "Investiture to spend (rounds the cloud lasts)",
+        "NoInvestiture": "{name} has no Investiture to spend.",
+        "Cancelled": "No cloud was raised.",
+        "Failed": "The cloud could not be recorded. See the console for details.",
+        "HitTitle": "{name}: hit inside a dust cloud?",
+        "HitSummary": "If {name} stands in {owner}'s cloud and has not taken damage there this round, add {amount} damage.",
+        "Label": "Searing Dust Storm",
+        "Already": "{name} already took the cloud's bonus damage this round."
+      },
+      "SlickCombatant": {
+        "Title": "{name}: Slick Combatant",
+        "Summary": "If the attack came partway through a Move, add {dice} damage (once per round; the GM may spend a complication to topple the character).",
+        "Label": "Slick Combatant",
+        "Already": "{name} already used Slick Combatant this round."
+      },
+      "SlipperyTarget": {
+        "RollLabel": "Slippery Target",
+        "NoGraze": "{name} is infused with Abrasion: attacks cannot graze them. Apply full damage or none.",
+        "Note": "{name} cannot be grazed while infused with Abrasion."
+      },
+      "BodilyDecay": {
+        "Title": "{name}: Bodily Decay on {target}",
+        "Summary": "Roll an injury on {target}. The cost of the talent is paid by hand."
+      },
+      "DevastatingDivision": {
+        "Title": "{name}: Devastating Division",
+        "Summary": "Add one more die of the same size to the damage.",
+        "Label": "Devastating Division"
+      },
+      "ErodingEscape": {
+        "Title": "{name}: Eroding Escape",
+        "Summary": "End Restrained or Immobilized effects on the targeted character (or yourself), one per Investiture. Effects that only add a disadvantage are ended by hand.",
+        "PickTitle": "Eroding Escape: {name}",
+        "PickLabel": "Effects to end",
+        "Nothing": "{name} has no Restrained or Immobilized effect to end.",
+        "NoInvestiture": "{name} has no Investiture to spend.",
+        "Cancelled": "No effect was chosen."
+      },
+      "IgnitingDivision": {
+        "Title": "{name}: set {target} alight",
+        "Summary": "Spend Investiture to set {target} burning for that many rounds, {amount} energy damage at the end of each of their turns. The burning area, spread and any Division test are handled at the table.",
+        "AskTitle": "Igniting Division",
+        "AskLabel": "Investiture to spend (rounds it burns)",
+        "NoInvestiture": "{name} has no Investiture to spend.",
+        "Cancelled": "Nothing was set alight."
       }
     },
     "AllyTests": {

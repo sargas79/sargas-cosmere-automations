@@ -28,7 +28,8 @@ import { refundUse, spendUse, usesLeft } from './core/uses.js';
 import { clearMarker, hasMarker, markedTargets, setMarker } from './core/markers.js';
 import { endBrace, isBracing, startBrace } from './core/brace.js';
 import { distanceBetween, isAllyWithin, plotRolls } from './core/plot-die.js';
-import { addDamageRider, hasRider } from './core/damage-riders.js';
+import { addDamageRider, addExtraDie, hasRider } from './core/damage-riders.js';
+import { applyOngoingDamage } from './core/ongoing-damage.js';
 import { alliesOf, isAlly } from './core/allies.js';
 import { commandDieSize, giveCommandDie, heldDice, takeCommandDie } from './core/command-die.js';
 import { giveFocus, registerFocusBonus } from './core/focus.js';
@@ -100,7 +101,9 @@ export const api = {
   /** Plot die cards: features add buttons with the descriptor function `plotDieActions(ctx)` (see core/plot-die.js). */
   plotDie: { rolls: plotRolls, distanceBetween, isAllyWithin },
   /** Damage riders: `damageRiders.add(message, { id, label, amount })` adds extra damage to a damage card once. */
-  damageRiders: { add: addDamageRider, has: hasRider },
+  damageRiders: { add: addDamageRider, addExtraDie, has: hasRider },
+  /** Ongoing damage: `ongoingDamage.apply(target, { amount, type: 'energy', rounds })` puts a flat-damage Afflicted instance on the target. */
+  ongoingDamage: { apply: applyOngoingDamage },
   /**
    * Allies on the scene: `allies.of(actor, { within, of })`, `allies.is(a, b)`. The hook `sargas-cosmere-automations.allyTest` fires for
    * every d20 card and each character that could help the roller; features use `hooks.allyTest(ctx)` and `ctx.addButton(...)`.

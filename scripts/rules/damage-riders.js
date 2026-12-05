@@ -49,3 +49,19 @@ export function perActionDamage({ tier, actions }) {
   const n = Math.max(0, Math.floor(actions));
   return n * (1 + Math.max(0, Math.floor(tier)));
 }
+
+/**
+ * One more die of the same kind as the first dice term of a damage formula (`3d4 + 2` gives `1d4`). Null when the formula has no
+ * dice, or when `baseCount` is given and the formula already has more dice than that (the extra die is already counted).
+ * @param {string | null | undefined} formula
+ * @param {{ baseCount?: number }} [options] `baseCount`: how many dice the action rolls without the extra one.
+ * @returns {string | null}
+ */
+export function extraDieOf(formula, { baseCount } = {}) {
+  const match = /(\d*)d(\d+)/i.exec(formula ?? '');
+  if (!match) return null;
+  const count = match[1] === '' ? 1 : Number(match[1]);
+  if (Number.isInteger(baseCount) && count > /** @type {number} */ (baseCount)) return null;
+  const dice = `1d${match[2]}`;
+  return DICE_PATTERN.test(dice) ? dice : null;
+}
