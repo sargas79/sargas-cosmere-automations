@@ -2,7 +2,8 @@ import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { SQUIRE_FLAG, canTakeSquire, grantableSurges, normalizeLink, squireRoom } from '../scripts/rules/squire.js';
 import { GOAL_COMPLETE, IDEALS, idealLevel, idealOfGoal } from '../scripts/rules/radiant.js';
-import { clearSquire, getSquireLink, radiantHolder, radiantOf, setSquire, spokenIdeal, squireSpace, squireSurges, squiresOf } from '../scripts/core/squire.js';
+import { clearSquire, getSquireLink, radiantHolder, radiantOf, setSquire, squireSpace, squireSurges, squiresOf } from '../scripts/core/squire.js';
+import { hasSpoken, idealOfGoalItem, spokenIdeal } from '../scripts/core/ideals.js';
 import { installWorld, worldActor } from './helpers/envoy.js';
 import { uninstallGame } from './helpers/talents.js';
 
@@ -66,6 +67,9 @@ afterEach(() => uninstallGame());
 
 test('the Ideal and the room for squires come from the actor\'s goal items', () => {
   assert.equal(spokenIdeal(radiant), 3);
+  assert.equal(hasSpoken(radiant, 3), true);
+  assert.equal(hasSpoken(radiant, 4), false);
+  assert.equal(idealOfGoalItem(goal(GOALS[2], 1)), 2);
   assert.deepEqual(squireSpace(radiant), { count: 0, max: 3, full: false, over: false });
 });
 

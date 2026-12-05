@@ -991,3 +991,17 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** a squire gets no Investiture, actions or surge skills from the link (the sheet is edited by hand); the link only records the Radiant and the surges. The spoken Ideal is read from the Ideal goal items by id (`speak-the-first-ideal` ...); if their ids differ the squire limit falls back to 3. The Handbook ids are derived; the ID check tells if one differs.
 **Manual talents of this issue:** the spren-task discount of Deepened Bond (README).
 **Result:** [ ] pass  [ ] fail
+
+## #59 Radiant core: swearing the Ideals
+
+**Needs:** a player-owned character `radiant` with a First Ideal talent and a Second Ideal talent of one order (add them from the Handbook compendium; the order does not matter), the *Enhance* action, the goal items *Speak the First Ideal* and *Speak the Second Ideal* (from the same compendium), Investiture 3 of 5, a token on a scene.
+**Steps:**
+1. **First Ideal.** Advance the *Speak the First Ideal* goal to its last level (3). A prompt appears for the owner: Apply makes `radiant` Empowered (the status icon shows; advantage on tests). End the scene (the scene-control button) and the status goes. Undo of the prompt removes it at once. The Investiture refill each turn and any extra maximum Investiture come from the existing Empowered feature and the Handbook item; the module adds nothing for them.
+2. **Second Ideal.** Complete *Speak the Second Ideal*: the same prompt, titled for the Second Ideal. A goal that is not an Ideal (add a goal called anything else) raises nothing. Completing an Ideal whose talent the character lacks raises nothing.
+3. **Free Enhance.** With the Second Ideal goal complete and 3 Investiture, use *Enhance*: the consume dialog shows 0 Investiture to spend and a note says the Second Ideal lowered it. At 0 Investiture the dialog shows the usual cost. Before the goal is complete the cost is the usual one. If the Handbook action already costs nothing, nothing changes.
+4. **Modes.** The four Ideal entries default to **Prompt**; *Second Ideal: Enhance costs no Investiture* to **Auto**. **Off**: nothing happens.
+
+**Expect:** each prompt appears once per goal completion, on the GM client, and goes to the owner.
+**Known limits:** the goal items are matched by id (`speak-the-first-ideal` to `speak-the-fourth-ideal`, derived from the Handbook names); if the real ids differ, nothing triggers and the ID check shows them. Paying to maintain Enhance at the end of each turn is not tracked here (sargas-cosmere-infusion asks for it, and treats it as free after the Second Ideal). Only the Enhance cost in the consume dialog is lowered, not a use that skips the dialog.
+**Manual talents of this issue:** none.
+**Result:** [ ] pass  [ ] fail

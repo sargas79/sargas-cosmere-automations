@@ -166,7 +166,12 @@
         "invested": "Invested: maximum Investiture rises with tier",
         "deepened-bond": "Deepened Bond: spren bond range of 100 feet",
         "take-squire": "Take Squire: link a squire and the surges shared",
-        "wound-regeneration": "Wound Regeneration: pay Investiture to heal an injury after Regenerate"
+        "wound-regeneration": "Wound Regeneration: pay Investiture to heal an injury after Regenerate",
+        "first-ideal": "First Ideal: offer Empowered when the goal completes",
+        "second-ideal": "Second Ideal: offer Empowered when the goal completes",
+        "third-ideal": "Third Ideal: offer Empowered when the goal completes",
+        "fourth-ideal": "Fourth Ideal: offer Empowered when the goal completes",
+        "second-ideal-enhance": "Second Ideal: Enhance costs no Investiture"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -924,6 +929,15 @@
         "Cancelled": "No injury was chosen.",
         "NoInvestiture": "{name} cannot pay {cost} Investiture.",
         "Failed": "The injury could not be removed. See the console for details."
+      },
+      "Ideal": {
+        "first": "First",
+        "second": "Second",
+        "third": "Third",
+        "fourth": "Fourth",
+        "Title": "{name} spoke the {ordinal} Ideal",
+        "Summary": "Become Empowered until the scene ends.",
+        "EnhanceLabel": "Second Ideal"
       }
     },
     "AllyTests": {

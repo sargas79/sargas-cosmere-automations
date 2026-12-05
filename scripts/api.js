@@ -37,7 +37,8 @@ import { clearQuarry, getQuarry, isQuarry, quarryHolders, setQuarry } from './co
 import { casterInfusions, infusedSurges, infusionActive, infusionMatches, isInfused, manualInfusions, setManualInfusion } from './core/infusion-bridge.js';
 import { radiantSurges, registerSprenRange, sprenBondRange, surgeModifier, surgeRank, withinSprenBond } from './core/surges.js';
 import { listInjuries, removeInjury, shortenInjury } from './core/injuries.js';
-import { clearSquire, getSquireLink, radiantHolder, radiantOf, setSquire, spokenIdeal, squireSpace, squireSurges, squiresOf } from './core/squire.js';
+import { hasSpoken, spokenIdeal } from './core/ideals.js';
+import { clearSquire, getSquireLink, radiantHolder, radiantOf, setSquire, squireSpace, squireSurges, squiresOf } from './core/squire.js';
 import { clearCompanion, companionDistance, companionWithin, getCompanion, isCompanionOf, ownersOf, setCompanion } from './core/companion.js';
 
 export const api = {
@@ -125,7 +126,9 @@ export const api = {
   /** Injury items: `injuries.list(actor, { kind: 'temporary' | 'permanent' })`, `remove(item)`, `shorten(item, amount)` (removes the injury at 0). */
   injuries: { list: listInjuries, remove: removeInjury, shorten: shortenInjury },
   /** Squire link (Take Squire): `squire.set(radiant, squire, surges)`, `clear`, `link(squire)`, `radiantOf`, `of(radiant)`, `space(radiant)`, `holder(actor, owns)`. */
-  squire: { set: setSquire, clear: clearSquire, link: getSquireLink, radiantOf, of: squiresOf, surges: squireSurges, space: squireSpace, holder: radiantHolder, ideal: spokenIdeal },
+  squire: { set: setSquire, clear: clearSquire, link: getSquireLink, radiantOf, of: squiresOf, surges: squireSurges, space: squireSpace, holder: radiantHolder },
+  /** Ideals spoken: `ideals.spoken(actor)` is 0 to 4 (from the completed Ideal goals), `has(actor, level)`. */
+  ideals: { spoken: spokenIdeal, has: hasSpoken },
   /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
   handbookIds: HANDBOOK_IDS,
   matchFor,

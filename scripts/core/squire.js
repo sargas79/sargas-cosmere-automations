@@ -14,19 +14,12 @@
  * `radiantHolder` with a test for the talent. The rules are in rules/squire.js.
  */
 import { MODULE_ID } from '../constants.js';
-import { matchFor } from '../data/handbook-ids.js';
-import { IDEALS, idealLevel } from '../rules/radiant.js';
 import { SQUIRE_FLAG, canTakeSquire, grantableSurges, normalizeLink, squireRoom as roomFor } from '../rules/squire.js';
 import { allActors } from './effects.js';
+import { spokenIdeal } from './ideals.js';
 import { run as relayRun } from './relay.js';
 import { scheduleReconcile } from './status-sync.js';
 import { radiantSurges } from './surges.js';
-
-/** Goal `system.id` by Ideal number. @type {Record<number, string>} */
-const GOAL_IDS = Object.fromEntries(IDEALS.map(({ level, goal }) => [level, matchFor(goal).id]));
-
-/** The highest Ideal a character has spoken (0 to 4), from their completed goals. @param {any} actor */
-export const spokenIdeal = (actor) => idealLevel(Array.from(actor?.items ?? []), GOAL_IDS);
 
 /** The stored link of a squire, or null. @param {any} squire @returns {import('../rules/squire.js').SquireLink | null} */
 export const getSquireLink = (squire) => normalizeLink(squire?.getFlag?.(MODULE_ID, SQUIRE_FLAG));

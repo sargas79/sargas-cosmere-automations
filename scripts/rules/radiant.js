@@ -53,3 +53,19 @@ export function woundCost(kind) {
   if (kind === 'permanent') return WOUND_COST.permanent;
   return null;
 }
+
+/** The orders whose Ideal talents the Handbook ids list. */
+export const ORDERS = Object.freeze(['dustbringer', 'edgedancer', 'elsecaller', 'lightweaver', 'skybreaker', 'stoneward', 'truthwatcher', 'willshaper', 'windrunner']);
+
+/** Ordinal words used in the Ideal talent ids. */
+const ORDINALS = Object.freeze({ 1: 'first', 2: 'second', 3: 'third', 4: 'fourth' });
+
+/**
+ * The Handbook keys of one Ideal's talent in every order (`talent.second-ideal-windrunner`, ...).
+ * @param {number} level 1 to 4
+ * @returns {string[]}
+ */
+export function idealTalentKeys(level) {
+  const word = /** @type {Record<number, string>} */ (ORDINALS)[level];
+  return word ? ORDERS.map((order) => `talent.${word}-ideal-${order}`) : [];
+}
