@@ -48,6 +48,8 @@ handle them.
 
 - Exploit Weakness (Archer): a cheaper Gain Advantage against the quarry, and action economy is not tracked.
 - Unrelenting Salvo (Archer): lifts a limit on how often a ranged weapon may Strike, which the module does not track.
+- Killing Edge (Assassin): expertises and expert traits are character-building; check on the sheet that the weapon shows the traits.
+- Sidestep (Assassin): an extra reaction that may only be used to Dodge, and action economy is not tracked.
 
 ## Requirements
 

@@ -99,3 +99,51 @@ test('the same rider is not added twice', async () => {
   assert.match(again.error, /already/);
   assert.equal(roll.terms.length, 3);
 });
+
+/* --- Dice and attack riders --- */
+
+test('dice riders and attack riders are checked', () => {
+  const ok = { id: 'fatal-thrust', label: 'Fatal Thrust', dice: '4d4' };
+  assert.equal(checkRider(ok, {}), null);
+  assert.equal(checkRider({ ...ok, dice: '10d4' }, {}), null);
+  assert.match(checkRider({ ...ok, dice: '4d7' }, {}), /dice/);
+  assert.match(checkRider({ ...ok, dice: 'x' }, {}), /dice/);
+  assert.match(checkRider({ ...ok, roll: 'd20' }, {}), /damage/);
+  assert.equal(checkRider({ id: 'pack', label: 'Pack', amount: 3, roll: 'd20' }, {}), null);
+  assert.match(checkRider({ id: 'pack', label: 'Pack', amount: 3, roll: 'saving' }, {}), /roll/);
+  assert.match(checkRider({ id: 'pack', label: 'Pack', roll: 'd20' }, {}), /amount/);
+});
+
+test('a dice rider rolls the dice, adds their terms and reports how many show their highest face', async () => {
+  const { message, roll } = fakeMessage();
+  globalThis.fromUuid = async () => message;
+  globalThis.Roll = class {
+    constructor(formula) {
+      this.formula = formula;
+    }
+    async evaluate() {
+      this.terms = [{ faces: 4, results: [{ result: 4, active: true }, { result: 1, active: true }], total: 5 }];
+      return this;
+    }
+  };
+  roll.terms.unshift({ faces: 6, results: [{ result: 6, active: true }], total: 6 });
+  const result = await addDamageRider(message, { id: 'fatal-thrust', label: 'Fatal Thrust', dice: '2d4' });
+  assert.deepEqual(result, { ok: true, total: 18, maxDice: 2, error: undefined });
+  assert.equal(roll.terms.length, 4);
+  assert.equal(message.updates[0]['flags.sargas-cosmere-automations.notes.rider-fatal-thrust'].key, 'SARGAS_CA.Riders.NoteDice');
+  delete globalThis.Roll;
+});
+
+test('an attack rider adds to the first d20 roll instead of the damage', async () => {
+  const { message } = fakeMessage();
+  const d20 = { terms: [{ faces: 20, total: 12 }], _total: 12, resetFormula() {}, _evaluateTotal() { return this.terms.reduce((sum, t) => sum + (t.number ?? t.total ?? 0), 0); }, get total() { return this._total; } };
+  message.rolls = [d20, ...message.rolls];
+  message.d20Rolls = [d20];
+  globalThis.fromUuid = async () => message;
+  const result = await addDamageRider(message, { id: 'pack', label: 'Pack Hunting', amount: 3, roll: 'd20' });
+  assert.equal(result.ok, true);
+  assert.equal(result.total, 15);
+  assert.equal(d20.terms.length, 3);
+  assert.equal(message.damageRolls[0].terms.length, 1, 'the damage is untouched');
+  assert.equal(message.updates[0]['flags.sargas-cosmere-automations.notes.rider-pack'].key, 'SARGAS_CA.Riders.NoteAttack');
+});

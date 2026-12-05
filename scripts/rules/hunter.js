@@ -32,7 +32,16 @@ export function isQuarryTest({ isAttack, itemId, skillId }) {
  * @param {string | null | undefined} quarryUuid
  */
 export function quarryAdvantage(test, targetUuids, quarryUuid) {
-  if (!quarryUuid || !isQuarryTest(test)) return false;
+  return isQuarryTest(test) && targetsQuarry(targetUuids, quarryUuid);
+}
+
+/**
+ * Is the quarry among the targets?
+ * @param {Iterable<string>} targetUuids
+ * @param {string | null | undefined} quarryUuid
+ */
+export function targetsQuarry(targetUuids, quarryUuid) {
+  if (!quarryUuid) return false;
   for (const uuid of targetUuids) if (uuid === quarryUuid) return true;
   return false;
 }

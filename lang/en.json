@@ -114,7 +114,12 @@
         "backstep": "Backstep: Disengage for focus after a ranged attack",
         "combat-training": "Combat Training: a free graze once per round",
         "sharp-eye": "Sharp Eye: learn a fact about the target",
-        "steady-aim": "Steady Aim: longer ranges and Perception damage"
+        "steady-aim": "Steady Aim: longer ranges and Perception damage",
+        "cold-eyes": "Cold Eyes: focus and a new quarry when the quarry falls",
+        "fatal-thrust": "Fatal Thrust: two advantages with a Discreet weapon, extra damage dice",
+        "shadowing": "Shadowing: Stealth advantage, the quarry senses you worse",
+        "startling-blow": "Startling Blow: Surprised on a hit or graze",
+        "swift-strikes": "Swift Strikes: a second Strike for focus"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -350,7 +355,9 @@
       "Failed": "The plot die could not be changed. See the console for details."
     },
     "Riders": {
-      "Note": "{label}: +{amount} damage added to this card."
+      "Note": "{label}: +{amount} damage added to this card.",
+      "NoteDice": "{label}: +{dice} damage added to this card.",
+      "NoteAttack": "{label}: +{amount} added to the attack total."
     },
     "Talents": {
       "Opportunist": {
@@ -574,6 +581,34 @@
         "DamageSummary": "Add {ranks} damage (your Perception ranks) to this hit?",
         "NoRanks": "{name} has no Perception ranks to add.",
         "Label": "Steady Aim"
+      },
+      "ColdEyes": {
+        "Title": "Cold Eyes: {name} after {quarry}",
+        "Summary": "Recover {focus} focus and choose a new quarry from the enemies still standing.",
+        "PickTitle": "Cold Eyes",
+        "PickLabel": "New quarry",
+        "Keep": "No new quarry"
+      },
+      "FatalThrust": {
+        "Title": "Fatal Thrust: {name}",
+        "Summary": "Add {dice} damage to the card and note the injury roll penalty.",
+        "Label": "Fatal Thrust",
+        "RollLabel": "Fatal Thrust (Discreet weapon)",
+        "Injury": "{name}: {dice} damage dice on their highest face, so the target takes {penalty} off its injury roll."
+      },
+      "Shadowing": {
+        "RollLabel": "Shadowing",
+        "TargetLabel": "Shadowing (the quarry looks for you)"
+      },
+      "StartlingBlow": {
+        "Title": "Startling Blow: {name} against {target}",
+        "Summary": "The blow landed. Make {target} Surprised?"
+      },
+      "SwiftStrikes": {
+        "Button": "Swift Strikes ({cost} focus)",
+        "NoUse": "{name} already made a Swift Strike with this weapon this turn.",
+        "NoFocus": "{name} needs {cost} focus for Swift Strikes.",
+        "Failed": "Swift Strikes failed. See the console for details."
       }
     },
     "AllyTests": {

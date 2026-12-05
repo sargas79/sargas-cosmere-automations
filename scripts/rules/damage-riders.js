@@ -16,16 +16,26 @@ export function formulaIncludes(formula, extra) {
   return new RegExp(`(^|[+\\-*/(])${wanted}($|[+\\-*/)])`).test(squash(formula));
 }
 
+/** Extra dice a rider may add: a count and a die size, such as `4d4`. */
+export const DICE_PATTERN = /^[1-9]\d?d(4|6|8|10|12|20)$/;
+
 /**
- * Checks a rider before it is added. A rider is added once per card (its id), with a whole positive amount.
- * @param {{ id?: unknown, amount?: unknown, label?: unknown }} rider
+ * Checks a rider before it is added. A rider is added once per card (its id), either a whole positive `amount` or some `dice`
+ * (`4d4`), to the damage roll (default) or, with `roll: 'd20'`, to the attack roll's total.
+ * @param {{ id?: unknown, amount?: unknown, dice?: unknown, roll?: unknown, label?: unknown }} rider
  * @param {Record<string, unknown> | null | undefined} applied Riders already on the card, by id.
  * @returns {string | null} A problem, or null when it can be added.
  */
 export function checkRider(rider, applied) {
   if (typeof rider?.id !== 'string' || !/^[A-Za-z0-9_-]{1,40}$/.test(rider.id)) return 'rider id must be letters, digits, dashes or underscores';
-  const amount = /** @type {number} */ (rider.amount);
-  if (!Number.isInteger(amount) || amount < 1 || amount > 999) return 'amount must be a whole number from 1 to 999';
+  if (rider.dice !== undefined) {
+    if (typeof rider.dice !== 'string' || !DICE_PATTERN.test(rider.dice)) return 'dice must look like 4d4';
+    if (rider.roll === 'd20') return 'dice can only be added to the damage';
+  } else {
+    const amount = /** @type {number} */ (rider.amount);
+    if (!Number.isInteger(amount) || amount < 1 || amount > 999) return 'amount must be a whole number from 1 to 999';
+  }
+  if (rider.roll !== undefined && rider.roll !== 'damage' && rider.roll !== 'd20') return 'roll must be damage or d20';
   if (typeof rider.label !== 'string' || rider.label.length === 0 || rider.label.length > 80) return 'label must be 1 to 80 characters';
   if (applied && Object.hasOwn(applied, rider.id)) return 'this rider was already added to the card';
   return null;

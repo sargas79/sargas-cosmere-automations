@@ -13,27 +13,38 @@
  */
 import { MODULE_ID } from '../constants.js';
 import { checkRider } from '../rules/damage-riders.js';
+import { countMaxDice } from '../rules/hunter.js';
 import { isUuid } from '../rules/relay-validate.js';
 import { registerOperation, run as relayRun } from './relay.js';
 
 /**
- * Adds the rider to the message. Returns the new total of the damage roll.
+ * Adds the rider to the message. Returns the new total of the roll, and for dice the count of dice on their highest face.
  * @param {any} message
- * @param {{ id: string, label: string, amount: number }} rider
+ * @param {{ id: string, label: string, amount?: number, dice?: string, roll?: 'damage' | 'd20' }} rider
  */
-async function applyRider(message, { id, label, amount }) {
-  const roll = message.damageRolls?.[0];
-  if (!roll) throw new Error('the card has no damage roll');
+async function applyRider(message, { id, label, amount, dice, roll: kind }) {
+  const toAttack = kind === 'd20';
+  const roll = toAttack ? (message.d20Rolls?.[0] ?? Array.from(message.rolls ?? []).find((/** @type {any} */ r) => r?.terms?.[0]?.faces === 20)) : message.damageRolls?.[0];
+  if (!roll) throw new Error(toAttack ? 'the card has no attack roll' : 'the card has no damage roll');
   const { OperatorTerm, NumericTerm } = foundry.dice.terms;
-  roll.terms.push(new OperatorTerm({ operator: '+' }), new NumericTerm({ number: amount }));
+  roll.terms.push(new OperatorTerm({ operator: '+' }));
+  if (dice) {
+    const extra = await new Roll(dice).evaluate();
+    roll.terms.push(...extra.terms);
+  } else {
+    roll.terms.push(new NumericTerm({ number: amount }));
+  }
   roll.resetFormula();
   roll._total = roll._evaluateTotal();
+  const note = dice
+    ? { key: 'SARGAS_CA.Riders.NoteDice', params: { label, dice } }
+    : { key: toAttack ? 'SARGAS_CA.Riders.NoteAttack' : 'SARGAS_CA.Riders.Note', params: { label, amount } };
   await message.update({
     rolls: message.rolls,
-    [`flags.${MODULE_ID}.riders.${id}`]: { label, amount },
-    [`flags.${MODULE_ID}.notes.rider-${id}`]: { key: 'SARGAS_CA.Riders.Note', params: { label, amount }, icon: 'fa-solid fa-burst' },
+    [`flags.${MODULE_ID}.riders.${id}`]: dice ? { label, dice } : { label, amount },
+    [`flags.${MODULE_ID}.notes.rider-${id}`]: { ...note, icon: 'fa-solid fa-burst' },
   });
-  return roll.total;
+  return { total: roll.total, ...(dice ? { maxDice: countMaxDice(roll.terms) } : {}) };
 }
 
 registerOperation('addDamageRider', {
@@ -47,19 +58,21 @@ registerOperation('addDamageRider', {
     if (!message) throw new Error('message not found');
     const problem = checkRider(p.rider, message.getFlag(MODULE_ID, 'riders'));
     if (problem) throw new Error(problem);
-    return { total: await applyRider(message, p.rider) };
+    return await applyRider(message, p.rider);
   },
 });
 
 /**
- * Adds extra damage to a damage card.
+ * Adds extra damage to a damage card: a flat `amount`, or `dice` (such as `4d4`) rolled and added; with `roll: 'd20'` the
+ * amount is added to the attack roll's total instead. `maxDice` is the number of dice of the damage roll that now show their
+ * highest face (given for a dice rider).
  * @param {any} message The chat message with the damage roll.
- * @param {{ id: string, label: string, amount: number }} rider
- * @returns {Promise<{ ok: boolean, total?: number, error?: string }>}
+ * @param {{ id: string, label: string, amount?: number, dice?: string, roll?: 'damage' | 'd20' }} rider
+ * @returns {Promise<{ ok: boolean, total?: number, maxDice?: number, error?: string }>}
  */
 export async function addDamageRider(message, rider) {
   const result = await relayRun('addDamageRider', { messageUuid: message.uuid, rider });
-  return { ok: result.ok, total: result.result?.total, error: result.error };
+  return { ok: result.ok, total: result.result?.total, ...(result.result?.maxDice !== undefined ? { maxDice: result.result.maxDice } : {}), error: result.error };
 }
 
 /** Has this rider already been added to the card? @param {any} message @param {string} id */
