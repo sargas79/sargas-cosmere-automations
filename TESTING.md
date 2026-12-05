@@ -1111,3 +1111,18 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** whether a Bloodcasting test passed, or that Living Soulcasting's target is a living organism, is the table's call. The module cannot tell living from non-living material, so Expansive Transmuter lowers every Soulcasting use; it finds the surge action by the ids transformation, soulcasting or soulcast, or by power Transformation on an action item, so check the note shows. The reaction cannot stop damage applied after the result: for a graze the table applies the graze damage from the card, for a miss none. Bloodcasting's own cost and the poison ending are paid and applied by hand.
 **Manual talents of this issue:** Distant Surgebinding, Flamecasting, Persistent Transformation (README); Transformation itself is the Handbook action.
 **Result:** [ ] pass  [ ] fail
+
+## #70 Elsecaller: Transportation surge talents
+
+**Needs:** a player-owned `walker` with the Transportation power and the talents Realmic Evasion, Realmic Step, Realmwalker and Shared Transportation (Handbook compendium), Investiture 5 of 6, a token on a scene with a grid; a hostile `foe` with attacks, in a started combat. The Handbook Transportation action does the rolling.
+**Steps:**
+1. **Realmic Evasion.** `foe` attacks `walker` and hits: the attack card shows a **Realmic Evasion** button for `walker` only (not for allies). Press it: 1 Investiture is paid, a Transportation test is rolled and compared with the attack total; a pass shows a note that the attack misses, a failure that it grazes. Damage already applied from the card can be given back through a dialog. No Investiture: no button.
+2. **Realmic Step.** Use the *Realmic Step* talent (the test is the Handbook action's): a prompt; Apply asks whether the character is over a large body of water (1 Investiture instead of 2), then waits for a click on the canvas. A free space within the spren bond range (30 feet, 100 with Deepened Bond) moves the token there and pays; too far or occupied shows a warning and keeps waiting; Esc or a right click cancels with nothing paid. Undo moves the token back and returns the Investiture.
+3. **Shared Transportation.** With the talent, Realmic Step also asks how many extra passengers (1 Investiture each; 0 adds nothing). Using the *Shared Transportation* talent itself raises a prompt that asks the same number and pays; Undo gives it back. Passengers are not moved by the module.
+4. **Realmwalker.** Use a Transportation talent (for example Realmic Step): its roll card carries a note "Realmwalker: succeeds without a roll". The roll itself is untouched. Other talents and plain skill tests show no note.
+5. **Modes.** Realmic Evasion, Realmic Step and Shared Transportation default to **Prompt**; Realmwalker to **Auto**. **Off**: nothing happens.
+
+**Expect:** Investiture is never charged twice for the same use; when the Handbook action already took part of it in its consume dialog, only the rest is charged.
+**Known limits:** the module does not check that the destination is a space the character can sense, nor Reactive Strikes; it only checks range and another token standing on the spot. A multi-square token moves by its centre. The Handbook test of Realmic Step and the Elsecalling and Elsegate talents stay with the table.
+**Manual talents of this issue:** Cognitive Farsight, Cognitive Vision, Elsecalling, Elsegate (README); Transportation itself is the Handbook action.
+**Result:** [ ] pass  [ ] fail

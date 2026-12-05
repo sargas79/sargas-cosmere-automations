@@ -196,7 +196,7 @@ function effectText(effect) {
 
 /** @param {import('../rules/roll-mods.js').Note[]} notes */
 function notesText(notes) {
-  return notes.map((note) => `${note.label} (${note.effects.map(effectText).join(', ')})`).join('; ');
+  return notes.map((note) => (note.effects.length ? `${note.label} (${note.effects.map(effectText).join(', ')})` : note.label)).join('; ');
 }
 
 /**
