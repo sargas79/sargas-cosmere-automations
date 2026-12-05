@@ -1095,3 +1095,19 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module cannot tell a test that peers between realms from an ordinary Soulcast or Transportation test, so the player switches it on; the "tests to gather information" part is left to the same switch. The reaction buttons of this module (Soulcast Defense, Realmic Evasion) roll their test as a reaction, so they get the advantage too.
 **Manual talents of this issue:** Third Ideal and Fourth Ideal (README). The four Ideals and the shared bond talents come from #58 and #59.
 **Result:** [ ] pass  [ ] fail
+
+## #69 Elsecaller: Transformation surge talents
+
+**Needs:** a player-owned `caster` with the Transformation power and the talents Bloodcasting, Expansive Transmuter, Living Soulcasting, Soulcast Defense and Soulcast Parry (Handbook compendium), Investiture 4 of 6; a friendly `patient` with a temporary injury (injury item, 12 days left) and a permanent one; a hostile `foe` with a ranged and a melee attack; tokens in a started combat. The Handbook Transformation action does the rolling.
+**Steps:**
+1. **Bloodcasting.** Target `patient`, use the *Bloodcasting* talent: a prompt; Apply opens a list of the temporary injuries with their days left (the permanent one is not listed). Pick one: its remaining days drop by 5 (an injury with 5 or fewer left is removed). Without a target it acts on `caster`. The poison ending and the Investiture are not handled.
+2. **Expansive Transmuter.** Use the Transformation action (Soulcasting): the consume dialog shows the Investiture cost 2 lower with a note, never under 1. Other actions and the talents (Living Soulcasting, Bloodcasting) show their normal costs.
+3. **Living Soulcasting.** Use *Living Soulcasting* on `foe` (Spiritual defense: the card's hit marks agree). Apply the damage so `foe` reaches 0 health: a prompt (sent to `caster`) offers the Dead status. Apply: `foe` shows Dead; Undo clears it. Damage that leaves `foe` standing, or a miss, offers nothing.
+4. **Soulcast Defense.** `foe` makes a ranged attack against `caster` that hits: the attack card shows a **Soulcast Defense** button (also for each ally within 5 ft who was hit). Press it: 1 Investiture is paid, a Transformation test is rolled and compared with the attack total. A pass: a note says the attack misses; a failure: a note says it grazes. If damage was already applied from the card, a dialog offers to give it back (the system's own undo icon on that card goes away).
+5. **Soulcast Parry.** The same button appears on a melee weapon attack from `foe` only for a character with Soulcast Parry. A melee attack that is not a weapon or unarmed attack, or a ranged attack for a character without Soulcast Defense, shows no button.
+6. **Modes.** Bloodcasting, Living Soulcasting, Soulcast Defense and Soulcast Parry default to **Prompt**; Expansive Transmuter to **Auto**. **Off**: nothing happens.
+
+**Expect:** each button works once per card and defender; with no Investiture no button appears.
+**Known limits:** whether a Bloodcasting test passed, or that Living Soulcasting's target is a living organism, is the table's call. The module cannot tell living from non-living material, so Expansive Transmuter lowers every Soulcasting use; it finds the surge action by the ids transformation, soulcasting or soulcast, or by power Transformation on an action item, so check the note shows. The reaction cannot stop damage applied after the result: for a graze the table applies the graze damage from the card, for a miss none. Bloodcasting's own cost and the poison ending are paid and applied by hand.
+**Manual talents of this issue:** Distant Surgebinding, Flamecasting, Persistent Transformation (README); Transformation itself is the Handbook action.
+**Result:** [ ] pass  [ ] fail

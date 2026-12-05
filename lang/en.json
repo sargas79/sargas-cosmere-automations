@@ -185,6 +185,13 @@
           "eroding-escape": "Eroding Escape: spend Investiture to end Restrained or Immobilized effects",
           "igniting-division": "Igniting Division: set a Division target alight"
         },
+        "trs": {
+          "bloodcasting": "Bloodcasting: shorten a temporary injury after the test",
+          "expansive-transmuter": "Expansive Transmuter: Soulcasting costs 2 less Investiture",
+          "living-soulcasting": "Living Soulcasting: remember the hit for the death offer",
+          "soulcast-defense": "Soulcast Defense: a reaction button on ranged attacks",
+          "soulcast-parry": "Soulcast Parry: Soulcast Defense on melee weapon attacks"
+        },
         "prg": {
           "from-the-brink": "From the Brink: pay Investiture to bring a character back Unconscious",
           "injury-regrowth": "Injury Regrowth: pay Investiture to heal an injury",
@@ -210,6 +217,9 @@
         "brace": "Brace: remember it until your next turn",
         "formation-drills-ally": "Formation Drills: the Bracing ally's attackers have disadvantages",
         "ignore-deflect": "Wit's End: damage from the marked card skips deflect"
+      },
+      "surges": {
+        "living-soulcasting-kill": "Living Soulcasting: offer Dead when its damage takes a character to 0 health"
       },
       "radiant": {
         "searing-dust-storm-hit": "Searing Dust Storm: extra damage to enemies in the cloud"
@@ -980,6 +990,27 @@
       "ElsecallersPerspicacity": {
         "RollLabel": "Elsecaller's Perspicacity",
         "Peering": "Peering between realms (Elsecaller's Perspicacity)"
+      },
+      "Bloodcasting": {
+        "Title": "{name}: Bloodcasting",
+        "Summary": "If the test succeeded, take {days} days off a temporary injury of the targeted character, or your own. Ending poison is up to the table.",
+        "PickTitle": "Bloodcasting: {name}",
+        "PickLabel": "Injury to shorten by {days} days",
+        "Option": "{name} ({days} days left)",
+        "Nothing": "{name} has no temporary injury with time left.",
+        "Cancelled": "No injury was chosen.",
+        "Failed": "The injury could not be changed. See the console for details."
+      },
+      "ExpansiveTransmuter": {
+        "CostLabel": "Expansive Transmuter"
+      },
+      "LivingSoulcasting": {
+        "Title": "{name}: Living Soulcasting",
+        "Summary": "{target} fell to 0 health from the attack. Mark them Dead instead of leaving them Unconscious.",
+        "Failed": "{name} could not be marked Dead. See the console for details."
+      },
+      "SoulcastDefense": {
+        "Button": "Soulcast Defense"
       },
       "FromTheBrink": {
         "Title": "{name}: From the Brink",
