@@ -143,6 +143,10 @@ export const HOOK_ADAPTERS = {
   rousingPresence: { event: MODULE_HOOKS.rousingPresence, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   steadfastLanded: { event: MODULE_HOOKS.steadfastLanded, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   pacified: { event: MODULE_HOOKS.pacified, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
+  // Leader events fired by the talents themselves: `{ actor, ... }`.
+  commandDieDeclined: { event: MODULE_HOOKS.commandDieDeclined, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
+  commandGiven: { event: MODULE_HOOKS.commandGiven, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
+  valiantLanded: { event: MODULE_HOOKS.valiantLanded, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   // A Hunter's quarry dropped to 0 health (core/quarry.js): `{ actor, quarry }`, the subject actor is the Hunter.
   quarryDown: { event: MODULE_HOOKS.quarryDown, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   // A d20 test card was drawn for a character who might help the roller (core/ally-tests.js): the subject actor is the

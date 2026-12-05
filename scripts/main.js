@@ -20,6 +20,7 @@ import { initUses } from './core/uses.js';
 import { initMarkers } from './core/markers.js';
 import { initPlotDie } from './core/plot-die.js';
 import { initAllyTests } from './core/ally-tests.js';
+import { initCommandDie } from './core/command-die.js';
 import { initOutfit } from './core/outfit.js';
 import { initCompanion } from './core/companion.js';
 import { initQuarry } from './core/quarry.js';
@@ -46,6 +47,7 @@ Hooks.once('init', () => {
   initMarkers();
   initPlotDie();
   initAllyTests();
+  initCommandDie();
   initOutfit();
   initCompanion();
   initQuarry();

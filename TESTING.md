@@ -803,3 +803,67 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** "within 10 feet" and "within reach" are center-to-center distances of the first token of each actor on the current scene (reach is taken as 5 feet). "You can sense them" and "line of effect" are not checked. Pack Hunting changes the attack total on the card but the hit or miss already reported to other talents is not recomputed. The companion link and the quarry are chosen on the sheet buttons; the talents' own items need not have an action. Deadly Trap and Experienced Trapper are manual, so Hunter's Edge does not touch trap damage. The Protective Bond assignment has no check that the companion really moved: it follows the tokens.
 **Manual talents of this issue:** Deadly Trap, Experienced Trapper (README). Surefooted was done with the Agent path.
 **Result:** [ ] pass  [ ] fail
+
+## #43 and #44 Leader building block and key talent: command die, Decisive Command
+
+**Needs:** a player-owned character `leader` with Decisive Command (add it from the Handbook compendium) and 3 focus, a player-owned `ally` and a second friendly `friend`, a hostile `guard`, all with tokens (friendly disposition for the first three) on a scene whose units are feet, in a started combat. Optional: Authority on `leader` for step 5.
+**Steps:**
+1. **Give a die.** As `leader`'s player, target `ally` (within 20 feet) and use *Decisive Command* (the system charges 1 focus). The card applies by itself (Auto) and a card says so. Console: `game.modules.get('sargas-cosmere-automations').api.commandDie.held(game.actors.getName('ally'))` lists one die of size 4 from `leader`. Targeting nobody (or someone farther than 20 feet or hostile) opens a picker of allies within 20 feet instead. Undo on the card removes the die again.
+2. **Add the die.** As `ally`'s player, roll any skill test: the new card has a button *Add command die (d4 from leader)*. Press it: a d4 is rolled, the d20 roll's total on the card rises by it, and a note says so. The button works once; a second test shows nothing (the die is spent).
+3. **Limits.** Roll before the die was given (an older card): no button. Let the end of `ally`'s next turn pass without rolling: the die is gone. With no combat the die lasts to the end of the scene. A second Decisive Command on the same ally replaces the first.
+4. **Attacks.** Roll an attack with the die: the total on the card rises (the hit or miss already reported to other talents is not recomputed).
+5. **Authority.** With Authority on `leader` (see #46), target `ally` and `friend`, one 35 feet away: both get a die and the reach is 40 feet. Without Authority only one target is used and a notice says the other was skipped.
+6. **Modes.** Set the feature to **Prompt**: a card asks first. **Off**: nothing happens.
+
+**Expect:** the die size is d4, plus one step for each of Demonstrative, Confident and Shrewd Command the Leader has switched on (see #45 to #47).
+**Known limits:** the die is added to the d20 roll after the test was rolled (the module cannot add it before). "Can influence" is read as an ally on the scene; the reach is measured between tokens (center to center).
+**Result:** [ ] pass  [ ] fail
+
+## #45 Leader: Champion specialty
+
+**Needs:** a player-owned character `leader` at level 6 (tier 2) with Decisive Command, Combat Coordination, Demonstrative Command, Hardy, Mighty, Resilient Hero, Resolute Stand and Valiant Intervention (add them from the Handbook compendium), Athletics 3 and Leadership 2, 4 focus and a weapon; a friendly `ally`, a hostile `guard` and a second hostile `thug`, all with tokens on a scene whose units are feet, in a started combat.
+**Steps:**
+1. **Combat Coordination.** Make a Strike with `leader` against `guard`. On a hit a prompt offers Decisive Command for 1 focus (a miss offers it for no focus, a graze nothing). Apply: a picker lists allies within 20 feet; choose `ally`. Focus drops by 1 after a hit and `ally` holds a command die (see #44). The offer comes once per card. Undo gives the focus back and takes the die. With no focus nothing is offered after a hit.
+2. **Demonstrative Command.** The die `leader` gives is now a d6. On `leader`'s own Athletics, Agility or Leadership test card a button *Add your command die (d6, 1 focus)* appears (not on other skills): press it, focus drops by 1, a d6 is added to the d20 roll with a note. It works once per card.
+3. **Resilient Hero, Prompt (default).** Take `leader` to 0 health with one damage application: a prompt appears. Apply: health becomes 3 (the Athletics modifier), Unconscious is removed if it was applied. A second time in the scene the prompt is not offered (and Apply refuses). Undo sets health back to 0 and gives the use back.
+4. **Resilient Hero, Auto.** Set it to **Auto**. Apply damage that would take `leader` to 0 (for example 9 damage at 6 health): health ends at 3 and a chat note says so, with no Unconscious prompt. Damage that does not reach 0 changes nothing. Once per scene (end the scene to reset).
+5. **Valiant Intervention.** Target `guard` and use *Valiant Intervention* (the test is Athletics against Spiritual defense). On a hit a prompt offers a marker. Apply: `guard` has disadvantage on tests that target `leader`'s allies (roll `guard`'s attack at `ally`: the dialog is pre-set to disadvantage, note "Valiant Intervention"). Tests against `leader` or nobody are unaffected. At the end of `guard`'s next turn the marker is gone. A miss offers nothing. Undo clears it.
+6. **Resolute Stand.** Target `guard` and `thug` together and use *Valiant Intervention*: a card charges 1 focus for the extra target (up to 2, the Leadership ranks). After a hit a second card posts a chat note that the target makes no Reactive Strikes against `leader`'s allies.
+7. **Hardy, Mighty.** Shared with the Agent path (see #29 and #31): maximum health rises by 6 at level 6; hitting with a weapon attack offers the Mighty damage.
+8. **Modes.** Combat Coordination, Valiant Intervention and Resolute Stand default to **Prompt**, Resilient Hero to **Prompt** (Auto changes the damage in place). **Off**: nothing happens. The always-on entry *Valiant Intervention: the marked enemy's disadvantage* can be switched off alone.
+
+**Expect:** each trigger fires once per card; focus is only charged for what was applied.
+**Known limits:** a target's choice to resist the influence of Valiant Intervention (which gives the Leader an advantage) is not an event the module sees; claim that advantage by hand. The Athletics test of Valiant Intervention is matched by its action id (`valiant-intervention`) and uses Spiritual defense through the module's talent list. The 10 feet of movement is the player's. Resilient Hero has no way to be a reaction here: in Prompt mode the damage lands first and the card puts health back. In Auto mode, damage that reaches 0 in two instances applied separately is judged one at a time.
+**Manual talents of this issue:** Imposing Posture (README). Hardy and Mighty were done with the Agent path.
+**Result:** [ ] pass  [ ] fail
+
+## #46 Leader: Officer specialty
+
+**Needs:** a player-owned character `leader` at level 6 (tier 2) with Decisive Command, Authority, Composed, Confident Command, Customary Garb, Relentless March and Synchronized Assault (add them from the Handbook compendium; also Demonstrative Command for step 2), Leadership 3, 4 focus; friendly `ally` (25 feet away), `friend` (35 feet away) and `near` (10 feet away), a hostile `guard`, all with tokens on a scene whose units are feet, in a started combat.
+**Steps:**
+1. **Authority.** Target `ally` and `friend` and use *Decisive Command*: both are within 40 feet, so a card gives both a die (without Authority only a target within 20 feet would be used). Switch Authority to **Off**: the same use skips them with a notice and the picker only offers allies within 20 feet.
+2. **Confident Command.** With it (and Demonstrative Command) the die `leader` gives is a d8. On `leader`'s own Intimidation, Leadership or Persuasion test card a button *Add your command die (d8, 1 focus)* appears; not on Deception. It costs 1 focus and adds the roll to the d20 with a note, once per card.
+3. **Relentless March.** After Decisive Command lands on `ally`, a second prompt offers +10 feet of movement. Apply: `ally` gets an effect "Relentless March: +10 feet of movement" (their sheet's walking rate rises by 10) and a chat note says Exhausted, Slowed and Surprised do not hold them back. The effect ends with the end of `ally`'s next turn (or the scene without a combat). Undo removes it.
+4. **Synchronized Assault.** Target `guard` and use *Synchronized Assault* (a Leadership test against Cognitive defense). On a hit a prompt offers to name allies; Apply: a picker lets you tick up to 6 (Leadership ranks 3, doubled by Authority). On a miss the picker allows 2. A chat note names who strikes `guard` on their next turn. The extra Strike itself is the table's. The offer comes once per card and target; a graze offers nothing.
+5. **Composed, Customary Garb.** Shared with the Envoy path (see #36): maximum focus rises by 2 (tier); with Presentable armor on, Physical and Spiritual defense are +2.
+6. **Modes.** Authority and Confident Command have no prompt of their own: **Off** removes the doubling or the extra step and own-die button. Relentless March and Synchronized Assault default to **Prompt**.
+
+**Expect:** the command die size matches the talents on (d4 + 1 per Demonstrative, Confident, Shrewd).
+**Known limits:** Relentless March adds walking movement only; ignoring Exhausted, Slowed and Surprised is stated in the chat note but not enforced by the module (remove those conditions by hand if they bite). The extra Strike of Synchronized Assault is not tracked. The Handbook asks for a title over at least five people for Authority: that prerequisite is the table's. Synchronized Assault is matched by its action id (`synchronized-assault`) and tests Cognitive defense through the module's talent list.
+**Manual talents of this issue:** Through the Fray, Well Supplied (README). Composed and Customary Garb were done with the Envoy path.
+**Result:** [ ] pass  [ ] fail
+
+## #47 Leader: Politico specialty
+
+**Needs:** a player-owned character `leader` at level 6 (tier 2) with Decisive Command, Cutthroat Tactics, Shrewd Command, Tactical Ploy, Well Dressed and Baleful (add them from the Handbook compendium), Deception 2, 4 focus, an outfit that counts as fashionable; a player-owned `ally`, a hostile `guard`, with tokens, in a started combat.
+**Steps:**
+1. **Shrewd Command.** The die `leader` gives is a d6. On `leader`'s own Deception, Insight or Leadership test card a button *Add your command die (d6, 1 focus)* appears (not on Athletics): it costs 1 focus and adds the roll to the d20 with a note, once per card.
+2. **Cutthroat Tactics.** Give `ally` a die with Decisive Command. As `ally`, roll a test and raise the stakes (the roll dialog's option) so the card has a plot die: next to *Add command die* a second button *Raised the stakes instead of leader's die* appears. Press it with a complication showing on the plot die (a 1 or 2): a prompt for `leader` offers 1 focus (Apply: focus rises by 1, up to the maximum). With a blank or opportunity face nothing is offered. Either way the die is spent and the card remembers it. A card without a plot die shows no second button, and neither does an ally of a Leader without the talent.
+3. **Tactical Ploy.** Target `guard` and use *Tactical Ploy* (a Deception test against Cognitive defense). On a hit a prompt offers to mark `guard`. Apply: a chat note says `guard` loses a reaction (spend it by hand), and `guard`'s next test with an Intellect, Willpower, Awareness or Presence skill is pre-set to disadvantage (note "Tactical Ploy"); that roll spends the marker, so a second test has none. A Strength or Speed test is not affected and does not spend it. A miss offers nothing. Undo clears the marker.
+4. **Well Dressed.** Shared with the Envoy path (see #35): once per scene, the earliest Deception, Leadership or Persuasion test gets advantage while dressed for it.
+5. **Modes.** Cutthroat Tactics, Shrewd Command and Tactical Ploy default to **Prompt**. **Off** on Shrewd Command removes the die step and the own-die button; **Off** on Cutthroat removes the second button. The always-on entry *Tactical Ploy: the marked enemy's disadvantage* can be switched off alone.
+
+**Expect:** the plot die shown on the card decides whether Cutthroat Tactics offers the focus.
+**Known limits:** raising the stakes happens in the roll dialog before the roll; the button only records that the ally did so instead of using the die, and it cannot check that the stakes were raised beyond a plot die being on the card. The lost reaction of Tactical Ploy is a note only. The advantage the Leader gains when the target resists (Tactical Ploy) is not an event the module sees; claim it by hand. Tactical Ploy is matched by its action id (`tactical-ploy`) and tests Cognitive defense through the module's talent list; the disadvantage marker lasts to the end of the scene if unused.
+**Manual talents of this issue:** Baleful (shared, README), Grand Deception, Rumormonger, Set at Odds (README). Well Dressed was done with the Envoy path.
+**Result:** [ ] pass  [ ] fail

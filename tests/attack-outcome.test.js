@@ -170,6 +170,11 @@ test('the Hunter talents that test Cognitive defense are listed, and the ranged 
   assert.equal(isListedTestItem('sharp-eye'), true, 'a test without damage still counts');
 });
 
+test('the Leader talents that test a mind defense are listed', () => {
+  assert.equal(defenseTypeFor(undefined, 'valiant-intervention'), 'spi');
+  assert.equal(isListedTestItem('valiant-intervention'), true);
+});
+
 test('a plain test is measured against the defense of its attribute group', () => {
   assert.deepEqual(ATTRIBUTE_GROUPS, { str: 'phy', spd: 'phy', int: 'cog', wil: 'cog', awa: 'spi', pre: 'spi' });
   assert.equal(defenseForTest(undefined, undefined, 'int'), 'cog');

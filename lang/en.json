@@ -124,7 +124,20 @@
         "protective-bond": "Protective Bond: the companion guards an ally and the bonus moves",
         "feral-connection": "Feral Connection: stronger companion, Survival on its tests",
         "hunters-edge": "Hunter's Edge: the companion has advantage against your quarry",
-        "pack-hunting": "Pack Hunting: Survival ranks on an ally's attack against your quarry"
+        "pack-hunting": "Pack Hunting: Survival ranks on an ally's attack against your quarry",
+        "decisive-command": "Decisive Command: give an ally a command die",
+        "combat-coordination": "Combat Coordination: Decisive Command after a Strike",
+        "demonstrative-command": "Demonstrative Command: a larger command die, your own die on physical and leadership tests",
+        "resilient-hero": "Resilient Hero: land on your Athletics modifier instead of 0 health",
+        "valiant-intervention": "Valiant Intervention: the target tests at a disadvantage against your allies",
+        "resolute-stand": "Resolute Stand: extra Valiant Intervention targets, no Reactive Strikes",
+        "authority": "Authority: doubles the reach and allies of your Leader talents",
+        "confident-command": "Confident Command: a larger command die, your own die on social tests",
+        "relentless-march": "Relentless March: faster allies after Decisive Command",
+        "synchronized-assault": "Synchronized Assault: name the allies who join the strike",
+        "cutthroat-tactics": "Cutthroat Tactics: focus when an ally raises the stakes instead of your die",
+        "shrewd-command": "Shrewd Command: a larger command die, your own die on cunning tests",
+        "tactical-ploy": "Tactical Ploy: the target loses a reaction and tests a mind check at a disadvantage"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -132,6 +145,10 @@
       "hunter": {
         "companion-track": "Animal Bond: the companion's Track sets your quarry",
         "bond-ally": "Protective Bond: the guarded ally's defense bonus"
+      },
+      "leader": {
+        "valiant-disadvantage": "Valiant Intervention: the marked enemy's disadvantage",
+        "tactical-ploy-disadvantage": "Tactical Ploy: the marked enemy's disadvantage"
       }
     },
     "Relay": {
@@ -650,6 +667,68 @@
         "Used": "Pack Hunting was already used on this card.",
         "NoRanks": "{name} has no Survival ranks to add.",
         "NoFocus": "{name} needs {cost} focus for Pack Hunting."
+      },
+      "DecisiveCommand": {
+        "Title": "Decisive Command: {name}",
+        "Summary": "Give {targets} a command die ({cost} focus).",
+        "SummaryPick": "Give an ally a command die ({cost} focus); you pick who when you apply.",
+        "Ignored": "{count} target(s) skipped: not an ally within {range} feet, or over the limit.",
+        "PickTitle": "Decisive Command",
+        "PickLabel": "Who gets a command die?",
+        "NoOne": "No ally within {range} feet.",
+        "NoTarget": "No ally was chosen.",
+        "NoFocus": "Not enough focus ({cost}) for Decisive Command.",
+        "NotGiven": "Could not give {name} a command die."
+      },
+      "CombatCoordination": {
+        "Title": "Combat Coordination: {name}"
+      },
+      "ResilientHero": {
+        "Title": "Resilient Hero: {name}",
+        "Summary": "Set health to {health} (the Athletics modifier) and lift Unconscious. Once per scene.",
+        "Note": "{name} digs deep and stays up at {health} health.",
+        "NoModifier": "{name} has no Athletics modifier to land on.",
+        "Used": "{name} already used Resilient Hero this scene."
+      },
+      "ValiantIntervention": {
+        "Title": "Valiant Intervention: {name} against {target}",
+        "Summary": "{target} tests at a disadvantage against the allies through the end of its next turn.",
+        "RollLabel": "Valiant Intervention"
+      },
+      "ResoluteStand": {
+        "Title": "Resolute Stand: {name}",
+        "Summary": "Pay {count} focus for extra Valiant Intervention targets.",
+        "Ignored": "{count} extra target(s) skipped: beyond your Leadership ranks.",
+        "NoFocus": "{name} needs {count} focus for the extra targets.",
+        "NoteTitle": "Resolute Stand: {name} and {target}",
+        "NoteSummary": "Post a note that {target} makes no Reactive Strikes against the allies until the end of its next turn.",
+        "Note": "{target} makes no Reactive Strikes against {name}'s allies through the end of its next turn."
+      },
+      "RelentlessMarch": {
+        "Title": "Relentless March: {name}",
+        "Summary": "Give {targets} +{bonus} feet of movement through the end of their next turn.",
+        "EffectName": "Relentless March: +{bonus} feet of movement",
+        "Note": "{name} drives {targets} on: +{bonus} feet of movement, and Exhausted, Slowed and Surprised do not hold them back, through the end of their next turn."
+      },
+      "SynchronizedAssault": {
+        "Title": "Synchronized Assault: {name} against {target}",
+        "SummaryHit": "Pick up to {count} allies to join the strike on {target}.",
+        "SummaryMiss": "Pick {count} ally to join the strike on {target}.",
+        "PickTitle": "Synchronized Assault",
+        "PickLabel": "Who strikes {target} on their next turn?",
+        "NoOne": "No allies on the scene.",
+        "NoneChosen": "No ally was chosen.",
+        "Note": "{name} calls the strike on {target}: {allies} get the extra Strike on their next turn."
+      },
+      "CutthroatTactics": {
+        "Title": "Cutthroat Tactics: {name}",
+        "Summary": "{ally} raised the stakes and rolled a complication: recover 1 focus."
+      },
+      "TacticalPloy": {
+        "Title": "Tactical Ploy: {name} against {target}",
+        "Summary": "Mark {target}: no reaction, and its next cognitive or spiritual test is at a disadvantage.",
+        "Note": "{name}'s ploy unsettles {target}: it loses a reaction.",
+        "RollLabel": "Tactical Ploy"
       }
     },
     "AllyTests": {
@@ -697,6 +776,16 @@
       "hea": "health",
       "foc": "focus",
       "inv": "Investiture"
+    },
+    "CommandDie": {
+      "Add": "Add command die ({die} from {name})",
+      "Label": "Command die ({name})",
+      "Own": "Add your command die ({die}, {cost} focus)",
+      "OwnLabel": "Command die ({name})",
+      "Stakes": "Raised the stakes instead of {name}'s die",
+      "NoFocus": "{name} needs {cost} focus to add a command die.",
+      "Failed": "Could not add the command die. See the console for details.",
+      "Note": "{label}: +{rolled} ({die}) added to the d20 roll."
     }
   }
 }

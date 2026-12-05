@@ -44,15 +44,25 @@ export function markedTargets(holder, kind) {
 }
 
 /**
+ * The data a marker of this kind carries for the target, or null when there is no such marker.
+ * @param {any} holder @param {string} kind @param {any} target
+ */
+export function markerData(holder, kind, target) {
+  if (!target?.uuid) return null;
+  const found = normalizeMarkers(listOf(holder, kind)).find((m) => m.target === target.uuid);
+  return found ? (found.data ?? {}) : null;
+}
+
+/**
  * Puts a marker on the holder for a target (replacing an existing one for the same target).
  * @param {any} holder
  * @param {string} kind Letters, digits, dashes and underscores.
  * @param {any} target
- * @param {{ scope?: 'scene' | 'duration', expires?: import('../rules/duration.js').Expiry | null }} [options] Default scope `scene`.
+ * @param {{ scope?: 'scene' | 'duration', expires?: import('../rules/duration.js').Expiry | null, data?: Record<string, string | number | boolean> }} [options] Default scope `scene`.
  */
-export async function setMarker(holder, kind, target, { scope = 'scene', expires = null } = {}) {
+export async function setMarker(holder, kind, target, { scope = 'scene', expires = null, data } = {}) {
   if (!holder?.uuid || !target?.uuid) return false;
-  const marker = { target: target.uuid, scope, ...(expires ? { expires } : {}) };
+  const marker = { target: target.uuid, scope, ...(expires ? { expires } : {}), ...(data ? { data } : {}) };
   return (await write(holder, kind, withMarker(listOf(holder, kind), marker))).ok;
 }
 

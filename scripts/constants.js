@@ -60,6 +60,12 @@ export const MODULE_HOOKS = Object.freeze({
   pacified: `${MODULE_ID}.pacified`,
   /** `{ actor, quarry }`: the actor's quarry dropped to 0 health (core/quarry.js); `actor` is the Hunter. */
   quarryDown: `${MODULE_ID}.quarryDown`,
+  /** `{ actor, ally, message, complication }`: an ally said they raised the stakes instead of rolling `actor`'s command die (core/command-die.js). */
+  commandDieDeclined: `${MODULE_ID}.commandDieDeclined`,
+  /** `{ actor, targets, size }`: the Leader's Decisive Command gave `targets` (actors) a command die of this size. */
+  commandGiven: `${MODULE_ID}.commandGiven`,
+  /** `{ actor, target }`: the Leader's Valiant Intervention took hold of `target`. */
+  valiantLanded: `${MODULE_ID}.valiantLanded`,
   /** `(featureId, newMode, oldMode)`, fired on every client when the mode map changes. */
   modeChanged: `${MODULE_ID}.modeChanged`,
 });

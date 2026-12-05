@@ -19,6 +19,8 @@ roll modifiers) comes first; the automations themselves follow milestone by mile
 - Hunters get two small sheet buttons: a crosshair (*Quarry*) to pick or end the quarry from the targeted token, and a paw
   (*Companion*, with Animal Bond) to link the animal companion that Animal Bond, Protective Bond, Feral Connection and Hunter's
   Edge work on.
+- Leaders give allies a command die (Decisive Command): the ally's next test card shows an *Add command die* button, and the Leader
+  talents that grow the die add a button for the Leader's own die on their cards.
 - Items are matched by `system.id`, item type, `system.power` and `system.modality`, never by name.
 
 ## Manual talents
@@ -55,6 +57,16 @@ handle them.
 - Sidestep (Assassin): an extra reaction that may only be used to Dodge, and action economy is not tracked.
 - Deadly Trap (Tracker): placing and triggering traps is run by the GM at the table.
 - Experienced Trapper (Tracker): foraging and tool-making upgrades, and the trap upgrades that follow Deadly Trap.
+
+**Leader**
+
+- Imposing Posture (Champion): resisting influence is not an event the module can see, so the Disoriented rider is applied by hand.
+- Through the Fray (Officer): grants an ally an extra action, and action economy is not tracked.
+- Well Supplied (Officer): requisitioning supplies is narrative, and the expertise is a build choice.
+- Grand Deception (Politico): a narrative ruse the GM judges for plausibility.
+- Rumormonger (Politico): a situational social bonus, and the expertise is a build choice.
+- Set at Odds (Politico): hostility between targets is a narrative result.
+- Baleful (Politico): shared with the Agent path, see above.
 
 ## Requirements
 

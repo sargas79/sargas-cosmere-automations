@@ -29,6 +29,7 @@ import { clearMarker, hasMarker, markedTargets, setMarker } from './core/markers
 import { distanceBetween, isAllyWithin, plotRolls } from './core/plot-die.js';
 import { addDamageRider, hasRider } from './core/damage-riders.js';
 import { alliesOf, isAlly } from './core/allies.js';
+import { commandDieSize, giveCommandDie, heldDice, takeCommandDie } from './core/command-die.js';
 import { giveFocus, registerFocusBonus } from './core/focus.js';
 import { isAppropriatelyDressed, isFashionable } from './core/outfit.js';
 import { clearQuarry, getQuarry, isQuarry, quarryHolders, setQuarry } from './core/quarry.js';
@@ -105,6 +106,8 @@ export const api = {
   companion: { get: getCompanion, set: setCompanion, clear: clearCompanion, ownersOf, isCompanionOf, distance: companionDistance, within: companionWithin },
   /** Quarry of a Hunter (an actor marker): `quarry.get(hunter)`, `set(hunter, target)`, `clear(hunter)`, `is(hunter, other)`, `holders(target)`. */
   quarry: { get: getQuarry, set: setQuarry, clear: clearQuarry, is: isQuarry, holders: quarryHolders },
+  /** Command die of a Leader: `commandDie.give(leader, ally)`, `take`, `held(actor)`, `size(leader)`; the ally's card gets an *Add command die* button. */
+  commandDie: { give: giveCommandDie, take: takeCommandDie, held: heldDice, size: commandDieSize },
   /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
   handbookIds: HANDBOOK_IDS,
   matchFor,
