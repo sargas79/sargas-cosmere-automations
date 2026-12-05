@@ -1221,3 +1221,34 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** only a hit that is still unresolved at card time is offered (a graze chosen later on the damage card is not); the Hardened Defense effect itself, and the rule that Physical defense benefits from one Tension surge at a time, are the infusion module's.
 **Manual talents of this issue:** Cloth Mastery and Surface Tension (README); Clothsmith, Extended Tension, Fine Control, Rigged Weaponry and Stormlight Reclamation are infusion features.
 **Result:** [ ] pass  [ ] fail
+
+## #82 Truthwatcher: bond talents and Spiritual Healing
+
+**Needs:** a player-owned `seer` with the Truthwatcher Ideals (First to Fourth, goal items from the Handbook compendium), the talent Spiritual Healing, a healing action (for example the Progression Regrowth heal or *Recover*), Investiture 5; an allied `buddy` with a token, some focus missing.
+**Steps:**
+1. **Ideals.** Complete the Second Ideal goal: a prompt offers Empowered; *Enhance* then costs no Investiture. This is the shared Ideal code of #58 and #59, so only check that the Truthwatcher ids are recognised (the goal id ends in `-truthwatcher`).
+2. **Offer.** Target `buddy` and use a healing action with `seer`: when the heal card appears, a prompt offers Spiritual Healing. With `seer`'s Investiture under 2, or for a card made by another character's item or a non-heal card, no prompt.
+3. **Apply.** Apply the prompt: 2 Investiture is paid (less what the action itself already took), `buddy` gains half the card's heal total (rounded up) as focus, never past their maximum, and a note appears on the card. Do not press Apply on the card's health. Undo gives back the focus and the Investiture and removes the note.
+4. **No target.** Use *Recover* with no target: the focus goes to `seer`.
+5. **Mode.** Default **Prompt**. **Off**: no prompt.
+
+**Expect:** Investiture is never charged twice for the same use; applying health from the card too is up to the table.
+**Known limits:** the module cannot stop the card's own health button, and it does not check that the target is willing. A healing rider added after the prompt (Applied Medicine) counts, because the total is read when you press Apply.
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README). Invested, Deepened Bond, Take Squire and Wound Regeneration are the shared bond talents checked in #59.
+**Result:** [ ] pass  [ ] fail
+
+## #83 Truthwatcher: Enlightened talents and the d20 pool
+
+**Needs:** a player-owned `seer` (tier 2) with the talents Glimpse the Future, Alter Fortune and Vision Void (Handbook compendium), Investiture 5, with a token; an allied `buddy` and a hostile `foe` with tokens near each other in a scene (`foe` within 30 feet of `seer`, then further); a second client or user for `buddy` if possible.
+**Steps:**
+1. **Alter Fortune, refill.** Long rest `seer`: a whispered roll shows 3 d20s (1 + tier) and the numbers are stored (`flags.sargas-cosmere-automations.d20Pools.alter-fortune`). A second long rest rolls new ones; a short rest does nothing.
+2. **Replace d20.** Have `buddy` and then `foe` roll a test (skill or attack): the card gets a *Replace d20 (Alter Fortune, seer)* button for `seer`'s player (or the GM with `seer` controlled), whose tooltip lists the numbers left. `seer`'s own test cards get none. Pressing it asks which number (skipped with one number), puts it on the d20 that counts (the kept die with advantage), recomputes the total, adds a note, and removes the number. The button is gone on that card afterwards.
+3. **Outcome re-read.** Do it on an attack card against a target: if the new total flips hit and miss, the card's result and the module's outcome announcement follow the new total (features that already acted on the old result are not undone).
+4. **Vision Void.** Give `seer` Vision Void and have `foe` own the talent Alter Fortune with a pool: `foe`'s button no longer shows on `seer`'s cards or on `buddy`'s while `buddy` is inside `seer`'s spren bond range (30 feet, 100 with Deepened Bond). Move `buddy` out of range: the button returns. `foe`'s own allies are unaffected.
+5. **Glimpse the Future.** On `seer`'s own d20 test card a prompt offers the talent when `seer` has Investiture. Apply with Investiture 5: with a plot die on the card it asks how many dice (1 or 2) and which, takes that many Investiture, rerolls them, and the card shows the new d20 and plot die with a note. Undo puts the old faces back and refunds the Investiture. A second prompt in the same round (in a started combat) is refused with a message; outside combat there is no limit.
+6. **Modes.** Alter Fortune and Glimpse the Future default to **Prompt**; Vision Void to **Auto**. **Off** hides the buttons and prompts (and Vision Void then protects nobody).
+
+**Expect:** Investiture is charged once, per die; a pool number is spent once; a card takes one Alter Fortune replacement per Truthwatcher.
+**Known limits:** whether `seer` senses the roller, and that the replacement is made as a reaction, is the table's call. Glimpse only rerolls the d20 and the plot die of the test card, not damage dice. Rerolling or replacing after an attack's hit has already triggered other features does not undo them. Dice So Nice animation for Glimpse needs that module.
+**Manual talents of this issue:** Future Sight and Search the Past (README); the second paragraph of Vision Void (enemies never seeing visions of an event) is played at the table.
+**Result:** [ ] pass  [ ] fail

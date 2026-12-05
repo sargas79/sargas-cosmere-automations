@@ -118,6 +118,9 @@ handle them.
 - Through the Stone and Tunneling (Cohesion): infusion features; sargas-cosmere-infusion handles them.
 - Cloth Mastery and Surface Tension (Tension): narrative shaping played at the table.
 - Clothsmith, Extended Tension, Fine Control, Rigged Weaponry and Stormlight Reclamation (Tension): infusion features; sargas-cosmere-infusion handles them (the extra die on a weapon made with Tension is added by hand).
+- Third Ideal and Fourth Ideal (Truthwatcher): the Shardblade and Shardplate rewards are handled at the table.
+- Future Sight (Truthwatcher): the visions are the GM's to give; nothing to automate.
+- Search the Past (Truthwatcher): a narrative vision after a Lore test, played at the table.
 
 ## Requirements
 

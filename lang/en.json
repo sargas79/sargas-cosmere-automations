@@ -1174,6 +1174,31 @@
         "AskLabel": "Investiture to spend (rounds it burns)",
         "NoInvestiture": "{name} has no Investiture to spend.",
         "Cancelled": "Nothing was set alight."
+      },
+      "SpiritualHealing": {
+        "Title": "Spiritual Healing: {name}",
+        "Summary": "Pay {cost} Investiture to give focus in place of the health on this card. Do not apply the health.",
+        "NoHealing": "The card has no healing to turn into focus.",
+        "NoInvestiture": "{name} does not have {cost} Investiture for that.",
+        "Note": "Spiritual Healing: {name} turned the healing into {amount} focus per target."
+      },
+      "AlterFortune": {
+        "Label": "Alter Fortune"
+      },
+      "GlimpseTheFuture": {
+        "Title": "Glimpse the Future: {name}",
+        "Summary": "Spend Investiture to reroll some of this test's dice, once per round. The new numbers stand.",
+        "NoInvestiture": "{name} does not have Investiture for that.",
+        "CountTitle": "Glimpse the Future",
+        "CountLabel": "How many dice to reroll?",
+        "Cancelled": "Nothing was rerolled.",
+        "PickTitle": "Glimpse the Future",
+        "PickLabel": "Which dice to reroll?",
+        "DieD20": "The d20",
+        "DiePlot": "The plot die",
+        "UsedThisRound": "{name} already used Glimpse the Future this round.",
+        "Note": "Glimpse the Future: {name} spent {count} Investiture and rerolled. The total is now {total}.",
+        "NoteUndone": "Glimpse the Future by {name} was undone. The total is back to {total}."
       }
     },
     "AllyTests": {
@@ -1267,6 +1292,15 @@
       "NoFocus": "{name} needs {cost} focus to add a command die.",
       "Failed": "Could not add the command die. See the console for details.",
       "Note": "{label}: +{rolled} ({die}) added to the d20 roll."
+    },
+    "D20Pool": {
+      "RollFlavor": "{label}: d20s set aside for {name}",
+      "Button": "Replace d20 ({label}, {name})",
+      "Tooltip": "Numbers left: {values}",
+      "PickTitle": "{label}",
+      "PickLabel": "Which number takes the place of the d20?",
+      "Note": "{label}: {name} swapped the d20 from {from} to {to}. The total is now {total}.",
+      "Failed": "The d20 could not be replaced. See the console for details."
     }
   }
 }
