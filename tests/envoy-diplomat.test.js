@@ -97,12 +97,12 @@ test('applying Steadfast Challenge disorients the target, marks it, announces it
   assert.equal(hasMarker(enemy, CHALLENGED_BY, envoy), false);
 });
 
-test('a challenged enemy attacks the Envoy at a disadvantage until the marker goes', async () => {
+test('a challenged enemy tests against the Envoy at a disadvantage until the marker goes', async () => {
   const mods = () => registry.collect('targetRollMods', envoy, { isAttack: true, attacker: enemy, target: envoy });
   assert.equal(mods().length, 0);
   await steadfastHandler.apply({ actor: envoy, data: { targetUuid: 'Actor.enemy' } });
   assert.deepEqual(mods().map((m) => m.modifier.disadvantage), [true]);
-  assert.equal(registry.collect('targetRollMods', envoy, { isAttack: false, attacker: enemy, target: envoy }).length, 0);
+  assert.equal(registry.collect('targetRollMods', envoy, { isAttack: false, attacker: enemy, target: envoy }).length, 1);
   assert.equal(registry.collect('targetRollMods', envoy, { isAttack: true, attacker: ally, target: envoy }).length, 0);
 });
 

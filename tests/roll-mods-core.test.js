@@ -274,3 +274,25 @@ test('an evaluated roll or a non-d20 roll is left alone', () => {
   const notD20 = { terms: [{ faces: 6 }], options: {}, data: { context: 'Skill', source: actor } };
   assert.doesNotThrow(() => onPreRoll(notD20, actor, { data: notD20.data }));
 });
+
+test('a plain skill test with a target also asks the target for its modifiers, and says whether it is an attack', () => {
+  const seen = [];
+  feature('guard', undefined, { targetMods: (ctx) => { seen.push({ isAttack: ctx.isAttack, attacker: ctx.attacker?.name, skillId: ctx.skillId }); return { disadvantage: true, label: 'against the guard' }; } });
+  const roller = { ...actorOwning(), name: 'Roller' };
+  const defender = { ...actorOwning('has-guard'), name: 'Defender' };
+  targets = [{ actor: defender }];
+  const roll = fakeRoll({ data: { context: 'Skill', source: roller, skill: { id: 'prc', attribute: 'awa' } } });
+  onPreRoll(roll, roller, { data: roll.data, actor: roller });
+  assert.deepEqual(seen, [{ isAttack: false, attacker: 'Roller', skillId: 'prc' }]);
+  assert.equal(roll.options.advantageMode, 'disadvantage');
+  assert.deepEqual(roll.options[MOD].notes.map((n) => n.label), ['against the guard']);
+});
+
+test('a target feature that only concerns attacks can tell a plain test apart', () => {
+  feature('guard', undefined, { targetMods: (ctx) => (ctx.isAttack ? { bonus: -1 } : null) });
+  const roller = actorOwning();
+  targets = [{ actor: actorOwning('has-guard') }];
+  const roll = fakeRoll({ data: { context: 'Skill', source: roller } });
+  onPreRoll(roll, roller, { data: roll.data, actor: roller });
+  assert.equal(roll.options[MOD], undefined, 'nothing to apply');
+});

@@ -684,7 +684,7 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 9. **Modes.** Set Steadfast Challenge, Calm Appeal and Practiced Oratory to **Auto**: effects apply without the card. **Off**: nothing happens.
 
 **Expect:** each talent acts only on its own trigger; Disoriented is the module's timed condition.
-**Known limits:** a pacified character does not stop being pacified when attacked: clear the marker by hand (`api.markers.clear`). The disadvantage covers attacks against `envoy`, not other kinds of test. The action id is assumed to equal the talent id (`steadfast-challenge`): if no prompt appears, check the id of the action the talent grants.
+**Known limits:** a pacified character does not stop being pacified when attacked: clear the marker by hand (`api.markers.clear`). The action id is assumed to equal the talent id (`steadfast-challenge`): if no prompt appears, check the id of the action the talent grants.
 **Manual talents of this issue:** Withering Retort, High Society Contacts (README).
 **Result:** [ ] pass  [ ] fail
 
@@ -723,4 +723,15 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Expect:** each trigger fires once per card; focus is only charged for what was applied.
 **Known limits:** "can influence" and distance for Sound Advice are left to the table (any ally of the roller with a button); Guiding Oration measures 10 feet between tokens on the scene; Gain Advantage results are seen only when the roll has a target. The marker is spent by the next test with `guard` targeted, whichever skill it uses. Foresight is manual.
 **Manual talents of this issue:** Foresight (README). Mighty was done with the Agent path.
+**Result:** [ ] pass  [ ] fail
+
+## #38 Hunter building blocks: companion link, tests against a target
+
+**Needs:** a player-owned character `hunter` with Animal Bond (add it from the Handbook compendium), an NPC `wolf` with a token on the scene, a second NPC `guard`, and a player-owned `envoy` with Steadfast Challenge in a started combat.
+**Steps:**
+1. **Companion link.** Open `hunter`'s sheet: a paw button in the window header opens *Companion*. With nothing targeted it only says to target the companion. Target `wolf`'s token and press it again: choose *Link wolf as the companion* and confirm. Console: `game.modules.get('sargas-cosmere-automations').api.companion.get(game.actors.getName('hunter'))` returns the wolf; `api.companion.ownersOf(wolf)` returns the hunter; `api.companion.within(hunter, 10)` is `true` with the two tokens 10 feet apart or less (center to center) and `false` farther away. Open the dialog again: *End the link* removes it. The button only shows on sheets of characters that own Animal Bond.
+2. **Disadvantage on every test.** Use Steadfast Challenge with `envoy` against `guard` until it lands (Disoriented is applied). Have `guard` roll a skill test (not an attack) with `envoy`'s token targeted: the roll dialog is pre-set to disadvantage, with the note "Steadfast Challenge". An attack at `envoy` does the same. A test with another token targeted, or none, has no disadvantage. When the effect ends (end of `guard`'s next turn) the disadvantage is gone.
+
+**Expect:** the link survives a reload and a re-render of the sheet.
+**Known limits:** distances are measured between the first token of each actor on the current scene; a companion without a token is never "near".
 **Result:** [ ] pass  [ ] fail

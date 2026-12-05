@@ -522,6 +522,15 @@
     "AllyTests": {
       "Failed": "That action failed. See the console for details."
     },
+    "Companion": {
+      "Button": "Companion",
+      "Title": "Companion: {name}",
+      "LinkTarget": "Link {name} (your target) as the companion",
+      "Clear": "End the link to {name}",
+      "Current": "The companion now is {name}.",
+      "None": "No companion is linked.",
+      "NeedTarget": "Target the companion's token first."
+    },
     "Outfit": {
       "Button": "Outfit",
       "Title": "Outfit: {name}",

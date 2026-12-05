@@ -31,6 +31,7 @@ import { addDamageRider, hasRider } from './core/damage-riders.js';
 import { alliesOf, isAlly } from './core/allies.js';
 import { giveFocus, registerFocusBonus } from './core/focus.js';
 import { isAppropriatelyDressed, isFashionable } from './core/outfit.js';
+import { clearCompanion, companionDistance, companionWithin, getCompanion, isCompanionOf, ownersOf, setCompanion } from './core/companion.js';
 
 export const api = {
   /** The feature registry: `register(descriptor)`, `list()`, `get(id)`, `isActive(feature)`... */
@@ -99,6 +100,8 @@ export const api = {
   focus: { give: giveFocus, registerBonus: registerFocusBonus },
   /** What a character wears (Presentable armor or the sheet's outfit toggles). */
   outfit: { isFashionable, isAppropriatelyDressed },
+  /** Companion link: `companion.get(owner)`, `set(owner, companion)`, `clear(owner)`, `ownersOf(companion)`, `within(owner, feet)` (token distance). */
+  companion: { get: getCompanion, set: setCompanion, clear: clearCompanion, ownersOf, isCompanionOf, distance: companionDistance, within: companionWithin },
   /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
   handbookIds: HANDBOOK_IDS,
   matchFor,
