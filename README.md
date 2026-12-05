@@ -113,6 +113,7 @@ handle them.
 - Soaring Destruction (Skybreaker): the extra action after a Basic Lashing is played at the table.
 - Aerial Squadron, Flying Ace, Group Flight, Master of the Skies and Multiple Lashings (Gravitation): infusion features; sargas-cosmere-infusion handles them (the melee attack Flying Ace pays focus for is made by hand).
 - Stable Flight (Gravitation): the system adds no flying penalty to ranged attacks, so there is nothing to lift.
+- Third Ideal and Fourth Ideal (Stoneward): the Shardblade and Shardplate rewards are handled at the table.
 
 ## Requirements
 

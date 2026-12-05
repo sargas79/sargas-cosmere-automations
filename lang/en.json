@@ -175,6 +175,7 @@
         "searing-dust-storm": "Searing Dust Storm: spend Investiture to start a dust cloud",
         "edgedancers-grace": "Edgedancer's Grace: Dodge costs no focus while you have Investiture",
         "elsecallers-perspicacity": "Elsecaller's Perspicacity: advantage on Deduction and reaction tests while you have Investiture",
+        "cohesive-teamwork": "Cohesive Teamwork: give an ally an advantage after Gain Advantage, and keep from being knocked Prone",
         "abr": {
           "slick-combatant": "Slick Combatant: an extra die on a melee hit while infused with Abrasion",
           "slippery-target": "Slippery Target: Reactive Strikes against you have a disadvantage, no grazes while infused"
@@ -239,6 +240,7 @@
         "living-soulcasting-kill": "Living Soulcasting: offer Dead when its damage takes a character to 0 health"
       },
       "radiant": {
+        "cohesive-teamwork-ally": "Cohesive Teamwork: the marked ally's advantage",
         "searing-dust-storm-hit": "Searing Dust Storm: extra damage to enemies in the cloud"
       }
     },
@@ -1081,6 +1083,17 @@
         "AskLabel": "Distance to the target in feet (one Investiture per {rate} feet, rounded up)",
         "CostLabel": "Lashing Shot: {feet} feet at {rate} feet per Investiture",
         "NoInvestiture": "{name} needs {cost} Investiture for that shot."
+      },
+      "CohesiveTeamwork": {
+        "Title": "{name}: Cohesive Teamwork",
+        "Summary": "Pick an ally to get an advantage on their next test against {target}. Until the end of your next turn, if you stand on stone, you also stay on your feet and cannot be moved against your will.",
+        "NoOne": "No ally is on the scene to take the advantage.",
+        "PickTitle": "Cohesive Teamwork",
+        "PickLabel": "Which ally gets an advantage against {target}?",
+        "RollLabel": "Cohesive Teamwork",
+        "StoneTitle": "Cohesive Teamwork",
+        "StoneText": "Is {name} standing on stone? Then Prone is lifted.",
+        "Note": "{name} holds the line and stays on their feet."
       },
       "Realmwalker": {
         "Note": "Realmwalker: succeeds without a roll"

@@ -1178,3 +1178,18 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module does not check that the target was moved into a solid surface or the Avoid Danger test itself; the Lashing Shot attack roll and its damage are the Handbook's. Flying Ace is found by the talent item being on the sheet, whatever its mode in sargas-cosmere-infusion.
 **Manual talents of this issue:** Stable Flight (README). Aerial Squadron, Flying Ace, Group Flight, Master of the Skies and Multiple Lashings are infusion features.
 **Result:** [ ] pass  [ ] fail
+
+## #78 Stoneward: bond talents and Cohesive Teamwork
+
+**Needs:** a player-owned `stone` with the Stoneward Ideals (First to Fourth, goal items from the Handbook compendium), the talent Cohesive Teamwork, Investiture 3; an allied `buddy` and a hostile `foe`, all with tokens in a scene.
+**Steps:**
+1. **Ideals.** Complete the Second Ideal goal: a prompt offers Empowered; *Enhance* then costs no Investiture. This is the shared Ideal code of #58 and #59, so only check that the Stoneward ids are recognised (the goal id ends in `-stoneward`).
+2. **Offer.** Target `foe` and use the basic *Gain Advantage* action with `stone`, passing and failing: both times a prompt offers Cohesive Teamwork. Set `stone`'s Investiture to 0: no prompt.
+3. **Apply.** Apply the prompt: a question lists the allies on the scene; pick `buddy`. `buddy`'s next test with `foe` targeted shows an advantage line "Cohesive Teamwork", and the first test they make against `foe` (any result) uses it up. Undo before that removes it again. Closing the question still applies the Prone part below.
+4. **Prone.** With the prompt applied, give `stone` Prone before the end of their next turn: the GM client asks whether `stone` is standing on stone; Yes lifts Prone with a chat note, No leaves it. After the end of `stone`'s next turn, Prone is left alone.
+5. **Mode.** Default **Prompt**. **Off**: nothing happens.
+
+**Expect:** the advantage is one-shot, and for one ally only.
+**Known limits:** the module does not check whether the ally is near `foe` or whether `stone` stands on stone (the question asks), and it does not stop the Stoneward from being moved against their will (the prompt says so).
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README). Invested, Deepened Bond, Take Squire and Wound Regeneration are the shared bond talents checked in #59.
+**Result:** [ ] pass  [ ] fail
