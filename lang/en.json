@@ -173,6 +173,7 @@
         "fourth-ideal": "Fourth Ideal: offer Empowered when the goal completes",
         "second-ideal-enhance": "Second Ideal: Enhance costs no Investiture",
         "searing-dust-storm": "Searing Dust Storm: spend Investiture to start a dust cloud",
+        "edgedancers-grace": "Edgedancer's Grace: Dodge costs no focus while you have Investiture",
         "abr": {
           "slick-combatant": "Slick Combatant: an extra die on a melee hit while infused with Abrasion",
           "slippery-target": "Slippery Target: Reactive Strikes against you have a disadvantage, no grazes while infused"
@@ -182,6 +183,12 @@
           "devastating-division": "Devastating Division: one more damage die on Division",
           "eroding-escape": "Eroding Escape: spend Investiture to end Restrained or Immobilized effects",
           "igniting-division": "Igniting Division: set a Division target alight"
+        },
+        "prg": {
+          "from-the-brink": "From the Brink: pay Investiture to bring a character back Unconscious",
+          "injury-regrowth": "Injury Regrowth: pay Investiture to heal an injury",
+          "reliable-progression": "Reliable Progression: Progression dice read at least your ranks",
+          "swift-regeneration": "Swift Regeneration: bigger Regenerate heal, Progression modifier on injury rolls"
         }
       },
       "envoy": {
@@ -965,6 +972,27 @@
         "HitSummary": "If {name} stands in {owner}'s cloud and has not taken damage there this round, add {amount} damage.",
         "Label": "Searing Dust Storm",
         "Already": "{name} already took the cloud's bonus damage this round."
+      },
+      "EdgedancersGrace": {
+        "CostLabel": "Edgedancer's Grace"
+      },
+      "FromTheBrink": {
+        "Title": "{name}: From the Brink",
+        "Summary": "Spend {cost} Investiture to bring the targeted character back Unconscious with 0 health. The table confirms they fell within the last minute and are willing.",
+        "NeedTarget": "Target the character to revive.",
+        "NoInvestiture": "{name} needs {cost} Investiture.",
+        "Failed": "{name} could not be revived. See the console for details."
+      },
+      "InjuryRegrowth": {
+        "Title": "{name}: Injury Regrowth",
+        "Summary": "Spend Investiture ({temporary} for a temporary injury, {permanent} for a permanent one) to heal an injury of the targeted character, or your own.",
+        "PickTitle": "Injury Regrowth: {name}",
+        "PickLabel": "Injury to heal",
+        "Option": "{name} ({cost} Investiture)",
+        "Nothing": "{name} has no injury that can be paid for.",
+        "NoInvestiture": "{name} needs {cost} Investiture.",
+        "Cancelled": "No injury was chosen.",
+        "Failed": "The injury could not be removed. See the console for details."
       },
       "SlickCombatant": {
         "Title": "{name}: Slick Combatant",

@@ -96,6 +96,11 @@ handle them.
 - Gout of Flame (Division): check the action's area and cost on the Handbook item.
 - Inescapable Spark and Spark Sending (Division): range and targeting rules, kept in mind at the table.
 - Unleashed Entropy (Division): an action saving and a difficulty note, handled by hand.
+- Third Ideal and Fourth Ideal (Edgedancer): the Shardblade and Shardplate rewards are handled at the table.
+- Explosive Growth (Progression): check the Handbook action in v13.
+- Font of Life (Progression): an action saving, handled by hand.
+- Overgrowth (Progression): narrative plant growth, handled by the GM.
+- Extended Regrowth (Progression): an infusion feature; sargas-cosmere-infusion handles it.
 
 ## Requirements
 

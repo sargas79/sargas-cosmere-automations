@@ -52,6 +52,12 @@ function rolledSubjects(roll, source, config) {
   return actor ? [{ actor, roll, item: isActor ? null : source, config }] : [];
 }
 
+/** The roller of a damage roll: the owner of the item it came from. @param {any} roll @param {any} source @param {any} config */
+function damageSubjects(roll, source, config) {
+  const actor = source?.documentName === 'Actor' ? source : (config?.actor ?? source?.actor ?? null);
+  return actor ? [{ actor, roll, item: source?.documentName === 'Actor' ? null : source, config }] : [];
+}
+
 /** @type {Record<string, HookAdapter>} */
 export const HOOK_ADAPTERS = {
   // Item use: (item, options)
@@ -173,6 +179,12 @@ export const HOOK_ADAPTERS = {
   // A skill or item d20 roll was evaluated: (roll, source, config). The subject is the roller.
   skillRolled: { event: SYSTEM_HOOKS.skillRoll, pre: false, subjects: ([roll, source, config]) => rolledSubjects(roll, source, config) },
   itemRolled: { event: SYSTEM_HOOKS.itemRoll, pre: false, subjects: ([roll, source, config]) => rolledSubjects(roll, source, config) },
+  // A damage or healing roll was built (before it is rolled) or evaluated (before the card reads it): (roll, source, config). The
+  // subject is the owner of the item that rolled; `ctx.roll` can be edited in place.
+  preDamageRolled: { event: SYSTEM_HOOKS.preDamageRoll, pre: false, subjects: ([roll, source, config]) => damageSubjects(roll, source, config) },
+  damageRolled: { event: SYSTEM_HOOKS.damageRoll, pre: false, subjects: ([roll, source, config]) => damageSubjects(roll, source, config) },
+  // The injury roll of a character is about to be rolled: (roll, actor). `ctx.roll` can take another term.
+  preInjuryRoll: { event: SYSTEM_HOOKS.preInjuryTypeRoll, pre: false, subjects: ([roll, actor]) => (actor ? [{ actor, roll }] : []) },
   // This module's timing hooks (fired on the active GM client): (payload)
   turnStart: { event: MODULE_HOOKS.turnStart, pre: false, subjects: ([payload]) => payloadSubjects(payload) },
   turnEnd: { event: MODULE_HOOKS.turnEnd, pre: false, subjects: ([payload]) => payloadSubjects(payload) },

@@ -1050,3 +1050,33 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module does not check that Division was the attack made, apart from the action id (`division` or `division-attack`) and the surge power (`dvs`) for the talents. The burning area, its spread, the Division test the talent may need and the opposed test to put the fire out stay at the table (sargas-cosmere-infusion has no tracking for them either). Eroding Escape only lists Restrained and Immobilized effects; effects that add a disadvantage to physical tests are ended by hand, and an effect whose source remains returns by the GM's call.
 **Manual talents of this issue:** Gout of Flame, Inescapable Spark, Spark Sending, Unleashed Entropy (README).
 **Result:** [ ] pass  [ ] fail
+
+## #65 Edgedancer: Edgedancer's Grace
+
+**Needs:** a player-owned `dancer` with the Edgedancer's Grace talent (Handbook compendium), the *Dodge* action (basic actions), Investiture 2 of 5, focus 3, a token on a scene.
+**Steps:**
+1. **Free Dodge.** Use *Dodge*: the consume dialog shows 0 focus to spend and a note says Edgedancer's Grace lowered it. Confirm: focus stays at 3.
+2. **No Investiture.** Set Investiture to 0 and open *Dodge* again: the usual 1 focus is shown, no note.
+3. **Other actions.** *Avoid Danger* and *Enhance* show their usual costs. A character without the talent pays focus for Dodge as usual.
+4. **Mode.** Defaults to **Auto**. **Off**: Dodge costs 1 focus again.
+
+**Expect:** only the consume dialog is changed.
+**Known limits:** the Handbook gives the free Dodge to the extra reaction only; the system does not count reactions, so every Dodge while there is Investiture is free and the table keeps to the one extra reaction per turn. Avoid Danger costs no focus in the Handbook action, so the talent changes nothing there. A use that skips the dialog consumes nothing in this system version.
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README, as for every order). The four Ideals and the shared bond talents come from #58 and #59.
+**Result:** [ ] pass  [ ] fail
+
+## #66 Progression surge talents
+
+**Needs:** a player-owned `grower` with the Progression power (Progression skill 3 ranks gives a d8), the talents From the Brink, Injury Regrowth, Reliable Progression and Swift Regeneration (Handbook compendium), the *Regenerate* action, Investiture 6, tier 2; a friendly `patient` with a temporary injury and a permanent injury (injury items) and a token each, in a started combat.
+**Steps:**
+1. **Injury Regrowth.** Target `patient`, use the *Injury Regrowth* talent: a prompt; Apply opens a list of the two injuries with their cost (2 for temporary, 3 for permanent; death is never listed). Pick one: Investiture drops by that cost and the injury item is gone. With nothing targeted it acts on `grower`. With too little Investiture an injury is not offered; with none payable an error note appears.
+2. **From the Brink.** Give `patient` the dead status (token HUD skull) and target them, use *From the Brink*: Apply spends 3 Investiture, removes the dead status, adds Unconscious and sets health to 0. Undo puts the status and health back and returns the Investiture. With no target, or under 3 Investiture, an error note appears and nothing is paid.
+3. **Reliable Progression.** Use a Progression action that rolls dice (for example Explosive Growth, from the compendium) several times: no die on the damage card shows less than 3 (the ranks); a die that rolled higher is untouched, and the card total matches the dice. Without the talent low dice stay low.
+4. **Swift Regeneration, heal.** Use *Regenerate* (formula 1d6 + tier): the roll is now a d8 plus the Progression modifier when that heals more on average (it also shows the ranks floor if Reliable Progression is on). With Progression 1 rank, or when the Handbook action's formula is not the plain `1d6 + tier`, the roll is the Handbook's own.
+5. **Swift Regeneration, injuries.** With Investiture 1 or more, roll an injury for `grower` (resource bar): the injury roll formula ends with the Progression modifier. At 0 Investiture it does not.
+6. **Modes.** From the Brink and Injury Regrowth default to **Prompt**; Reliable Progression and Swift Regeneration to **Auto**. **Off**: nothing happens.
+
+**Expect:** the Progression base action and the infusion talents need nothing from this module.
+**Known limits:** the module cannot tell whether a die comes from the Progression ranks except by the item (power Progression, or the ids explosive-growth, overgrowth and swift-regeneration) and its own Regenerate roll; the Handbook text lets the player choose to change a die, the module always does since it never hurts. The healing that Regrowth gives to others and the injury bonus for infused allies are sargas-cosmere-infusion's. Whether the revived character died in the last minute and is willing, and whether the Handbook items already take Investiture for these talents (so it would be paid twice), are the table's call. The Death injury item is left as it is.
+**Manual talents of this issue:** Explosive Growth, Font of Life, Overgrowth (README); Extended Regrowth belongs to sargas-cosmere-infusion.
+**Result:** [ ] pass  [ ] fail
