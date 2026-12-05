@@ -1252,3 +1252,18 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** whether `seer` senses the roller, and that the replacement is made as a reaction, is the table's call. Glimpse only rerolls the d20 and the plot die of the test card, not damage dice. Rerolling or replacing after an attack's hit has already triggered other features does not undo them. Dice So Nice animation for Glimpse needs that module.
 **Manual talents of this issue:** Future Sight and Search the Past (README); the second paragraph of Vision Void (enemies never seeing visions of an event) is played at the table.
 **Result:** [ ] pass  [ ] fail
+
+## #85 Willshaper: bond talents and Spiritual Cohesion
+
+**Needs:** a player-owned `leader` with the Willshaper Ideals (First to Fourth, goal items from the Handbook compendium; complete the Second Ideal), the talent Spiritual Cohesion; two allied characters `buddy` and `pal` with tokens in a scene, and a hostile `foe`.
+**Steps:**
+1. **Ideals.** Complete the Second Ideal goal: a prompt offers Empowered; *Enhance* then costs no Investiture. This is the shared Ideal code of #58 and #59, so only check that the Willshaper ids are recognised (the goal id ends in `-willshaper`).
+2. **Rally.** Use the Spiritual Cohesion action with `leader`: a prompt offers it. Apply: a question lists the allies on the scene; with the Second Ideal you can tick two. Each ticked ally becomes Determined until the scene ends. A second use in the same scene is refused with a message. Undo removes the condition again and gives the use back.
+3. **Bonus.** Make `buddy` fail a test and press *Add Opportunity (Determined)* on the card: a prompt (for `leader`) offers Cognitive and Spiritual defense +2 for `buddy`. Apply: `buddy`'s sheet shows both defenses 2 higher and an effect named Spiritual Cohesion. Undo removes it. An ally who was not rallied gets no prompt.
+4. **Scene end.** End the scene: the effect and any unused Determined are gone.
+5. **Mode.** Default **Prompt**. **Auto** applies both parts at once (the ally question still opens); **Off** does nothing.
+
+**Expect:** Spiritual Cohesion costs only what the Handbook action itself charges; nothing extra is taken.
+**Known limits:** the prompt on the bonus goes to whoever owns `leader`, and only appears while `leader` has a token on the scene; whether the allies can be influenced is the table's call; the question lists every ally on the scene, not only those in range.
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README). Invested, Deepened Bond, Take Squire and Wound Regeneration are the shared bond talents checked in #59.
+**Result:** [ ] pass  [ ] fail
