@@ -105,6 +105,10 @@ export const HOOK_ADAPTERS = {
     pre: false,
     subjects: ([message, html]) => [{ actor: message?.speakerActor ?? globalThis.ChatMessage?.getSpeakerActor?.(message?.speaker) ?? null, message, html }],
   },
+  // An item was added to or removed from an actor: (item, options, userId). Runs only on the client of the user who made the change,
+  // so a handler writes once. A removed item is already gone from the actor, so only features whose own item is still owned hear it.
+  itemAdded: { event: 'createItem', pre: false, subjects: ([item, , userId]) => (item?.parent?.documentName === 'Actor' && userId === game.user?.id ? [{ actor: item.parent, item }] : []) },
+  itemRemoved: { event: 'deleteItem', pre: false, subjects: ([item, , userId]) => (item?.parent?.documentName === 'Actor' && userId === game.user?.id ? [{ actor: item.parent, item }] : []) },
   // A combat started: (combat, updateData). Runs on the active GM client only, once per combatant actor.
   combatStart: {
     event: 'combatStart',

@@ -137,7 +137,23 @@
         "synchronized-assault": "Synchronized Assault: name the allies who join the strike",
         "cutthroat-tactics": "Cutthroat Tactics: focus when an ally raises the stakes instead of your die",
         "shrewd-command": "Shrewd Command: a larger command die, your own die on cunning tests",
-        "tactical-ploy": "Tactical Ploy: the target loses a reaction and tests a mind check at a disadvantage"
+        "tactical-ploy": "Tactical Ploy: the target loses a reaction and tests a mind check at a disadvantage",
+        "erudition": "Erudition: offer to reassign picks after a long rest",
+        "deep-study": "Deep Study: Erudition gains an expertise and two skills",
+        "mind-and-body": "Mind and Body: Erudition gains a skill and physical skills",
+        "emotional-intelligence": "Emotional Intelligence: Erudition gains a skill and spiritual skills",
+        "deep-contemplation": "Deep Contemplation: check the number of reassigned picks",
+        "overwhelm-with-detail": "Overwhelm With Detail: swap in the Lore modifier for focus",
+        "contingency": "Contingency: spend focus to remove an ally's plot die complication",
+        "keen-insight": "Keen Insight: the target gets a disadvantage after Gain Advantage",
+        "know-your-moment": "Know Your Moment: defenses +2 from round start to your turn",
+        "strategize": "Strategize: hand the Gain Advantage to an ally",
+        "turning-point": "Turning Point: advantage after a slow turn, focus and scene use",
+        "anatomical-insight": "Anatomical Insight: Exhausted on an unarmed hit for focus",
+        "applied-medicine": "Applied Medicine: healing adds Lore ranks",
+        "swift-healer": "Swift Healer: healing adds Medicine ranks",
+        "field-medicine": "Field Medicine: heal with the recovery die after the test",
+        "resuscitation": "Resuscitation: Field Medicine on the Unconscious"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -149,6 +165,9 @@
       "leader": {
         "valiant-disadvantage": "Valiant Intervention: the marked enemy's disadvantage",
         "tactical-ploy-disadvantage": "Tactical Ploy: the marked enemy's disadvantage"
+      },
+      "scholar": {
+        "keen-insight-disadvantage": "Keen Insight: the marked enemy's disadvantage"
       }
     },
     "Relay": {
@@ -729,6 +748,85 @@
         "Summary": "Mark {target}: no reaction, and its next cognitive or spiritual test is at a disadvantage.",
         "Note": "{name}'s ploy unsettles {target}: it loses a reaction.",
         "RollLabel": "Tactical Ploy"
+      },
+      "Erudition": {
+        "Title": "Erudition: {name}",
+        "Summary": "A long rest is over. Reopen the Erudition dialog to reassign the picks (it needs library access).",
+        "NoApi": "This version of the system has no Erudition dialog to open."
+      },
+      "DeepContemplation": {
+        "Title": "Deep Contemplation: {name}",
+        "Summary": "Reassign at most {limit} picks in the Erudition dialog, then press Apply here to check the count.",
+        "TooMany": "{changed} picks changed, but the talent allows {limit}. Put the extra ones back by hand."
+      },
+      "OverwhelmWithDetail": {
+        "Label": "Overwhelm With Detail",
+        "Title": "Overwhelm With Detail: {name}",
+        "Summary": "The Lore modifier is better for this test. Pay {cost} focus to add {bonus} to the total.",
+        "NoFocus": "{name} cannot pay {cost} focus."
+      },
+      "Contingency": {
+        "Button": "Remove the complication ({cost} focus)",
+        "Confirm": "Pay {cost} focus and turn the complication on {ally}'s plot die into a blank result?",
+        "NoFocus": "{name} cannot pay {cost} focus."
+      },
+      "KeenInsight": {
+        "Title": "Keen Insight: {name} on {target}",
+        "Summary": "Mark {target}: its next test is at a disadvantage. Skip this card if it resists.",
+        "RollLabel": "Keen Insight"
+      },
+      "KnowYourMoment": {
+        "EffectName": "Know Your Moment: defenses +2"
+      },
+      "Strategize": {
+        "Title": "Strategize: {name} on {target}",
+        "Summary": "Give this Gain Advantage to an ally instead of keeping it. {cost} focus more keeps {target} from reacting against that ally.",
+        "NoOne": "No ally is on the scene to give the advantage to.",
+        "PickTitle": "Strategize",
+        "PickLabel": "Who gets the advantage against {target}?",
+        "Cancelled": "No ally was chosen.",
+        "ExtraTitle": "Strategize: stop reactions",
+        "ExtraText": "Spend {cost} focus so {target} cannot react against {ally}?",
+        "Note": "{name}: {target} cannot react against {ally} through the end of {name}'s next turn."
+      },
+      "TurningPoint": {
+        "RollLabel": "Turning Point",
+        "PayTitle": "Turning Point: {name}",
+        "PaySummary": "Pay {cost} focus and use up the once-per-scene use.",
+        "Used": "{name} already used Turning Point this scene.",
+        "NoFocus": "{name} cannot pay {cost} focus.",
+        "NoteTitle": "Turning Point: {name}",
+        "NoteSummary": "The test hit {target}'s side. Post a note about the extra action for the allies.",
+        "Note": "{name} finds the turning point: they and the allies they can influence get an extra action on their next turns."
+      },
+      "AppliedMedicine": {
+        "Label": "Applied Medicine",
+        "Title": "Applied Medicine: {name}",
+        "Summary": "Add {amount} (Lore ranks) to this healing."
+      },
+      "SwiftHealer": {
+        "Label": "Swift Healer",
+        "Title": "Swift Healer: {name}",
+        "Summary": "Add {amount} (Medicine ranks) to this healing."
+      },
+      "FieldMedicine": {
+        "Flavor": "{medic} treats {name}: recovery die",
+        "NoDie": "{name} has no recovery die.",
+        "RollLabel": "Treating yourself",
+        "Title": "Field Medicine: {name} treats {patient}",
+        "SummarySuccess": "The test of {total} meets DC {dc}. Heal {patient} with their recovery die plus {ranks} Medicine ranks.",
+        "SummaryFailure": "The test of {total} misses DC {dc}. Heal {patient} with their recovery die only."
+      },
+      "Resuscitation": {
+        "CostLabel": "Resuscitation",
+        "Title": "Resuscitation: {name} and {patient}",
+        "Summary": "The test beat the raised DC. Lift Unconscious from {patient}."
+      },
+      "AnatomicalInsight": {
+        "Title": "Anatomical Insight: {name} against {target}",
+        "Summary": "Make {target} Exhausted with a penalty of {penalty} for {cost} focus.",
+        "NoRanks": "{name} has no Medicine ranks to work with.",
+        "NoFocus": "{name} cannot pay {cost} focus."
       }
     },
     "AllyTests": {

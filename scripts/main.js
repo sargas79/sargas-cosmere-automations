@@ -25,6 +25,8 @@ import { initOutfit } from './core/outfit.js';
 import { initCompanion } from './core/companion.js';
 import { initQuarry } from './core/quarry.js';
 import { initChatNotes } from './core/chat-notes.js';
+import { initErudition } from './core/erudition.js';
+import { eruditionOwned } from './features/talents/scholar/erudition.js';
 import { initStatusSync } from './core/status-sync.js';
 import { initConditionDialog } from './apps/condition-dialog.js';
 import { checkCompat } from './core/compat.js';
@@ -51,6 +53,7 @@ Hooks.once('init', () => {
   initOutfit();
   initCompanion();
   initQuarry();
+  initErudition(eruditionOwned);
   initConditionCards();
   initConditionDialog();
   const mod = game.modules.get(MODULE_ID);

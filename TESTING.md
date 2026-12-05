@@ -867,3 +867,64 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** raising the stakes happens in the roll dialog before the roll; the button only records that the ally did so instead of using the die, and it cannot check that the stakes were raised beyond a plot die being on the card. The lost reaction of Tactical Ploy is a note only. The advantage the Leader gains when the target resists (Tactical Ploy) is not an event the module sees; claim it by hand. Tactical Ploy is matched by its action id (`tactical-ploy`) and tests Cognitive defense through the module's talent list; the disadvantage marker lasts to the end of the scene if unused.
 **Manual talents of this issue:** Baleful (shared, README), Grand Deception, Rumormonger, Set at Odds (README). Well Dressed was done with the Envoy path.
 **Result:** [ ] pass  [ ] fail
+
+## #49 Scholar key talent: Erudition
+
+**Needs:** a player-owned character `scholar` with Erudition, Deep Study, Mind and Body and Emotional Intelligence (add them from the Handbook compendium, Erudition first). Erudition's picks start from the system's own dialog (the Erudition action on the sheet).
+**Steps:**
+1. **Pick limits.** Open the Erudition action's dialog (it shows the skills and expertises you may pick). With only Erudition: two cognitive skills and one expertise. Add *Deep Study*: reopen it, now four skills and two expertises. Add *Mind and Body*: one more skill, and physical skills (Athletics, Agility, ...) appear. Add *Emotional Intelligence*: one more skill, and spiritual skills appear. Surge skills never appear. Delete *Deep Study*: the counts drop by two skills and one expertise and picks beyond the new limit are cleared.
+2. **Reload.** Reload the page: the limits are the same (nothing doubles). Console check: `game.actors.getName('scholar').getFlag('cosmere-rpg','talent.erudition.skills.count')` shows 2 plus the extras you hold, and `game.actors.getName('scholar').getFlag('sargas-cosmere-automations','erudition')` shows the extras the module applied.
+3. **Long rest.** Use *Rest* (long) on `scholar`: a prompt card offers to reassign the Erudition picks. Apply opens the same dialog; Skip does nothing. A short rest posts no card.
+4. **Switch off.** Set *Deep Study: Erudition gains an expertise and two skills* to **Off**: the limit drops again; back on, it returns.
+5. **Deep Contemplation.** Add *Deep Contemplation* and use its action: the system opens the Erudition dialog and a prompt card appears. Change one skill in the dialog and confirm, then press Apply on the card: it passes. Use the action again and change three or more picks: Apply fails with a message that the talent allows 2.
+
+**Expect:** the dialog is always the system's own; the module only widens its limits and checks the count.
+**Known limits:** whether the character had library access during a long rest is the table's call (the card is just an offer). Deep Contemplation cannot cap the system's dialog, so it reports afterwards; put extra changes back by hand. The weapon expertise of Mind and Body and the Diagnosis expertise of Emotional Intelligence are build choices on the sheet.
+**Result:** [ ] pass  [ ] fail
+
+## #50 Scholar: Artifabrian specialty
+
+**Needs:** a player-owned character `scholar` with Erudition and Overwhelm With Detail (add them from the Handbook compendium), Lore 4, Persuasion 1 (so the Lore modifier is clearly higher), at least 4 focus, and a target is not needed.
+**Steps:**
+1. **Offer.** Roll a Persuasion test (Presence) for `scholar`. A prompt card says the Lore modifier is better and offers to add the difference for 2 focus. Apply: focus drops by 2, the d20 total on the roll card rises by the difference (Lore modifier minus Persuasion modifier) and a note says so. The card is offered once; rolling it again does not duplicate.
+2. **Not offered.** Roll Lore itself, a Strength or Speed skill, an attack, or a skill whose modifier already matches or beats Lore: no card. With fewer than 2 focus: no card. Someone else's roll card never raises a card for `scholar`.
+3. **Skip.** Skip the card: nothing changes, and a reload does not raise it again.
+4. **Modes.** **Auto** pays and adds the difference at once on every qualifying test (a short card says so); **Off** does nothing.
+
+**Expect:** the final total equals what the Lore modifier would have given in place of the skill modifier; other bonuses on the roll stay.
+**Known limits:** the swap is applied after the roll (a rider on the d20 total), not as a choice in the roll dialog, because the dialog cannot add a flat bonus on request. It does not change the plot die or Opportunity range, and the hit or miss already reported to other talents is not recomputed. The Handbook id `overwhelm-with-detail` is derived; the ID check tells if it differs.
+**Manual talents of this issue:** Efficient Engineer, Experimental Tinkering, Fine Handiwork, Inventive Design, Overcharge, Prized Acquisition (README). Deep Study is part of #49.
+**Result:** [ ] pass  [ ] fail
+
+## #51 Scholar: Strategist specialty
+
+**Needs:** a player-owned character `scholar` with Erudition (with Deduction among its picks), Composed, Contingency, Keen Insight, Know Your Moment, Mind and Body, Strategize and Turning Point (add them from the Handbook compendium), Deduction 3, 6 focus; a player-owned friendly `ally` (10 feet away), a hostile `guard` and a second friendly token `far` 40 feet away, all with tokens on a scene whose units are feet, in a started combat.
+**Steps:**
+1. **Contingency.** As `ally`, roll a test with the plot die (raise the stakes) until it shows a complication (a 1 or 2). On that card, in `scholar`'s client, a button *Remove the complication (2 focus)* appears; with `ally` 40 feet away, with fewer than 2 focus, or on a blank or opportunity face, it does not. Press it, confirm: focus drops by 2, the plot die becomes a blank face, the total on the card is lowered by the complication's size, and a note on the card says so. Your own cards show no button.
+2. **Keen Insight.** Target `guard` and use *Gain Advantage*; on a hit a prompt offers a marker. Apply: `guard`'s next test, from any roll (try a skill roll), is pre-set to disadvantage (note "Keen Insight"), and that roll spends it. Skip the card to leave `guard` unaffected (that is the target resisting).
+3. **Strategize.** Make that Gain Advantage with a skill that is one of the Erudition picks (Deduction): after a hit a second prompt offers to give the advantage to an ally. Apply: pick `ally`; `ally` now has advantage on their next test against `guard` (the roll is pre-set, note "Guiding Oration"), through the end of their next turn. A dialog then asks whether to spend 2 focus so `guard` cannot react against `ally`: yes charges the focus and posts a chat note. With a skill that is not an Erudition pick no prompt appears. Undo clears the marker and gives the focus back.
+4. **Know Your Moment.** Start a new round: `scholar` gets an effect "Know Your Moment: defenses +2" (all three defenses +2 on the sheet) that disappears when `scholar`'s turn starts. Other characters get nothing. Ending the scene removes it too.
+5. **Turning Point.** After a slow turn (use the activation button with the slow speed), target `guard` and use *Turning Point*: a prompt offers to pay 2 focus and use the once-per-scene use (the system's own cost is the two actions). The Deduction test roll dialog starts with advantage (note "Turning Point") only if `scholar`'s turn this round is slow. On a hit against Cognitive defense a second prompt offers a chat note about the extra action. A second use in the same scene shows no payment card.
+6. **Composed.** Shared with the Envoy path (see #36): maximum focus rises by 2 (tier).
+7. **Modes.** Contingency, Keen Insight, Strategize and Turning Point default to **Prompt** (Contingency asks for a confirmation); Know Your Moment to **Auto**. **Off**: nothing happens. The always-on entry *Keen Insight: the marked enemy's disadvantage* can be switched off alone.
+
+**Expect:** each trigger fires once per card; focus is only charged for what was applied.
+**Known limits:** Contingency removes complications on the plot die only (a natural low d20 cannot be edited). The "can influence" and reach conditions are read as allies on the scene and distance between tokens. Which target is the top-ranking enemy leader, being able to sense them, the extra action itself and the end of the target's reactions are the table's. Know Your Moment ignores the Handbook item's own switched-off effect (it is meant to be toggled by hand) and uses the timed one; an enabled effect on the item makes the module step aside. Turning Point is matched by its action id (`turning-point`) and tests Cognitive defense through the module's talent list.
+**Manual talents of this issue:** none. Composed was done with the Envoy path; Mind and Body and Deep Contemplation were done with #49.
+**Result:** [ ] pass  [ ] fail
+
+## #52 Scholar: Surgeon specialty
+
+**Needs:** a player-owned character `medic` with Erudition, Emotional Intelligence, Collected, Field Medicine, Swift Healer, Applied Medicine, Resuscitation and Anatomical Insight (add them from the Handbook compendium), Medicine 3, Lore 2, 5 focus; a player-owned `patient` with a recovery die and some health missing (and a second copy `downed` that is Unconscious), a hostile `guard` of the same size or smaller, all with tokens in a started combat. For the infusion check: a character with an item that heals (a Progression *Regrowth* action) and, in a second run, `sargas-cosmere-infusion` enabled.
+**Steps:**
+1. **Field Medicine.** Target `patient` and use *Field Medicine* (the system charges 1 focus). Roll Medicine. A prompt appears for the roll: on 15 or more it offers the recovery die plus 3 (Medicine) plus 5 (Swift Healer 3 and Applied Medicine 2 added), on less the die plus 5. Apply: a chat card shows `patient`'s recovery die roll and `patient`'s health rises by the total. With no target, the test is rolled with a disadvantage and heals `medic`.
+2. **Resuscitation.** Target `downed` (Unconscious) and use *Field Medicine*: the consume dialog asks for 3 focus instead of 1, and the heal prompt uses DC 15 (add 5 for each injury item past the first on `downed`). On a success a second prompt offers to lift Unconscious: Apply removes it, Undo puts it back. A test below the DC offers no such prompt.
+3. **Healing riders.** Use an item of `medic`'s that heals another character (any heal card with a Heal roll). Two cards (one per talent) add Lore ranks (2) and Medicine ranks (3) to the heal roll on the card: the total and formula change and notes say so, each only once per card. The Recover action, other characters' heals and damage cards get none. With `sargas-cosmere-infusion` enabled, a Regrowth heal gets neither rider; any other heal still does.
+4. **Anatomical Insight.** Make an Unarmed Strike (or any attack with the Unarmed weapon) at `guard` and hit: a prompt offers Exhausted for 1 focus with a penalty of half Medicine ranks rounded up (2 at rank 3). Apply: focus drops by 1 and `guard` is Exhausted with that penalty. Undo reverses both. A weapon attack, a miss, a larger target or no focus offers nothing.
+5. **Collected, Emotional Intelligence.** Shared with the Agent path and with #49: Cognitive and Spiritual defense are +2; Erudition gains a skill and spiritual skills.
+6. **Modes.** Field Medicine, Resuscitation and Anatomical Insight default to **Prompt**; Applied Medicine and Swift Healer to **Auto** (a short card appears for each heal). **Off**: nothing happens.
+
+**Expect:** the heal is the patient's recovery die plus the ranks the talents give, written through the relay so other features still see it.
+**Known limits:** Field Medicine's test is judged against the DC on the card total only; the willingness of the patient, reach and the "died recently" case of Resuscitation are the table's. The healing riders look at heal cards made from an item of the character; Recover, the character's own healing from it, is not touched. "Swift Healer as a free action" is action economy and is not tracked. Applied Medicine and Swift Healer also add to Field Medicine on a failed test, because the heal itself still happens. The size check of Anatomical Insight uses the sheet's size and is skipped when either is unknown. A Regrowth heal is recognised by its id (`regrowth`) or the Progression power.
+**Manual talents of this issue:** Ongoing Care (README). Collected and Emotional Intelligence were done with other issues.
+**Result:** [ ] pass  [ ] fail

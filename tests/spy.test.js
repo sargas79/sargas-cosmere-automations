@@ -17,7 +17,7 @@ test('weapons, weapon Strike actions, unarmed attacks and listed talent attacks 
   assert.equal(isWeaponOrUnarmedAttack({ type: 'action', id: 'feinting-strike' }), true);
   assert.equal(isWeaponOrUnarmedAttack({ type: 'action', id: 'lashing' }), false);
   assert.equal(isWeaponOrUnarmedAttack(null), false);
-  assert.deepEqual(attackFacts({ type: 'action', isStrikeAction: true, parent: { type: 'weapon' }, system: { id: 'strike' } }), { type: 'action', isStrikeAction: true, parentType: 'weapon', id: 'strike' });
+  assert.deepEqual(attackFacts({ type: 'action', isStrikeAction: true, parent: { type: 'weapon' }, system: { id: 'strike' } }), { type: 'action', isStrikeAction: true, parentType: 'weapon', parentId: undefined, id: 'strike' });
 });
 
 test('the default number of actions comes from the action cost', () => {
