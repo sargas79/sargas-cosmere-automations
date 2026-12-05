@@ -88,3 +88,10 @@ test('editDistance', () => {
   assert.equal(editDistance('kitten', 'sitting'), 3);
   assert.equal(editDistance('', 'abc'), 3);
 });
+
+test('the check skips ids that carry an order suffix and are matched by pattern', () => {
+  const map = { 'goal.speak-the-first-ideal': { type: 'goal', id: 'speak-the-first-ideal', verified: true, pattern: true } };
+  const report = buildReport(map, []);
+  assert.equal(report.checked, 0);
+  assert.deepEqual(report.missing, []);
+});

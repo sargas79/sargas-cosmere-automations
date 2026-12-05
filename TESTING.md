@@ -988,7 +988,7 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 7. **Modes.** Invested and Deepened Bond default to **Auto**, Take Squire and Wound Regeneration to **Prompt**. **Off**: nothing happens.
 
 **Expect:** the prompts appear once per use; Investiture is only spent when Apply is pressed.
-**Known limits:** a squire gets no Investiture, actions or surge skills from the link (the sheet is edited by hand); the link only records the Radiant and the surges. The spoken Ideal is read from the Ideal goal items by id (`speak-the-first-ideal` ...); if their ids differ the squire limit falls back to 3. The Handbook ids are derived; the ID check tells if one differs.
+**Known limits:** a squire gets no Investiture, actions or surge skills from the link (the sheet is edited by hand); the link only records the Radiant and the surges. The spoken Ideal is read from the Ideal goal items by id (pattern `speak-the-<ordinal>-ideal[-<order>]`); if none matches the squire limit falls back to 3. The Handbook ids are derived; the ID check tells if one differs.
 **Manual talents of this issue:** the spren-task discount of Deepened Bond (README).
 **Result:** [ ] pass  [ ] fail
 
@@ -1002,6 +1002,6 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 4. **Modes.** The four Ideal entries default to **Prompt**; *Second Ideal: Enhance costs no Investiture* to **Auto**. **Off**: nothing happens.
 
 **Expect:** each prompt appears once per goal completion, on the GM client, and goes to the owner.
-**Known limits:** the goal items are matched by id (`speak-the-first-ideal` to `speak-the-fourth-ideal`, derived from the Handbook names); if the real ids differ, nothing triggers and the ID check shows them. Paying to maintain Enhance at the end of each turn is not tracked here (sargas-cosmere-infusion asks for it, and treats it as free after the Second Ideal). Only the Enhance cost in the consume dialog is lowered, not a use that skips the dialog.
+**Known limits:** the goal items are matched by the pattern `speak-the-<first..fourth>-ideal` with an optional `-<order>` suffix (real ids end in the order, e.g. `-windrunner`). Paying to maintain Enhance at the end of each turn is not tracked here (sargas-cosmere-infusion asks for it, and treats it as free after the Second Ideal). Only the Enhance cost in the consume dialog is lowered, not a use that skips the dialog.
 **Manual talents of this issue:** none.
 **Result:** [ ] pass  [ ] fail

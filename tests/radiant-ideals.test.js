@@ -55,10 +55,10 @@ afterEach(() => {
 });
 
 test('completing an Ideal goal offers Empowered once, from the feature of that Ideal only', () => {
-  registry.dispatch('goalCompleted', [goalOf('speak-the-first-ideal', kal)]);
+  registry.dispatch('goalCompleted', [goalOf('speak-the-first-ideal-windrunner', kal)]);
   assert.deepEqual(prompts.map((p) => p.featureId), ['talent.first-ideal']);
   assert.equal(prompts[0].handler, 'talent.ideal.empowered');
-  registry.dispatch('goalCompleted', [goalOf('speak-the-second-ideal', kal)]);
+  registry.dispatch('goalCompleted', [goalOf('speak-the-second-ideal-windrunner', kal)]);
   assert.deepEqual(prompts.map((p) => p.featureId), ['talent.first-ideal', 'talent.second-ideal']);
 });
 
@@ -67,13 +67,13 @@ test('a goal that is no Ideal, an Ideal of a talent the character lacks, or anot
   registry.dispatch('goalCompleted', [goalOf('speak-the-third-ideal', kal)]);
   assert.equal(prompts.length, 0, 'no Third Ideal talent');
   globalThis.game.users.activeGM = null;
-  registry.dispatch('goalCompleted', [goalOf('speak-the-first-ideal', kal)]);
+  registry.dispatch('goalCompleted', [goalOf('speak-the-first-ideal-windrunner', kal)]);
   assert.equal(prompts.length, 0, 'not the active GM');
 });
 
 test('Off stops the offer', () => {
   globalThis.game.settings.get = () => ({ 'talent.first-ideal': 'off' });
-  registry.dispatch('goalCompleted', [goalOf('speak-the-first-ideal', kal)]);
+  registry.dispatch('goalCompleted', [goalOf('speak-the-first-ideal-windrunner', kal)]);
   assert.equal(prompts.length, 0);
 });
 
@@ -88,7 +88,7 @@ test('the handler gives Empowered until the scene ends, and undo takes it away',
 
 const enhance = { system: { id: 'enhance' } };
 const entries = () => [{ type: 'resource', resource: 'inv', value: { min: 1, max: 1, actual: 1 } }];
-const addGoal = (level) => kal.items.push({ type: 'goal', system: { id: `speak-the-${level}-ideal`, level: 3 } });
+const addGoal = (level) => kal.items.push({ type: 'goal', system: { id: `speak-the-${level}-ideal-windrunner`, level: 3 } });
 
 test('Enhance costs no Investiture once the Second Ideal is spoken and some Investiture is left', () => {
   const costs = (actor = kal) => registry.collect('consumptionMods', actor, { item: enhance }).map((c) => c.modifier);

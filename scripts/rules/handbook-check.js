@@ -4,7 +4,7 @@
  * No Foundry globals, so it is tested with a fake index.
  *
  * @typedef {{ name?: string, type?: string, pack?: string, uuid?: string, system?: { id?: string, power?: string | null, modality?: string | null }, effects?: Array<{ changes?: unknown[] }> | null }} IndexEntry
- * @typedef {{ name?: string, type: string, id: string, power?: string, modality?: string, verified?: boolean }} MapEntry
+ * @typedef {{ name?: string, type: string, id: string, power?: string, modality?: string, verified?: boolean, pattern?: boolean }} MapEntry
  *
  * @typedef {Object} Report
  * @property {number} checked Entries of the map that were looked up.
@@ -59,6 +59,7 @@ export function buildReport(map, index) {
   const report = { checked: 0, found: 0, missing: [], ambiguous: [], withEffects: [], unverified: [], unverifiedAndMissing: [] };
 
   for (const [feature, entry] of Object.entries(map)) {
+    if (entry.pattern) continue; // ids that carry a suffix (the order): matched by pattern in code, not by this check
     report.checked++;
     if (!entry.verified) report.unverified.push(feature);
     const hits = items.filter((item) => matches(item, entry));

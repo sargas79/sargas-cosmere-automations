@@ -13,7 +13,7 @@ import { currentInvestiture } from '../../../core/investiture.js';
 import { hasSpoken, idealOfGoalItem } from '../../../core/ideals.js';
 import { registerPromptHandler } from '../../../core/prompt.js';
 import { matchFor } from '../../../data/handbook-ids.js';
-import { IDEALS, idealTalentKeys } from '../../../rules/radiant.js';
+import { idealTalentKeys } from '../../../rules/radiant.js';
 import { t } from '../../talents/shared.js';
 
 /* --- Empowered when an Ideal is spoken --- */
@@ -78,7 +78,7 @@ export const freeEnhance = {
   defaultMode: 'auto',
   consumptionMods(ctx) {
     if (ctx.item?.system?.id !== matchFor('action.enhance').id) return null;
-    if (!hasSpoken(ctx.actor, IDEALS[1].level) || currentInvestiture(ctx.actor) < 1) return null;
+    if (!hasSpoken(ctx.actor, 2) || currentInvestiture(ctx.actor) < 1) return null;
     return { resource: 'inv', delta: -1, label: t('SARGAS_CA.Talents.Ideal.EnhanceLabel') };
   },
 };

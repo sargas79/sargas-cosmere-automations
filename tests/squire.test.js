@@ -1,13 +1,13 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { SQUIRE_FLAG, canTakeSquire, grantableSurges, normalizeLink, squireRoom } from '../scripts/rules/squire.js';
-import { GOAL_COMPLETE, IDEALS, idealLevel, idealOfGoal } from '../scripts/rules/radiant.js';
+import { GOAL_COMPLETE, IDEALS, idealLevel, idealOfGoal, parseIdealGoalId } from '../scripts/rules/radiant.js';
 import { clearSquire, getSquireLink, radiantHolder, radiantOf, setSquire, squireSpace, squireSurges, squiresOf } from '../scripts/core/squire.js';
 import { hasSpoken, idealOfGoalItem, spokenIdeal } from '../scripts/core/ideals.js';
 import { installWorld, worldActor } from './helpers/envoy.js';
 import { uninstallGame } from './helpers/talents.js';
 
-const GOALS = { 1: 'speak-the-first-ideal', 2: 'speak-the-second-ideal', 3: 'speak-the-third-ideal', 4: 'speak-the-fourth-ideal' };
+const GOALS = { 1: 'speak-the-first-ideal-windrunner', 2: 'speak-the-second-ideal', 3: 'speak-the-third-ideal-edgedancer', 4: 'speak-the-fourth-ideal' };
 const goal = (id, level) => ({ type: 'goal', system: { id, level } });
 
 test('a stored link needs a Radiant uuid; unknown surges are dropped', () => {
@@ -39,15 +39,25 @@ test('the squire limit equals the Ideal spoken', () => {
   assert.equal(squireRoom({ count: 0, ideal: 9 }).max, 4);
 });
 
+test('Ideal goal ids are read with or without the order suffix', () => {
+  assert.deepEqual(parseIdealGoalId('speak-the-first-ideal-windrunner'), { level: 1, order: 'windrunner' });
+  assert.deepEqual(parseIdealGoalId('speak-the-second-ideal-windrunner'), { level: 2, order: 'windrunner' });
+  assert.deepEqual(parseIdealGoalId('speak-the-fourth-ideal'), { level: 4, order: null });
+  assert.equal(parseIdealGoalId('speak-the-fifth-ideal'), null);
+  assert.equal(parseIdealGoalId('rescue-the-prisoner'), null);
+  assert.equal(parseIdealGoalId('xspeak-the-first-ideal'), null);
+  assert.equal(parseIdealGoalId(undefined), null);
+});
+
 test('the Ideal spoken is the highest whose goal is complete', () => {
   assert.equal(GOAL_COMPLETE, 3);
   assert.equal(IDEALS.length, 4);
-  assert.equal(idealLevel([goal(GOALS[1], 3), goal(GOALS[2], 3), goal(GOALS[3], 1)], GOALS), 2);
-  assert.equal(idealLevel([goal(GOALS[1], 2)], GOALS), 0);
-  assert.equal(idealLevel([{ type: 'talent', system: { id: GOALS[1], level: 3 } }], GOALS), 0);
-  assert.equal(idealLevel(undefined, GOALS), 0);
-  assert.equal(idealOfGoal(goal(GOALS[3], 3), GOALS), 3);
-  assert.equal(idealOfGoal(goal('something-else', 3), GOALS), 0);
+  assert.equal(idealLevel([goal(GOALS[1], 3), goal(GOALS[2], 3), goal(GOALS[3], 1)]), 2);
+  assert.equal(idealLevel([goal(GOALS[1], 2)]), 0);
+  assert.equal(idealLevel([{ type: 'talent', system: { id: GOALS[1], level: 3 } }]), 0);
+  assert.equal(idealLevel(undefined), 0);
+  assert.equal(idealOfGoal(goal(GOALS[3], 3)), 3);
+  assert.equal(idealOfGoal(goal('something-else', 3)), 0);
 });
 
 let radiant;

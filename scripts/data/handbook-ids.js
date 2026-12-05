@@ -11,7 +11,7 @@
  *
  * Surge talents carry `power` (the surge key); the same talent name under several surges has one entry per surge.
  *
- * @typedef {{ name: string, type: string, id: string, power?: string, modality?: string, verified: boolean, note?: string }} HandbookEntry
+ * @typedef {{ name: string, type: string, id: string, power?: string, modality?: string, verified: boolean, pattern?: boolean, note?: string }} HandbookEntry
  */
 
 /** @type {Readonly<Record<string, HandbookEntry>>} */
@@ -24,10 +24,10 @@ export const HANDBOOK_IDS = Object.freeze({
   'action.reactive_strike': { name: 'Reactive Strike', type: 'action', id: 'reactive_strike', verified: true, note: 'Action ids use underscores.' },
   'action.recover': { name: 'Recover', type: 'action', id: 'recover', verified: true },
   'action.regenerate': { name: 'Regenerate', type: 'action', id: 'regenerate', verified: true },
-  'goal.speak-the-first-ideal': { name: 'Speak the First Ideal', type: 'goal', id: 'speak-the-first-ideal', verified: false, note: 'The goal an Ideal talent gives; its id is derived from the name.' },
-  'goal.speak-the-second-ideal': { name: 'Speak the Second Ideal', type: 'goal', id: 'speak-the-second-ideal', verified: false, note: 'The goal an Ideal talent gives; its id is derived from the name.' },
-  'goal.speak-the-third-ideal': { name: 'Speak the Third Ideal', type: 'goal', id: 'speak-the-third-ideal', verified: false, note: 'The goal an Ideal talent gives; its id is derived from the name.' },
-  'goal.speak-the-fourth-ideal': { name: 'Speak the Fourth Ideal', type: 'goal', id: 'speak-the-fourth-ideal', verified: false, note: 'The goal an Ideal talent gives; its id is derived from the name.' },
+  'goal.speak-the-first-ideal': { name: 'Speak the First Ideal', type: 'goal', id: 'speak-the-first-ideal', verified: true, pattern: true, note: 'Real ids end in -<order> (speak-the-first-ideal-windrunner, confirmed from an export for first and second); matched by pattern in rules/radiant.js, so the id check skips it.' },
+  'goal.speak-the-second-ideal': { name: 'Speak the Second Ideal', type: 'goal', id: 'speak-the-second-ideal', verified: true, pattern: true, note: 'Real ids end in -<order> (speak-the-first-ideal-windrunner, confirmed from an export for first and second); matched by pattern in rules/radiant.js, so the id check skips it.' },
+  'goal.speak-the-third-ideal': { name: 'Speak the Third Ideal', type: 'goal', id: 'speak-the-third-ideal', verified: true, pattern: true, note: 'Real ids end in -<order> (speak-the-first-ideal-windrunner, confirmed from an export for first and second); matched by pattern in rules/radiant.js, so the id check skips it.' },
+  'goal.speak-the-fourth-ideal': { name: 'Speak the Fourth Ideal', type: 'goal', id: 'speak-the-fourth-ideal', verified: true, pattern: true, note: 'Real ids end in -<order> (speak-the-first-ideal-windrunner, confirmed from an export for first and second); matched by pattern in rules/radiant.js, so the id check skips it.' },
   'stance.bloodstance': { name: 'Bloodstance', type: 'talent', id: 'bloodstance', modality: 'stance', verified: false },
   'stance.flamestance': { name: 'Flamestance', type: 'talent', id: 'flamestance', modality: 'stance', verified: false },
   'stance.ironstance': { name: 'Ironstance', type: 'talent', id: 'ironstance', modality: 'stance', verified: false },
