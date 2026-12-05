@@ -137,7 +137,12 @@
         "synchronized-assault": "Synchronized Assault: name the allies who join the strike",
         "cutthroat-tactics": "Cutthroat Tactics: focus when an ally raises the stakes instead of your die",
         "shrewd-command": "Shrewd Command: a larger command die, your own die on cunning tests",
-        "tactical-ploy": "Tactical Ploy: the target loses a reaction and tests a mind check at a disadvantage"
+        "tactical-ploy": "Tactical Ploy: the target loses a reaction and tests a mind check at a disadvantage",
+        "erudition": "Erudition: offer to reassign picks after a long rest",
+        "deep-study": "Deep Study: Erudition gains an expertise and two skills",
+        "mind-and-body": "Mind and Body: Erudition gains a skill and physical skills",
+        "emotional-intelligence": "Emotional Intelligence: Erudition gains a skill and spiritual skills",
+        "deep-contemplation": "Deep Contemplation: check the number of reassigned picks"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -729,6 +734,16 @@
         "Summary": "Mark {target}: no reaction, and its next cognitive or spiritual test is at a disadvantage.",
         "Note": "{name}'s ploy unsettles {target}: it loses a reaction.",
         "RollLabel": "Tactical Ploy"
+      },
+      "Erudition": {
+        "Title": "Erudition: {name}",
+        "Summary": "A long rest is over. Reopen the Erudition dialog to reassign the picks (it needs library access).",
+        "NoApi": "This version of the system has no Erudition dialog to open."
+      },
+      "DeepContemplation": {
+        "Title": "Deep Contemplation: {name}",
+        "Summary": "Reassign at most {limit} picks in the Erudition dialog, then press Apply here to check the count.",
+        "TooMany": "{changed} picks changed, but the talent allows {limit}. Put the extra ones back by hand."
       }
     },
     "AllyTests": {

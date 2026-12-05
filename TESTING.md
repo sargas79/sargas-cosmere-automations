@@ -867,3 +867,17 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** raising the stakes happens in the roll dialog before the roll; the button only records that the ally did so instead of using the die, and it cannot check that the stakes were raised beyond a plot die being on the card. The lost reaction of Tactical Ploy is a note only. The advantage the Leader gains when the target resists (Tactical Ploy) is not an event the module sees; claim it by hand. Tactical Ploy is matched by its action id (`tactical-ploy`) and tests Cognitive defense through the module's talent list; the disadvantage marker lasts to the end of the scene if unused.
 **Manual talents of this issue:** Baleful (shared, README), Grand Deception, Rumormonger, Set at Odds (README). Well Dressed was done with the Envoy path.
 **Result:** [ ] pass  [ ] fail
+
+## #49 Scholar key talent: Erudition
+
+**Needs:** a player-owned character `scholar` with Erudition, Deep Study, Mind and Body and Emotional Intelligence (add them from the Handbook compendium, Erudition first). Erudition's picks start from the system's own dialog (the Erudition action on the sheet).
+**Steps:**
+1. **Pick limits.** Open the Erudition action's dialog (it shows the skills and expertises you may pick). With only Erudition: two cognitive skills and one expertise. Add *Deep Study*: reopen it, now four skills and two expertises. Add *Mind and Body*: one more skill, and physical skills (Athletics, Agility, ...) appear. Add *Emotional Intelligence*: one more skill, and spiritual skills appear. Surge skills never appear. Delete *Deep Study*: the counts drop by two skills and one expertise and picks beyond the new limit are cleared.
+2. **Reload.** Reload the page: the limits are the same (nothing doubles). Console check: `game.actors.getName('scholar').getFlag('cosmere-rpg','talent.erudition.skills.count')` shows 2 plus the extras you hold, and `game.actors.getName('scholar').getFlag('sargas-cosmere-automations','erudition')` shows the extras the module applied.
+3. **Long rest.** Use *Rest* (long) on `scholar`: a prompt card offers to reassign the Erudition picks. Apply opens the same dialog; Skip does nothing. A short rest posts no card.
+4. **Switch off.** Set *Deep Study: Erudition gains an expertise and two skills* to **Off**: the limit drops again; back on, it returns.
+5. **Deep Contemplation.** Add *Deep Contemplation* and use its action: the system opens the Erudition dialog and a prompt card appears. Change one skill in the dialog and confirm, then press Apply on the card: it passes. Use the action again and change three or more picks: Apply fails with a message that the talent allows 2.
+
+**Expect:** the dialog is always the system's own; the module only widens its limits and checks the count.
+**Known limits:** whether the character had library access during a long rest is the table's call (the card is just an offer). Deep Contemplation cannot cap the system's dialog, so it reports afterwards; put extra changes back by hand. The weapon expertise of Mind and Body and the Diagnosis expertise of Emotional Intelligence are build choices on the sheet.
+**Result:** [ ] pass  [ ] fail
