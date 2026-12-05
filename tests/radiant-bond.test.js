@@ -185,7 +185,7 @@ test('Wound Regeneration spends the Investiture and removes the chosen injury', 
   radiant.items.push(flesh, perm);
   answers.push('Item.perm');
   const out = await woundHandler.apply({ actor: radiant });
-  assert.deepEqual(out, { cost: 3, name: 'Item.perm' });
+  assert.deepEqual(out, { cost: 3, charged: 3, name: 'Item.perm' });
   assert.equal(perm.deleted, true);
   assert.equal(flesh.deleted, false);
   assert.equal(currentInvestiture(radiant), 1);

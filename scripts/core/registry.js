@@ -170,6 +170,9 @@ export const HOOK_ADAPTERS = {
   // A d20 test card was drawn for a character who might help the roller (core/ally-tests.js): the subject actor is the
   // would-be helper, `roller` the one who rolled.
   allyTest: { event: MODULE_HOOKS.allyTest, pre: false, subjects: ([payload]) => (payload?.actor ? [payload] : []) },
+  // An attack card was drawn for a character who may react before the hit lands (core/reaction-defense.js): the subject actor is the
+  // would-be defender; the handler calls `ctx.offer({...})` to put a button on the card.
+  reactionDefense: { event: MODULE_HOOKS.reactionDefense, pre: false, subjects: ([payload]) => (payload?.actor ? [payload] : []) },
   // An ally used Determined: one subject per other ally on the scene (`actor`), `user` is who used it.
   determinedUsed: {
     event: MODULE_HOOKS.determinedUsed,

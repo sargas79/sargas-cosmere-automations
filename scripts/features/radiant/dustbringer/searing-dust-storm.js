@@ -14,7 +14,7 @@
 import { addDamageRider, hasRider } from '../../../core/damage-riders.js';
 import { isAlly, sceneActors } from '../../../core/allies.js';
 import { askNumber } from '../../../core/dialogs.js';
-import { currentInvestiture, refundInvestiture, spendInvestiture } from '../../../core/investiture.js';
+import { chargeUnlessConsumed, currentInvestiture, refundInvestiture, useRecord } from '../../../core/investiture.js';
 import { clearMarker, hasMarker, setMarker } from '../../../core/markers.js';
 import { registerPromptHandler } from '../../../core/prompt.js';
 import { roundsExpiry } from '../../../core/timing.js';
@@ -35,22 +35,23 @@ const answered = new Set();
 
 /** Prompt handler of `talent.searing-dust-storm.start`. */
 export const startHandler = {
-  async apply({ actor }) {
+  async apply({ actor, data }) {
     const have = currentInvestiture(actor);
     if (have < 1) throw new Error(t('SARGAS_CA.Talents.SearingDustStorm.NoInvestiture', { name: actor.name }));
     const rounds = await askNumber({ title: t('SARGAS_CA.Talents.SearingDustStorm.AskTitle'), label: t('SARGAS_CA.Talents.SearingDustStorm.AskLabel'), value: 1, min: 1, max: have });
     if (rounds === null) throw new Error(t('SARGAS_CA.Talents.SearingDustStorm.Cancelled'));
-    if (!(await spendInvestiture(actor, rounds))) throw new Error(t('SARGAS_CA.Talents.SearingDustStorm.NoInvestiture', { name: actor.name }));
+    const paid = await chargeUnlessConsumed(actor, null, data?.use, rounds);
+    if (!paid.ok) throw new Error(t('SARGAS_CA.Talents.SearingDustStorm.NoInvestiture', { name: actor.name }));
     const expires = roundsExpiry(actor, rounds);
     if (!(await setMarker(actor, DUST_STORM, actor, expires ? { scope: 'duration', expires } : { scope: 'scene' }))) {
-      await refundInvestiture(actor, rounds);
+      await refundInvestiture(actor, paid.charged);
       throw new Error(t('SARGAS_CA.Talents.SearingDustStorm.Failed'));
     }
-    return { rounds };
+    return { rounds, charged: paid.charged };
   },
   async undo({ actor, undoData }) {
     await clearMarker(actor, DUST_STORM, actor);
-    if (undoData?.rounds > 0) await refundInvestiture(actor, undoData.rounds);
+    if (undoData?.charged > 0) await refundInvestiture(actor, undoData.charged);
   },
 };
 
@@ -69,7 +70,7 @@ export const searingDustStorm = {
         title: t('SARGAS_CA.Talents.SearingDustStorm.Title', { name: ctx.actor.name }),
         summary: t('SARGAS_CA.Talents.SearingDustStorm.Summary'),
         handler: 'talent.searing-dust-storm.start',
-        data: {},
+        data: { use: useRecord(ctx.item, ctx.options) },
       });
     },
   },

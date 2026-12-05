@@ -147,6 +147,23 @@ function onInteract(message, event) {
   return undefined;
 }
 
+/**
+ * What the module reads off an attack card: total, targets, item (null for anything but an attack-like card).
+ * @param {any} message
+ */
+export const attackFacts = (message) => factsOf(message);
+
+/**
+ * Reports a result that something decided after the card was drawn (a reaction that turned a hit into a graze or a miss), so the
+ * features of the attacker and of the target hear it like any other outcome.
+ * @param {any} message The attack card.
+ * @param {string} targetUuid
+ * @param {import('../rules/attack-outcome.js').Outcome} outcome
+ */
+export function reportOutcome(message, targetUuid, outcome) {
+  report(message, factsOf(message).item, targetUuid, outcome);
+}
+
 /** Hooks the chat events. Call once from the `init` hook. */
 export function initAttackOutcome() {
   Hooks.on('createChatMessage', onCreateMessage);

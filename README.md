@@ -97,10 +97,16 @@ handle them.
 - Inescapable Spark and Spark Sending (Division): range and targeting rules, kept in mind at the table.
 - Unleashed Entropy (Division): an action saving and a difficulty note, handled by hand.
 - Third Ideal and Fourth Ideal (Edgedancer): the Shardblade and Shardplate rewards are handled at the table.
+- Third Ideal and Fourth Ideal (Elsecaller): the Shardblade and Shardplate rewards are handled at the table.
 - Explosive Growth (Progression): check the Handbook action in v13.
 - Font of Life (Progression): an action saving, handled by hand.
 - Overgrowth (Progression): narrative plant growth, handled by the GM.
 - Extended Regrowth (Progression): an infusion feature; sargas-cosmere-infusion handles it.
+- Distant Surgebinding (Transformation): a range rule for the surge's actions, kept in mind at the table.
+- Flamecasting (Transformation): an extra Soulcasting category the GM runs, with its own area attack.
+- Persistent Transformation (Transformation): a Soulcasting difficulty cap and retry cost, handled at the table.
+- Cognitive Farsight and Cognitive Vision (Transportation): narrative senses in the Cognitive Realm.
+- Elsecalling and Elsegate (Transportation): realm travel, run by the GM.
 
 ## Requirements
 

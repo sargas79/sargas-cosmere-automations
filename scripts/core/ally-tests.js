@@ -20,8 +20,8 @@ import { error } from './log.js';
 /** @param {any} message */
 const d20Of = (message) => Array.from(message?.rolls ?? []).find((/** @type {any} */ roll) => roll?.terms?.[0]?.faces === 20);
 
-/** The characters the viewing user may act for. @returns {any[]} */
-function viewerActors() {
+/** The characters the viewing user may act for: their own character and the tokens they control. @returns {any[]} */
+export function viewerActors() {
   /** @type {Set<any>} */
   const actors = new Set();
   const add = (/** @type {any} */ actor) => {

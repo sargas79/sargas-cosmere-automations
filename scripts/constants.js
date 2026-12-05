@@ -66,6 +66,8 @@ export const MODULE_HOOKS = Object.freeze({
   commandGiven: `${MODULE_ID}.commandGiven`,
   /** `{ actor, target }`: the Leader's Valiant Intervention took hold of `target`. */
   valiantLanded: `${MODULE_ID}.valiantLanded`,
+  /** `{ actor, message, kind, attackTotal, item, offer }`: an attack card was drawn for a character who may react to it (core/reaction-defense.js); `actor` is the would-be defender. */
+  reactionDefense: `${MODULE_ID}.reactionDefense`,
   /** `(featureId, newMode, oldMode)`, fired on every client when the mode map changes. */
   modeChanged: `${MODULE_ID}.modeChanged`,
 });

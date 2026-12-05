@@ -15,7 +15,7 @@
 import { removeCondition } from '../../../core/conditions.js';
 import { addExtraDie } from '../../../core/damage-riders.js';
 import { askNumber, askPick } from '../../../core/dialogs.js';
-import { currentInvestiture, refundInvestiture, spendInvestiture } from '../../../core/investiture.js';
+import { chargeUnlessConsumed, currentInvestiture, refundInvestiture, useRecord } from '../../../core/investiture.js';
 import { applyOngoingDamage } from '../../../core/ongoing-damage.js';
 import { registerPromptHandler } from '../../../core/prompt.js';
 import { run as relayRun } from '../../../core/relay.js';
@@ -56,7 +56,7 @@ export const bodilyDecay = {
         title: t('SARGAS_CA.Talents.BodilyDecay.Title', { name: ctx.actor.name, target: ctx.target.name }),
         summary: t('SARGAS_CA.Talents.BodilyDecay.Summary', { target: ctx.target.name }),
         handler: 'talent.dvs.bodily-decay.injure',
-        data: { targetUuid: ctx.target.uuid },
+        data: { targetUuid: ctx.target.uuid, use: useRecord(ctx.item, undefined) },
       });
     },
   },
@@ -112,7 +112,7 @@ export function erodibleEffects(actor) {
 
 /** Prompt handler of `talent.dvs.eroding-escape.free`. */
 export const erodingHandler = {
-  async apply({ actor }) {
+  async apply({ actor, data }) {
     const subject = targetedActors()[0] ?? actor;
     const effects = erodibleEffects(subject);
     if (effects.length === 0) throw new Error(t('SARGAS_CA.Talents.ErodingEscape.Nothing', { name: subject.name }));
@@ -125,10 +125,11 @@ export const erodingHandler = {
       max: limit,
     });
     if (!picked || picked.length === 0) throw new Error(t('SARGAS_CA.Talents.ErodingEscape.Cancelled'));
-    if (!(await spendInvestiture(actor, picked.length))) throw new Error(t('SARGAS_CA.Talents.ErodingEscape.NoInvestiture', { name: actor.name }));
+    const paid = await chargeUnlessConsumed(actor, null, data?.use, picked.length);
+    if (!paid.ok) throw new Error(t('SARGAS_CA.Talents.ErodingEscape.NoInvestiture', { name: actor.name }));
     let failed = 0;
     for (const uuid of picked) if (!(await relayRun('deleteEffect', { effectUuid: uuid })).ok) failed++;
-    if (failed > 0) await refundInvestiture(actor, failed);
+    if (failed > 0 && paid.charged > 0) await refundInvestiture(actor, Math.min(failed, paid.charged));
     return { freed: picked.length - failed };
   },
 };
@@ -148,7 +149,7 @@ export const erodingEscape = {
         title: t('SARGAS_CA.Talents.ErodingEscape.Title', { name: ctx.actor.name }),
         summary: t('SARGAS_CA.Talents.ErodingEscape.Summary'),
         handler: 'talent.dvs.eroding-escape.free',
-        data: {},
+        data: { use: useRecord(ctx.item, ctx.options) },
       });
     },
   },
@@ -165,16 +166,17 @@ export const ignitingHandler = {
     if (have < 1) throw new Error(t('SARGAS_CA.Talents.IgnitingDivision.NoInvestiture', { name: actor.name }));
     const rounds = await askNumber({ title: t('SARGAS_CA.Talents.IgnitingDivision.AskTitle'), label: t('SARGAS_CA.Talents.IgnitingDivision.AskLabel'), value: 1, min: 1, max: have });
     if (rounds === null) throw new Error(t('SARGAS_CA.Talents.IgnitingDivision.Cancelled'));
-    if (!(await spendInvestiture(actor, rounds))) throw new Error(t('SARGAS_CA.Talents.IgnitingDivision.NoInvestiture', { name: actor.name }));
+    const paid = await chargeUnlessConsumed(actor, null, data?.use, rounds);
+    if (!paid.ok) throw new Error(t('SARGAS_CA.Talents.IgnitingDivision.NoInvestiture', { name: actor.name }));
     const amount = Math.max(1, surgeModifier(actor, 'dvs'));
     const before = new Set(Array.from(target.effects ?? []).map((/** @type {any} */ effect) => effect.uuid));
     const result = await applyOngoingDamage(target, { amount, type: 'energy', rounds });
     if (!result.ok) {
-      await refundInvestiture(actor, rounds);
+      await refundInvestiture(actor, paid.charged);
       throw new Error(result.error ?? 'could not set the target alight');
     }
     const created = Array.from(target.effects ?? []).find((/** @type {any} */ effect) => !before.has(effect.uuid));
-    return { rounds, effectUuid: created?.uuid ?? null };
+    return { rounds, charged: paid.charged, effectUuid: created?.uuid ?? null };
   },
   async undo({ actor, data, undoData }) {
     if (undoData?.effectUuid) await relayRun('deleteEffect', { effectUuid: undoData.effectUuid });
@@ -182,7 +184,7 @@ export const ignitingHandler = {
       const target = await fromUuid(data.targetUuid);
       if (target) await removeCondition(target, 'afflicted');
     }
-    if (undoData?.rounds > 0) await refundInvestiture(actor, undoData.rounds);
+    if (undoData?.charged > 0) await refundInvestiture(actor, undoData.charged);
   },
 };
 

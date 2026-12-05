@@ -1077,6 +1077,52 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 6. **Modes.** From the Brink and Injury Regrowth default to **Prompt**; Reliable Progression and Swift Regeneration to **Auto**. **Off**: nothing happens.
 
 **Expect:** the Progression base action and the infusion talents need nothing from this module.
-**Known limits:** the module cannot tell whether a die comes from the Progression ranks except by the item (power Progression, or the ids explosive-growth, overgrowth and swift-regeneration) and its own Regenerate roll; the Handbook text lets the player choose to change a die, the module always does since it never hurts. The healing that Regrowth gives to others and the injury bonus for infused allies are sargas-cosmere-infusion's. Whether the revived character died in the last minute and is willing, and whether the Handbook items already take Investiture for these talents (so it would be paid twice), are the table's call. The Death injury item is left as it is.
+**Known limits:** the module cannot tell whether a die comes from the Progression ranks except by the item (power Progression, or the ids explosive-growth, overgrowth and swift-regeneration) and its own Regenerate roll; the Handbook text lets the player choose to change a die, the module always does since it never hurts. The healing that Regrowth gives to others and the injury bonus for infused allies are sargas-cosmere-infusion's. Whether the revived character died in the last minute and is willing, is the table's call. Investiture the Handbook action already took in its consume dialog is counted against the talent's price, so it is not paid twice. The Death injury item is left as it is.
 **Manual talents of this issue:** Explosive Growth, Font of Life, Overgrowth (README); Extended Regrowth belongs to sargas-cosmere-infusion.
+**Result:** [ ] pass  [ ] fail
+
+## #68 Elsecaller: Elsecaller's Perspicacity
+
+**Needs:** a player-owned `scribe` with the Elsecaller's Perspicacity talent and the Transformation and Transportation powers (Handbook compendium), Investiture 2 of 5, a token on a scene.
+**Steps:**
+1. **Deduction.** Roll a *Deduction* test from the sheet: the roll dialog starts with advantage and a note says Elsecaller's Perspicacity applied. Set Investiture to 0 and roll again: no advantage, no note.
+2. **Reaction items.** Use a Handbook action that costs a reaction (for example *Dodge* or *Reactive Strike*): its test starts with advantage while there is Investiture.
+3. **Peering.** Roll a *Transformation* or *Transportation* test from the sheet: the dialog shows an unchecked switch "Peering between realms". Tick it: advantage is added and the note appears; untick: it goes again. A roll made without the dialog (fast-forward) never gets this one.
+4. **Other tests.** An *Athletics* test shows none of this. A character without the talent sees nothing.
+5. **Mode.** Defaults to **Auto**. **Off**: no advantage anywhere.
+
+**Expect:** the advantage never stacks: a Deduction test made as a reaction has one advantage.
+**Known limits:** the module cannot tell a test that peers between realms from an ordinary Soulcast or Transportation test, so the player switches it on; the "tests to gather information" part is left to the same switch. The reaction buttons of this module (Soulcast Defense, Realmic Evasion) roll their test as a reaction, so they get the advantage too.
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README). The four Ideals and the shared bond talents come from #58 and #59.
+**Result:** [ ] pass  [ ] fail
+
+## #69 Elsecaller: Transformation surge talents
+
+**Needs:** a player-owned `caster` with the Transformation power and the talents Bloodcasting, Expansive Transmuter, Living Soulcasting, Soulcast Defense and Soulcast Parry (Handbook compendium), Investiture 4 of 6; a friendly `patient` with a temporary injury (injury item, 12 days left) and a permanent one; a hostile `foe` with a ranged and a melee attack; tokens in a started combat. The Handbook Transformation action does the rolling.
+**Steps:**
+1. **Bloodcasting.** Target `patient`, use the *Bloodcasting* talent: a prompt; Apply opens a list of the temporary injuries with their days left (the permanent one is not listed). Pick one: its remaining days drop by 5 (an injury with 5 or fewer left is removed). Without a target it acts on `caster`. The poison ending and the Investiture are not handled.
+2. **Expansive Transmuter.** Use the Transformation action (Soulcasting): the consume dialog shows the Investiture cost 2 lower with a note, never under 1. Other actions and the talents (Living Soulcasting, Bloodcasting) show their normal costs.
+3. **Living Soulcasting.** Use *Living Soulcasting* on `foe` (Spiritual defense: the card's hit marks agree). Apply the damage so `foe` reaches 0 health: a prompt (sent to `caster`) offers the Dead status. Apply: `foe` shows Dead; Undo clears it. Damage that leaves `foe` standing, or a miss, offers nothing.
+4. **Soulcast Defense.** `foe` makes a ranged attack against `caster` that hits: the attack card shows a **Soulcast Defense** button (also for each ally within 5 ft who was hit). Press it: 1 Investiture is paid, a Transformation test is rolled and compared with the attack total. A pass: a note says the attack misses; a failure: a note says it grazes. If damage was already applied from the card, a dialog offers to give it back (the system's own undo icon on that card goes away).
+5. **Soulcast Parry.** The same button appears on a melee weapon attack from `foe` only for a character with Soulcast Parry. A melee attack that is not a weapon or unarmed attack, or a ranged attack for a character without Soulcast Defense, shows no button.
+6. **Modes.** Bloodcasting, Living Soulcasting, Soulcast Defense and Soulcast Parry default to **Prompt**; Expansive Transmuter to **Auto**. **Off**: nothing happens.
+
+**Expect:** each button works once per card and defender; with no Investiture no button appears.
+**Known limits:** whether a Bloodcasting test passed, or that Living Soulcasting's target is a living organism, is the table's call. The module cannot tell living from non-living material, so Expansive Transmuter lowers every Soulcasting use; it finds the surge action by the ids transformation, soulcasting or soulcast, or by power Transformation on an action item, so check the note shows. The reaction cannot stop damage applied after the result: for a graze the table applies the graze damage from the card, for a miss none. Bloodcasting's own cost and the poison ending are paid and applied by hand.
+**Manual talents of this issue:** Distant Surgebinding, Flamecasting, Persistent Transformation (README); Transformation itself is the Handbook action.
+**Result:** [ ] pass  [ ] fail
+
+## #70 Elsecaller: Transportation surge talents
+
+**Needs:** a player-owned `walker` with the Transportation power and the talents Realmic Evasion, Realmic Step, Realmwalker and Shared Transportation (Handbook compendium), Investiture 5 of 6, a token on a scene with a grid; a hostile `foe` with attacks, in a started combat. The Handbook Transportation action does the rolling.
+**Steps:**
+1. **Realmic Evasion.** `foe` attacks `walker` and hits: the attack card shows a **Realmic Evasion** button for `walker` only (not for allies). Press it: 1 Investiture is paid, a Transportation test is rolled and compared with the attack total; a pass shows a note that the attack misses, a failure that it grazes. Damage already applied from the card can be given back through a dialog. No Investiture: no button.
+2. **Realmic Step.** Use the *Realmic Step* talent (the test is the Handbook action's): a prompt; Apply asks whether the character is over a large body of water (1 Investiture instead of 2), then waits for a click on the canvas. A free space within the spren bond range (30 feet, 100 with Deepened Bond) moves the token there and pays; too far or occupied shows a warning and keeps waiting; Esc or a right click cancels with nothing paid. Undo moves the token back and returns the Investiture.
+3. **Shared Transportation.** With the talent, Realmic Step also asks how many extra passengers (1 Investiture each; 0 adds nothing). Using the *Shared Transportation* talent itself raises a prompt that asks the same number and pays; Undo gives it back. Passengers are not moved by the module.
+4. **Realmwalker.** Use a Transportation talent (for example Realmic Step): its roll card carries a note "Realmwalker: succeeds without a roll". The roll itself is untouched. Other talents and plain skill tests show no note.
+5. **Modes.** Realmic Evasion, Realmic Step and Shared Transportation default to **Prompt**; Realmwalker to **Auto**. **Off**: nothing happens.
+
+**Expect:** Investiture is never charged twice for the same use; when the Handbook action already took part of it in its consume dialog, only the rest is charged.
+**Known limits:** the module does not check that the destination is a space the character can sense, nor Reactive Strikes; it only checks range and another token standing on the spot. A multi-square token moves by its centre. The Handbook test of Realmic Step and the Elsecalling and Elsegate talents stay with the table.
+**Manual talents of this issue:** Cognitive Farsight, Cognitive Vision, Elsecalling, Elsegate (README); Transportation itself is the Handbook action.
 **Result:** [ ] pass  [ ] fail

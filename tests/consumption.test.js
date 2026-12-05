@@ -58,3 +58,14 @@ test('an actor that is not Focused pays the full cost', () => {
   _testing.onRender(app, { querySelectorAll: () => [], append() {} });
   assert.equal(app.consumeData[0].value.min, 2);
 });
+
+test('a cost reduction stops at its floor and leaves a cost under the floor alone', () => {
+  assert.deepEqual(adjustCost({ min: 2, max: 2, actual: 2 }, -2, 1), { min: 1, max: 1, actual: 1 });
+  assert.deepEqual(adjustCost({ min: 5, max: 5, actual: 5 }, -2, 1), { min: 3, max: 3, actual: 3 });
+  assert.deepEqual(adjustCost({ min: 1, max: 1, actual: 1 }, -2, 1), { min: 1, max: 1, actual: 1 });
+  assert.deepEqual(adjustCost({ min: 0, max: 0, actual: 0 }, -2, 1), { min: 0, max: 0, actual: 0 });
+  assert.deepEqual(adjustCost({ min: 1, max: 4, actual: 1 }, -2, 1), { min: 1, max: 4, actual: 1 });
+  const entries = [entry(3, 3, 'inv')];
+  assert.ok(applyCostMods(entries, [{ resource: 'inv', delta: -2, floor: 1 }]));
+  assert.equal(entries[0].value.min, 1);
+});

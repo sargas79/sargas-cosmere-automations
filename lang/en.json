@@ -174,6 +174,7 @@
         "second-ideal-enhance": "Second Ideal: Enhance costs no Investiture",
         "searing-dust-storm": "Searing Dust Storm: spend Investiture to start a dust cloud",
         "edgedancers-grace": "Edgedancer's Grace: Dodge costs no focus while you have Investiture",
+        "elsecallers-perspicacity": "Elsecaller's Perspicacity: advantage on Deduction and reaction tests while you have Investiture",
         "abr": {
           "slick-combatant": "Slick Combatant: an extra die on a melee hit while infused with Abrasion",
           "slippery-target": "Slippery Target: Reactive Strikes against you have a disadvantage, no grazes while infused"
@@ -183,6 +184,19 @@
           "devastating-division": "Devastating Division: one more damage die on Division",
           "eroding-escape": "Eroding Escape: spend Investiture to end Restrained or Immobilized effects",
           "igniting-division": "Igniting Division: set a Division target alight"
+        },
+        "trs": {
+          "bloodcasting": "Bloodcasting: shorten a temporary injury after the test",
+          "expansive-transmuter": "Expansive Transmuter: Soulcasting costs 2 less Investiture",
+          "living-soulcasting": "Living Soulcasting: remember the hit for the death offer",
+          "soulcast-defense": "Soulcast Defense: a reaction button on ranged attacks",
+          "soulcast-parry": "Soulcast Parry: Soulcast Defense on melee weapon attacks"
+        },
+        "trp": {
+          "realmic-evasion": "Realmic Evasion: a reaction button on attacks that hit you",
+          "realmic-step": "Realmic Step: pay Investiture and place your token",
+          "realmwalker": "Realmwalker: note that Transportation talent tests succeed",
+          "shared-transportation": "Shared Transportation: pay Investiture for extra passengers"
         },
         "prg": {
           "from-the-brink": "From the Brink: pay Investiture to bring a character back Unconscious",
@@ -209,6 +223,9 @@
         "brace": "Brace: remember it until your next turn",
         "formation-drills-ally": "Formation Drills: the Bracing ally's attackers have disadvantages",
         "ignore-deflect": "Wit's End: damage from the marked card skips deflect"
+      },
+      "surges": {
+        "living-soulcasting-kill": "Living Soulcasting: offer Dead when its damage takes a character to 0 health"
       },
       "radiant": {
         "searing-dust-storm-hit": "Searing Dust Storm: extra damage to enemies in the cloud"
@@ -976,6 +993,55 @@
       "EdgedancersGrace": {
         "CostLabel": "Edgedancer's Grace"
       },
+      "ElsecallersPerspicacity": {
+        "RollLabel": "Elsecaller's Perspicacity",
+        "Peering": "Peering between realms (Elsecaller's Perspicacity)"
+      },
+      "Bloodcasting": {
+        "Title": "{name}: Bloodcasting",
+        "Summary": "If the test succeeded, take {days} days off a temporary injury of the targeted character, or your own. Ending poison is up to the table.",
+        "PickTitle": "Bloodcasting: {name}",
+        "PickLabel": "Injury to shorten by {days} days",
+        "Option": "{name} ({days} days left)",
+        "Nothing": "{name} has no temporary injury with time left.",
+        "Cancelled": "No injury was chosen.",
+        "Failed": "The injury could not be changed. See the console for details."
+      },
+      "ExpansiveTransmuter": {
+        "CostLabel": "Expansive Transmuter"
+      },
+      "LivingSoulcasting": {
+        "Title": "{name}: Living Soulcasting",
+        "Summary": "{target} fell to 0 health from the attack. Mark them Dead instead of leaving them Unconscious.",
+        "Failed": "{name} could not be marked Dead. See the console for details."
+      },
+      "SoulcastDefense": {
+        "Button": "Soulcast Defense"
+      },
+      "RealmicEvasion": {
+        "Button": "Realmic Evasion"
+      },
+      "RealmicStep": {
+        "Title": "{name}: Realmic Step",
+        "Summary": "If the test succeeded, pay Investiture, click a free space within spren bond range and move the token there.",
+        "WaterTitle": "Realmic Step",
+        "WaterText": "Is the character over a sea or lake? Then the step costs 1 Investiture instead of 2.",
+        "Hint": "Click an unoccupied space within {range} feet (Esc to give up).",
+        "NoToken": "{name} has no token on this scene.",
+        "NoInvestiture": "{name} needs {cost} Investiture.",
+        "Cancelled": "The step was not taken."
+      },
+      "Realmwalker": {
+        "Note": "Realmwalker: succeeds without a roll"
+      },
+      "SharedTransportation": {
+        "Title": "{name}: Shared Transportation",
+        "Summary": "Pay {cost} Investiture for each extra character taken along.",
+        "AskTitle": "Shared Transportation",
+        "AskLabel": "Extra passengers ({cost} Investiture each)",
+        "NoInvestiture": "{name} needs {cost} Investiture.",
+        "Cancelled": "Nobody was added."
+      },
       "FromTheBrink": {
         "Title": "{name}: From the Brink",
         "Summary": "Spend {cost} Investiture to bring the targeted character back Unconscious with 0 health. The table confirms they fell within the last minute and are willing.",
@@ -1034,6 +1100,22 @@
     },
     "AllyTests": {
       "Failed": "That action failed. See the console for details."
+    },
+    "Placement": {
+      "TooFar": "That space is farther than {range} feet away.",
+      "Occupied": "Another token is standing there."
+    },
+    "Reactions": {
+      "ForAlly": "{label} ({name})",
+      "Tooltip": "Costs {cost} Investiture; the test is against {dc}.",
+      "NoInvestiture": "{name} does not have {cost} Investiture for that.",
+      "UndoTitle": "Give the damage back?",
+      "UndoText": "{name} took damage from this attack after it was rolled. Restore {amount} health?",
+      "NoteMiss": "{label}: {defender} rolled {total} against {attackTotal}. The attack misses {target}.",
+      "NoteGraze": "{label}: {defender} rolled {total} against {attackTotal}. The attack only grazes {target}; apply graze damage.",
+      "NoteMissRestored": "{label}: {defender} rolled {total} against {attackTotal}. The attack misses {target}; {amount} health given back.",
+      "NoteGrazeRestored": "{label}: {defender} rolled {total} against {attackTotal}. The attack only grazes {target}; {amount} health given back, apply graze damage.",
+      "Failed": "That reaction failed. See the console for details."
     },
     "Surges": {
       "abr": "Abrasion",
