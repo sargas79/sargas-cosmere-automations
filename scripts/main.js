@@ -23,6 +23,9 @@ import { initAllyTests } from './core/ally-tests.js';
 import { initCommandDie } from './core/command-die.js';
 import { initOutfit } from './core/outfit.js';
 import { initCompanion } from './core/companion.js';
+import { initInfusionBridge } from './core/infusion-bridge.js';
+import { initSquire } from './core/squire.js';
+import './core/injuries.js';
 import { initQuarry } from './core/quarry.js';
 import { initChatNotes } from './core/chat-notes.js';
 import { initErudition } from './core/erudition.js';
@@ -52,6 +55,8 @@ Hooks.once('init', () => {
   initCommandDie();
   initOutfit();
   initCompanion();
+  initInfusionBridge();
+  initSquire();
   initQuarry();
   initErudition(eruditionOwned);
   initConditionCards();

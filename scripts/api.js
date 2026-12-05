@@ -34,6 +34,10 @@ import { commandDieSize, giveCommandDie, heldDice, takeCommandDie } from './core
 import { giveFocus, registerFocusBonus } from './core/focus.js';
 import { isAppropriatelyDressed, isFashionable } from './core/outfit.js';
 import { clearQuarry, getQuarry, isQuarry, quarryHolders, setQuarry } from './core/quarry.js';
+import { casterInfusions, infusedSurges, infusionActive, infusionMatches, isInfused, manualInfusions, setManualInfusion } from './core/infusion-bridge.js';
+import { radiantSurges, registerSprenRange, sprenBondRange, surgeModifier, surgeRank, withinSprenBond } from './core/surges.js';
+import { listInjuries, removeInjury, shortenInjury } from './core/injuries.js';
+import { clearSquire, getSquireLink, radiantHolder, radiantOf, setSquire, spokenIdeal, squireSpace, squireSurges, squiresOf } from './core/squire.js';
 import { clearCompanion, companionDistance, companionWithin, getCompanion, isCompanionOf, ownersOf, setCompanion } from './core/companion.js';
 
 export const api = {
@@ -111,6 +115,17 @@ export const api = {
   quarry: { get: getQuarry, set: setQuarry, clear: clearQuarry, is: isQuarry, holders: quarryHolders },
   /** Command die of a Leader: `commandDie.give(leader, ally)`, `take`, `held(actor)`, `size(leader)`; the ally's card gets an *Add command die* button. */
   commandDie: { give: giveCommandDie, take: takeCommandDie, held: heldDice, size: commandDieSize },
+  /**
+   * Infusion bridge: `infusion.isInfused(actor, 'grv')` answers from sargas-cosmere-infusion when it is active (self infusions, targets and
+   * marker effects), else from a manual per-actor list (`manual`, `setManual(actor, surge, on)`; a sheet-header button edits it).
+   */
+  infusion: { isInfused, surges: infusedSurges, matches: infusionMatches, active: infusionActive, casterInfusions, manual: manualInfusions, setManual: setManualInfusion },
+  /** Surge helpers: `surges.rank(actor, 'grv')`, `modifier`, `of(actor)` (the surges it has), `sprenRange(actor)` (30 ft, 100 with Deepened Bond; `registerSprenRange(fn)` adds a source), `withinSpren(actor, other)`. */
+  surges: { rank: surgeRank, modifier: surgeModifier, of: radiantSurges, sprenRange: sprenBondRange, registerSprenRange, withinSpren: withinSprenBond },
+  /** Injury items: `injuries.list(actor, { kind: 'temporary' | 'permanent' })`, `remove(item)`, `shorten(item, amount)` (removes the injury at 0). */
+  injuries: { list: listInjuries, remove: removeInjury, shorten: shortenInjury },
+  /** Squire link (Take Squire): `squire.set(radiant, squire, surges)`, `clear`, `link(squire)`, `radiantOf`, `of(radiant)`, `space(radiant)`, `holder(actor, owns)`. */
+  squire: { set: setSquire, clear: clearSquire, link: getSquireLink, radiantOf, of: squiresOf, surges: squireSurges, space: squireSpace, holder: radiantHolder, ideal: spokenIdeal },
   /** Handbook item ids (data/handbook-ids.js), their `match` criteria, and the GM check against the installed compendia. */
   handbookIds: HANDBOOK_IDS,
   matchFor,

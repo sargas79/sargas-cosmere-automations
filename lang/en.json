@@ -896,6 +896,23 @@
     "AllyTests": {
       "Failed": "That action failed. See the console for details."
     },
+    "Surges": {
+      "abr": "Abrasion",
+      "adh": "Adhesion",
+      "chs": "Cohesion",
+      "dvs": "Division",
+      "grv": "Gravitation",
+      "ill": "Illumination",
+      "prg": "Progression",
+      "tsn": "Tension",
+      "trs": "Transformation",
+      "trp": "Transportation"
+    },
+    "Infusion": {
+      "Button": "Infusions",
+      "Title": "Infusions: {name}",
+      "Label": "Surges this character is infused with"
+    },
     "Companion": {
       "Button": "Companion",
       "Title": "Companion: {name}",
