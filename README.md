@@ -113,6 +113,11 @@ handle them.
 - Soaring Destruction (Skybreaker): the extra action after a Basic Lashing is played at the table.
 - Aerial Squadron, Flying Ace, Group Flight, Master of the Skies and Multiple Lashings (Gravitation): infusion features; sargas-cosmere-infusion handles them (the melee attack Flying Ace pays focus for is made by hand).
 - Stable Flight (Gravitation): the system adds no flying penalty to ranged attacks, so there is nothing to lift.
+- Third Ideal and Fourth Ideal (Stoneward): the Shardblade and Shardplate rewards are handled at the table.
+- Flowing Earth, Memories of Stone, Stone Spear, True Stoneshaping and Unbound Cohesion (Cohesion): movement and narrative shaping played at the table; the Handbook action already rolls the Stone Spear attack.
+- Through the Stone and Tunneling (Cohesion): infusion features; sargas-cosmere-infusion handles them.
+- Cloth Mastery and Surface Tension (Tension): narrative shaping played at the table.
+- Clothsmith, Extended Tension, Fine Control, Rigged Weaponry and Stormlight Reclamation (Tension): infusion features; sargas-cosmere-infusion handles them (the extra die on a weapon made with Tension is added by hand).
 
 ## Requirements
 

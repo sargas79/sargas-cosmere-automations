@@ -1178,3 +1178,46 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module does not check that the target was moved into a solid surface or the Avoid Danger test itself; the Lashing Shot attack roll and its damage are the Handbook's. Flying Ace is found by the talent item being on the sheet, whatever its mode in sargas-cosmere-infusion.
 **Manual talents of this issue:** Stable Flight (README). Aerial Squadron, Flying Ace, Group Flight, Master of the Skies and Multiple Lashings are infusion features.
 **Result:** [ ] pass  [ ] fail
+
+## #78 Stoneward: bond talents and Cohesive Teamwork
+
+**Needs:** a player-owned `stone` with the Stoneward Ideals (First to Fourth, goal items from the Handbook compendium), the talent Cohesive Teamwork, Investiture 3; an allied `buddy` and a hostile `foe`, all with tokens in a scene.
+**Steps:**
+1. **Ideals.** Complete the Second Ideal goal: a prompt offers Empowered; *Enhance* then costs no Investiture. This is the shared Ideal code of #58 and #59, so only check that the Stoneward ids are recognised (the goal id ends in `-stoneward`).
+2. **Offer.** Target `foe` and use the basic *Gain Advantage* action with `stone`, passing and failing: both times a prompt offers Cohesive Teamwork. Set `stone`'s Investiture to 0: no prompt.
+3. **Apply.** Apply the prompt: a question lists the allies on the scene; pick `buddy`. `buddy`'s next test with `foe` targeted shows an advantage line "Cohesive Teamwork", and the first test they make against `foe` (any result) uses it up. Undo before that removes it again. Closing the question still applies the Prone part below.
+4. **Prone.** With the prompt applied, give `stone` Prone before the end of their next turn: the GM client asks whether `stone` is standing on stone; Yes lifts Prone with a chat note, No leaves it. After the end of `stone`'s next turn, Prone is left alone.
+5. **Mode.** Default **Prompt**. **Off**: nothing happens.
+
+**Expect:** the advantage is one-shot, and for one ally only.
+**Known limits:** the module does not check whether the ally is near `foe` or whether `stone` stands on stone (the question asks), and it does not stop the Stoneward from being moved against their will (the prompt says so).
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README). Invested, Deepened Bond, Take Squire and Wound Regeneration are the shared bond talents checked in #59.
+**Result:** [ ] pass  [ ] fail
+
+## #79 Cohesion surge talents
+
+**Needs:** a player-owned `stone` with the Cohesion power and the Sinkhole talent (Handbook compendium), Investiture 3; hostile `foe` with a token in a scene.
+**Steps:**
+1. **Defense.** Target `foe` and use Sinkhole: the card's hit or miss is read against `foe`'s Cognitive defense.
+2. **Offer.** On a success a prompt offers Immobilized for `foe`; applying it adds the condition (no timer) and undo removes it. On a miss nothing is offered; with several targets there is one prompt per target hit.
+3. **Mode.** Default **Prompt**. **Off**: nothing happens.
+
+**Expect:** the Investiture is taken by the Handbook action's own consume dialog, once.
+**Known limits:** freeing the target is played at the table (remove Immobilized by hand); the area and the surge size are not checked.
+**Manual talents of this issue:** Flowing Earth, Memories of Stone, Stone Spear, True Stoneshaping and Unbound Cohesion (README); Through the Stone and Tunneling are infusion features.
+**Result:** [ ] pass  [ ] fail
+
+## #80 Tension surge talents
+
+**Needs:** a player-owned `stone` with the Tension power and the Tension Parry talent, Investiture 3; a second player-owned `buddy` within 5 feet of `stone`; a hostile `foe` that attacks them (melee or ranged weapon attack, so the card has targets and damage). Use sargas-cosmere-infusion too if you want the real Hardened Defense effect.
+**Steps:**
+1. **Button.** Have `foe` attack `stone` and hit: the attack card gets a *Tension Parry* button for `stone`'s player. Have `foe` hit `buddy` (within 5 feet of `stone`) instead: `stone`'s player gets a button for `buddy`. A card where every target was missed, or a reacting character with no Investiture, shows none.
+2. **Press, still hits.** Press it when the attack total is at least 2 over the target's Physical defense: 1 Investiture is paid and a note says the attack still reaches the raised defense. Nothing else changes.
+3. **Press, now misses.** Press it when the total is 0 or 1 over the defense: the card shows the attack as a miss for that target (note and announcement), and damage already applied after the card is offered back.
+4. **Other defenses.** Use an attack against Cognitive or Spiritual defense (for example Disorienting Flash from a Lightweaver): no button.
+5. **Mode.** Default **Prompt**. **Off**: no button.
+
+**Expect:** no roll is made; the button works once per target per card.
+**Known limits:** only a hit that is still unresolved at card time is offered (a graze chosen later on the damage card is not); the Hardened Defense effect itself, and the rule that Physical defense benefits from one Tension surge at a time, are the infusion module's.
+**Manual talents of this issue:** Cloth Mastery and Surface Tension (README); Clothsmith, Extended Tension, Fine Control, Rigged Weaponry and Stormlight Reclamation are infusion features.
+**Result:** [ ] pass  [ ] fail

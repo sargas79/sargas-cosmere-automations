@@ -19,6 +19,7 @@
  */
 import { MODULE_HOOKS, MODULE_ID, SYSTEM_ID } from '../constants.js';
 import { defenseTypeFor, isAttackMessage, resolveTargets } from '../rules/attack-outcome.js';
+import { raisedOutcome } from '../rules/stoneward.js';
 import { DEFAULT_REACH, OUTCOME_FLAG, USED_FLAG, appliedDamageSince, attackKind, flagKey, healthAfterUndo, isUsed, protectable, reactionOutcome } from '../rules/reaction-defense.js';
 import { inReach } from '../rules/allies.js';
 import { PATHS } from '../rules/paths.js';
@@ -81,15 +82,15 @@ async function undoAppliedDamage(message, target) {
  * @param {any} message The attack card.
  * @param {any} target Who the reaction protected.
  * @param {'miss' | 'graze'} outcome
- * @param {{ defender: any, label: string, total: number, attackTotal: number }} detail
+ * @param {{ defender: any, label: string, total: number, attackTotal: number, raised?: boolean }} detail `raised`: the result came from a raised defense, not a test.
  */
-export async function decideOutcome(message, target, outcome, { defender, label, total, attackTotal }) {
+export async function decideOutcome(message, target, outcome, { defender, label, total, attackTotal, raised = false }) {
   const key = flagKey(target.uuid);
   await relayRun('setFlag', { uuid: message.uuid, scope: MODULE_ID, key: `${OUTCOME_FLAG}.${key}`, value: { outcome, by: defender.uuid, label, total, attackTotal } });
   const restored = await undoAppliedDamage(message, target);
   const params = { label, defender: defender.name, target: target.name, total, attackTotal, amount: restored };
   await addMessageNote(message, `reaction-${key}`, {
-    key: `SARGAS_CA.Reactions.Note${outcome === 'miss' ? 'Miss' : 'Graze'}${restored > 0 ? 'Restored' : ''}`,
+    key: `SARGAS_CA.Reactions.Note${raised ? 'Raised' : ''}${outcome === 'miss' ? 'Miss' : 'Graze'}${restored > 0 ? 'Restored' : ''}`,
     params,
     icon: 'fa-solid fa-shield-halved',
   });
@@ -97,11 +98,28 @@ export async function decideOutcome(message, target, outcome, { defender, label,
 }
 
 /**
+ * The reaction that raises a defense: the Investiture is already paid; the attack misses when its total falls below the raised defense.
+ * @param {any} message @param {any} defender @param {any} target
+ * @param {{ cost: number, label: string, defenseBonus?: number, defense?: number }} spec
+ * @param {number} attackTotal
+ * @returns {Promise<boolean>}
+ */
+async function raiseDefense(message, defender, target, spec, attackTotal) {
+  const raisedTo = Number(spec.defense ?? 10) + Number(spec.defenseBonus);
+  if (raisedOutcome(attackTotal, Number(spec.defense ?? 10), Number(spec.defenseBonus)) === 'miss') {
+    await decideOutcome(message, target, 'miss', { defender, label: spec.label, total: raisedTo, attackTotal, raised: true });
+  } else {
+    await addMessageNote(message, `reaction-${flagKey(target.uuid)}`, { key: 'SARGAS_CA.Reactions.NoteStillHits', params: { label: spec.label, target: target.name, total: raisedTo, attackTotal }, icon: 'fa-solid fa-shield-halved' });
+  }
+  return true;
+}
+
+/**
  * One reaction: pay, test, decide.
  * @param {any} message
  * @param {any} defender
  * @param {any} target Who the attack would hit.
- * @param {{ skill: string, cost: number, label: string }} spec
+ * @param {{ skill?: string, cost: number, label: string, defenseBonus?: number, defense?: number }} spec
  * @param {number} attackTotal
  * @returns {Promise<boolean>} False when nothing happened (could not pay, test cancelled).
  */
@@ -110,6 +128,7 @@ async function react(message, defender, target, spec, attackTotal) {
     ui.notifications.warn(t('SARGAS_CA.Reactions.NoInvestiture', { name: defender.name, cost: spec.cost }));
     return false;
   }
+  if (typeof spec.defenseBonus === 'number') return raiseDefense(message, defender, target, spec, attackTotal);
   reacting.add(defender.uuid);
   let roll = null;
   try {
@@ -144,13 +163,16 @@ function onRender(message, html) {
     const override = facts.item?.getFlag?.(MODULE_ID, 'defense');
     const results = resolveTargets({ total: attackTotal, targets: facts.targets, defenseType: defenseTypeFor(override, facts.item?.system?.id) });
     const kind = kindOf(facts.item);
+    const defenseType = defenseTypeFor(override, facts.item?.system?.id);
+    /** @param {string} uuid */
+    const defenseOf = (uuid) => facts.targets.find((entry) => entry.uuid === uuid)?.def?.[defenseType];
     if (!kind || !results.some((result) => result.outcome === 'hit')) return;
 
     /** @type {Array<{ defender: any, target: any, key: string, spec: any }>} */
     const buttons = [];
     for (const defender of defenders) {
       if (attacker && defender.uuid === attacker.uuid) continue;
-      /** @param {{ id: string, label: string, icon?: string, skill: string, cost?: number, allies?: boolean, reach?: number }} spec */
+      /** @param {{ id: string, label: string, icon?: string, skill?: string, cost?: number, allies?: boolean, reach?: number, defenseBonus?: number, tooltip?: string }} spec */
       const offer = (spec) => {
         const reach = spec.reach ?? DEFAULT_REACH;
         const uuids = protectable({
@@ -166,10 +188,10 @@ function onRender(message, html) {
         for (const uuid of uuids) {
           const key = flagKey(spec.id, defender.uuid, uuid);
           const target = /** @type {any} */ (fromUuidSync(uuid, { strict: false }));
-          if (target && !isUsed(used, key)) buttons.push({ defender, target, key, spec: { ...spec, cost: spec.cost ?? 1 } });
+          if (target && !isUsed(used, key)) buttons.push({ defender, target, key, spec: { ...spec, cost: spec.cost ?? 1, defense: defenseOf(uuid) } });
         }
       };
-      Hooks.callAll(MODULE_HOOKS.reactionDefense, { actor: defender, message, kind, attackTotal, item: facts.item, attacker, offer });
+      Hooks.callAll(MODULE_HOOKS.reactionDefense, { actor: defender, message, kind, defenseType, attackTotal, item: facts.item, attacker, offer });
     }
     if (!buttons.length) return;
 
@@ -186,7 +208,7 @@ function onRender(message, html) {
         button.append(icon, ' ');
       }
       button.append(target.uuid === defender.uuid ? spec.label : t('SARGAS_CA.Reactions.ForAlly', { label: spec.label, name: target.name }));
-      button.title = t('SARGAS_CA.Reactions.Tooltip', { cost: spec.cost, dc: attackTotal });
+      button.title = spec.tooltip ?? t('SARGAS_CA.Reactions.Tooltip', { cost: spec.cost, dc: attackTotal });
       button.addEventListener('click', (event) => {
         event.preventDefault();
         event.stopPropagation();

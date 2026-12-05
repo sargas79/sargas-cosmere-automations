@@ -175,6 +175,13 @@
         "searing-dust-storm": "Searing Dust Storm: spend Investiture to start a dust cloud",
         "edgedancers-grace": "Edgedancer's Grace: Dodge costs no focus while you have Investiture",
         "elsecallers-perspicacity": "Elsecaller's Perspicacity: advantage on Deduction and reaction tests while you have Investiture",
+        "cohesive-teamwork": "Cohesive Teamwork: give an ally an advantage after Gain Advantage, and keep from being knocked Prone",
+        "chs": {
+          "sinkhole": "Sinkhole: offer Immobilized on a success"
+        },
+        "tsn": {
+          "tension-parry": "Tension Parry: a reaction button that raises Physical defense by 2 against one attack"
+        },
         "abr": {
           "slick-combatant": "Slick Combatant: an extra die on a melee hit while infused with Abrasion",
           "slippery-target": "Slippery Target: Reactive Strikes against you have a disadvantage, no grazes while infused"
@@ -239,6 +246,7 @@
         "living-soulcasting-kill": "Living Soulcasting: offer Dead when its damage takes a character to 0 health"
       },
       "radiant": {
+        "cohesive-teamwork-ally": "Cohesive Teamwork: the marked ally's advantage",
         "searing-dust-storm-hit": "Searing Dust Storm: extra damage to enemies in the cloud"
       }
     },
@@ -1082,6 +1090,25 @@
         "CostLabel": "Lashing Shot: {feet} feet at {rate} feet per Investiture",
         "NoInvestiture": "{name} needs {cost} Investiture for that shot."
       },
+      "CohesiveTeamwork": {
+        "Title": "{name}: Cohesive Teamwork",
+        "Summary": "Pick an ally to get an advantage on their next test against {target}. Through your next turn, while on stone, you also keep your footing and can't be forced to move.",
+        "NoOne": "No ally is on the scene to take the advantage.",
+        "PickTitle": "Cohesive Teamwork",
+        "PickLabel": "Which ally gets an advantage against {target}?",
+        "RollLabel": "Cohesive Teamwork",
+        "StoneTitle": "Cohesive Teamwork",
+        "StoneText": "Is {name} standing on stone? Then Prone is lifted.",
+        "Note": "{name} holds the line and stays on their feet."
+      },
+      "Sinkhole": {
+        "Title": "{name}: Sinkhole on {target}",
+        "Summary": "{target} sinks into the ground and becomes Immobilized until freed."
+      },
+      "TensionParry": {
+        "Button": "Tension Parry",
+        "Tooltip": "Costs 1 Investiture; Physical defense goes up by {bonus} against this attack."
+      },
       "Realmwalker": {
         "Note": "Realmwalker: succeeds without a roll"
       },
@@ -1163,6 +1190,9 @@
       "UndoTitle": "Give the damage back?",
       "UndoText": "{name} took damage from this attack after it was rolled. Restore {amount} health?",
       "NoteMiss": "{label}: {defender} rolled {total} against {attackTotal}. The attack misses {target}.",
+      "NoteRaisedMiss": "{label}: {target} now has defense {total} against {attackTotal}. The attack misses.",
+      "NoteRaisedMissRestored": "{label}: {target} now has defense {total} against {attackTotal}. The attack misses; {amount} health given back.",
+      "NoteStillHits": "{label}: {target} now has defense {total}, and {attackTotal} still reaches it.",
       "NoteGraze": "{label}: {defender} rolled {total} against {attackTotal}. The attack only grazes {target}; apply graze damage.",
       "NoteMissRestored": "{label}: {defender} rolled {total} against {attackTotal}. The attack misses {target}; {amount} health given back.",
       "NoteGrazeRestored": "{label}: {defender} rolled {total} against {attackTotal}. The attack only grazes {target}; {amount} health given back, apply graze damage.",
