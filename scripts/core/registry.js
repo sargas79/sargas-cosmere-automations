@@ -351,7 +351,7 @@ export function createRegistry(deps = {}) {
      * Calls a descriptor function (such as `rollMods`) on every active feature that applies to the actor, and
      * returns what each one returned as a flat list. Modes `auto` and `prompt` both count; `off` and skipped
      * features do not. A feature that throws is logged and contributes nothing.
-     * @param {'rollMods' | 'targetRollMods' | 'consumptionMods' | 'plotDieActions'} prop
+     * @param {'rollMods' | 'targetRollMods' | 'consumptionMods' | 'plotDieActions' | 'ignoresConditions'} prop
      * @param {any} actor
      * @param {Record<string, any>} [extra] Added to the context the function receives.
      * @returns {Array<{ feature: import('./feature-store.js').Feature, modifier: any }>}

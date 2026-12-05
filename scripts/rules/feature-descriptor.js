@@ -29,6 +29,7 @@
  *   effect specs, or `(ctx) => spec | spec[]` (`key`, `name`, `changes`, `statuses`, `data`; `feature` and `origin` are filled in).
  *   core/status-sync.js keeps them in step with the actor and removes them when the feature stops applying.
  * @property {Function} [consumptionMods] `(ctx) => { resource, delta, label? } | Array` changing what an item use costs in the consume dialog.
+ * @property {Function} [ignoresConditions] `(ctx) => statusId | statusId[]` conditions the character ignores while the feature applies (see core/condition-ignore.js).
  * @property {Function} [plotDieActions] `(ctx) => action | action[]` buttons on roll cards that have a plot die (see core/plot-die.js).
  */
 
@@ -103,7 +104,7 @@ export function validateDescriptor(descriptor, options = {}) {
     }
   }
   if (d.effects !== undefined && typeof d.effects !== 'function' && !Array.isArray(d.effects)) errors.push('effects must be a list or a function');
-  for (const key of ['rollMods', 'targetRollMods', 'consumptionMods', 'plotDieActions']) {
+  for (const key of ['rollMods', 'targetRollMods', 'consumptionMods', 'plotDieActions', 'ignoresConditions']) {
     if (d[key] !== undefined && typeof d[key] !== 'function') errors.push(`${key} must be a function`);
   }
   return errors;
