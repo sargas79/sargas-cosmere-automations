@@ -1025,7 +1025,7 @@
         "Title": "{name}: Realmic Step",
         "Summary": "If the test succeeded, pay Investiture, click a free space within spren bond range and move the token there.",
         "WaterTitle": "Realmic Step",
-        "WaterText": "Is the character on or above a large body of water? That makes the step cost 1 Investiture instead of 2.",
+        "WaterText": "Is the character over a sea or lake? Then the step costs 1 Investiture instead of 2.",
         "Hint": "Click an unoccupied space within {range} feet (Esc to give up).",
         "NoToken": "{name} has no token on this scene.",
         "NoInvestiture": "{name} needs {cost} Investiture.",
