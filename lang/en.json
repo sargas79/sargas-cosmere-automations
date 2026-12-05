@@ -153,7 +153,16 @@
         "applied-medicine": "Applied Medicine: healing adds Lore ranks",
         "swift-healer": "Swift Healer: healing adds Medicine ranks",
         "field-medicine": "Field Medicine: heal with the recovery die after the test",
-        "resuscitation": "Resuscitation: Field Medicine on the Unconscious"
+        "resuscitation": "Resuscitation: Field Medicine on the Unconscious",
+        "feinting-strike": "Feinting Strike: the target loses focus, and a reaction on a hit",
+        "signature-weapon": "Signature Weapon: wider Opportunity range with your chosen weapon type",
+        "wits-end": "Wit's End: extra dice, damage skips deflect, no graze",
+        "meteoric-leap": "Meteoric Leap: doubled damage dice, Prone on smaller targets, advantage in Shardplate",
+        "shattering-blow": "Shattering Blow: focus to take a charge off the target's armor",
+        "defensive-position": "Defensive Position: attacks against you while Bracing have two disadvantages",
+        "formation-drills": "Formation Drills: Bracing allies within 10 feet get Defensive Position",
+        "devastating-blow": "Devastating Blow: extra damage dice on a hit",
+        "wary": "Wary: no Surprised while you have focus, smaller involuntary focus loss"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -168,6 +177,11 @@
       },
       "scholar": {
         "keen-insight-disadvantage": "Keen Insight: the marked enemy's disadvantage"
+      },
+      "warrior": {
+        "brace": "Brace: remember it until your next turn",
+        "formation-drills-ally": "Formation Drills: the Bracing ally's attackers have disadvantages",
+        "ignore-deflect": "Wit's End: damage from the marked card skips deflect"
       }
     },
     "Relay": {
@@ -827,6 +841,56 @@
         "Summary": "Make {target} Exhausted with a penalty of {penalty} for {cost} focus.",
         "NoRanks": "{name} has no Medicine ranks to work with.",
         "NoFocus": "{name} cannot pay {cost} focus."
+      },
+      "FeintingStrike": {
+        "Title": "Feinting Strike: {name} on {target}",
+        "SummaryHit": "{target} loses {amount} focus and a reaction.",
+        "SummaryGraze": "{target} loses {amount} focus (half, rounded up) and keeps the reaction.",
+        "Note": "{target} has lost a reaction to the feint."
+      },
+      "SignatureWeapon": {
+        "Title": "Signature Weapon: {name}",
+        "Label": "Which weapon type is your signature one?",
+        "NoWeapons": "{name} has no weapon expertise or weapon to choose from.",
+        "RollLabel": "Signature Weapon"
+      },
+      "WitsEnd": {
+        "Label": "Wit's End",
+        "Title": "Wit's End: {name}",
+        "Summary": "Add {dice} to the damage and let it skip deflect.",
+        "SummaryDeflect": "The damage already has its extra dice. Let it skip deflect.",
+        "Deflect": "This damage skips deflect. Only full damage applies.",
+        "HasFocus": "The attack is meant for a target with no focus, but {targets} still has some."
+      },
+      "MeteoricLeap": {
+        "Label": "Meteoric Leap",
+        "RollLabel": "Meteoric Leap in Shardplate",
+        "Title": "Meteoric Leap: {name}",
+        "Summary": "Roll the damage dice a second time and add them.",
+        "NoDice": "This damage has no dice to double.",
+        "ProneTitle": "Meteoric Leap: {name} on {target}",
+        "ProneSummary": "{target} has a lower Strength score: knock it Prone."
+      },
+      "ShatteringBlow": {
+        "Title": "Shattering Blow: {name} on {target}",
+        "Summary": "Pay {cost} focus to hit {target} with extra force: its armor loses a charge and it may be shoved back.",
+        "NoFocus": "{name} cannot pay {cost} focus.",
+        "NoteCharge": "{target}'s armor lost a charge. If {target} lost health, it is pushed {feet} feet; hitting a large object costs {dice}d6 impact damage.",
+        "NoteNoCharge": "{target}'s armor has no charge to lose. If {target} lost health, it is pushed {feet} feet; hitting a large object costs {dice}d6 impact damage."
+      },
+      "DefensivePosition": {
+        "RollLabel": "Defensive Position"
+      },
+      "FormationDrills": {
+        "RollLabel": "Formation Drills"
+      },
+      "DevastatingBlow": {
+        "Label": "Devastating Blow",
+        "Title": "Devastating Blow: {name}",
+        "Summary": "Add {dice} to the damage."
+      },
+      "Wary": {
+        "Note": "{name} was on guard: no Surprised while there is focus left."
       }
     },
     "AllyTests": {

@@ -36,6 +36,7 @@ export const TALENT_DEFENSES = Object.freeze({
   'cheap-shot': 'cog',
   'close-the-case': 'cog',
   'fatal-thrust': 'cog',
+  'feinting-strike': 'cog',
   'get-em-talking': 'spi',
   'sharp-eye': 'cog',
   'startling-blow': 'cog',
@@ -45,6 +46,7 @@ export const TALENT_DEFENSES = Object.freeze({
   'turning-point': 'cog',
   'subtle-takedown': 'cog',
   'valiant-intervention': 'spi',
+  'wits-end': 'cog',
 });
 
 /** The defense group an attribute belongs to: its tests are physical, cognitive or spiritual. @type {Readonly<Record<string, DefenseType>>} */
