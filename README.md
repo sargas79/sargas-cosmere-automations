@@ -127,6 +127,15 @@ handle them.
 - Search the Past (Truthwatcher): a narrative vision after a Lore test, played at the table.
 - Third Ideal and Fourth Ideal (Willshaper): the Shardblade and Shardplate rewards are handled at the table.
 
+**Singer**
+
+- Change Form (key talent): the Handbook already runs forms as actions whose effects the system switches; nothing to add. Dullform and Mateform have no rules to automate.
+- Warform (Forms of Resolve): the jump distances are played at the table.
+- Scholarform (Forms of Wisdom): the temporary expertise and skill rank are chosen and tracked by hand.
+- Direform (Forms of Destruction): trading a Reactive Strike for a Grapple is the player's call.
+- Envoyform (Forms of Expansion): the languages and the advantage on reading intentions are applied at the table.
+- Sporadic Premonitions (Nightform): glimpses are the GM's to give. The prerolled d20 pool itself is automated.
+
 ## Requirements
 
 - Foundry VTT v13 (13.346 or newer)
