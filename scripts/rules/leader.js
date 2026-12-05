@@ -89,3 +89,12 @@ export const droppedToZero = ({ health, dealt }) => Number(health) === 0 && Numb
 export function valiantApplies({ leaders, targets, isAllyOf }) {
   return leaders.some((leader) => targets.some((target) => isAllyOf(leader, target.uuid)));
 }
+
+/**
+ * How many allies Synchronized Assault names: up to the Leadership ranks after a success, one after a failure. Authority doubles it.
+ * @param {{ success: boolean, leadershipRanks: number, factor: number }} input
+ */
+export function assaultAllies({ success, leadershipRanks, factor }) {
+  const base = success ? Math.max(1, Math.trunc(leadershipRanks) || 0) : 1;
+  return base * Math.max(1, factor);
+}

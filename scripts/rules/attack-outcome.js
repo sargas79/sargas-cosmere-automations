@@ -40,6 +40,7 @@ export const TALENT_DEFENSES = Object.freeze({
   'sharp-eye': 'cog',
   'startling-blow': 'cog',
   'steadfast-challenge': 'spi',
+  'synchronized-assault': 'cog',
   'subtle-takedown': 'cog',
   'valiant-intervention': 'spi',
 });

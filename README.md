@@ -61,6 +61,8 @@ handle them.
 **Leader**
 
 - Imposing Posture (Champion): resisting influence is not an event the module can see, so the Disoriented rider is applied by hand.
+- Through the Fray (Officer): grants an ally an extra action, and action economy is not tracked.
+- Well Supplied (Officer): requisitioning supplies is narrative, and the expertise is a build choice.
 
 ## Requirements
 

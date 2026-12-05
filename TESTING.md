@@ -836,3 +836,19 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** a target's choice to resist the influence of Valiant Intervention (which gives the Leader an advantage) is not an event the module sees; claim that advantage by hand. The Athletics test of Valiant Intervention is matched by its action id (`valiant-intervention`) and uses Spiritual defense through the module's talent list. The 10 feet of movement is the player's. Resilient Hero has no way to be a reaction here: in Prompt mode the damage lands first and the card puts health back. In Auto mode, damage that reaches 0 in two instances applied separately is judged one at a time.
 **Manual talents of this issue:** Imposing Posture (README). Hardy and Mighty were done with the Agent path.
 **Result:** [ ] pass  [ ] fail
+
+## #46 Leader: Officer specialty
+
+**Needs:** a player-owned character `leader` at level 6 (tier 2) with Decisive Command, Authority, Composed, Confident Command, Customary Garb, Relentless March and Synchronized Assault (add them from the Handbook compendium; also Demonstrative Command for step 2), Leadership 3, 4 focus; friendly `ally` (25 feet away), `friend` (35 feet away) and `near` (10 feet away), a hostile `guard`, all with tokens on a scene whose units are feet, in a started combat.
+**Steps:**
+1. **Authority.** Target `ally` and `friend` and use *Decisive Command*: both are within 40 feet, so a card gives both a die (without Authority only a target within 20 feet would be used). Switch Authority to **Off**: the same use skips them with a notice and the picker only offers allies within 20 feet.
+2. **Confident Command.** With it (and Demonstrative Command) the die `leader` gives is a d8. On `leader`'s own Intimidation, Leadership or Persuasion test card a button *Add your command die (d8, 1 focus)* appears; not on Deception. It costs 1 focus and adds the roll to the d20 with a note, once per card.
+3. **Relentless March.** After Decisive Command lands on `ally`, a second prompt offers +10 feet of movement. Apply: `ally` gets an effect "Relentless March: +10 feet of movement" (their sheet's walking rate rises by 10) and a chat note says Exhausted, Slowed and Surprised do not hold them back. The effect ends with the end of `ally`'s next turn (or the scene without a combat). Undo removes it.
+4. **Synchronized Assault.** Target `guard` and use *Synchronized Assault* (a Leadership test against Cognitive defense). On a hit a prompt offers to name allies; Apply: a picker lets you tick up to 6 (Leadership ranks 3, doubled by Authority). On a miss the picker allows 2. A chat note names who strikes `guard` on their next turn. The extra Strike itself is the table's. The offer comes once per card and target; a graze offers nothing.
+5. **Composed, Customary Garb.** Shared with the Envoy path (see #36): maximum focus rises by 2 (tier); with Presentable armor on, Physical and Spiritual defense are +2.
+6. **Modes.** Authority and Confident Command have no prompt of their own: **Off** removes the doubling or the extra step and own-die button. Relentless March and Synchronized Assault default to **Prompt**.
+
+**Expect:** the command die size matches the talents on (d4 + 1 per Demonstrative, Confident, Shrewd).
+**Known limits:** Relentless March adds walking movement only; ignoring Exhausted, Slowed and Surprised is stated in the chat note but not enforced by the module (remove those conditions by hand if they bite). The extra Strike of Synchronized Assault is not tracked. The Handbook asks for a title over at least five people for Authority: that prerequisite is the table's. Synchronized Assault is matched by its action id (`synchronized-assault`) and tests Cognitive defense through the module's talent list.
+**Manual talents of this issue:** Through the Fray, Well Supplied (README). Composed and Customary Garb were done with the Envoy path.
+**Result:** [ ] pass  [ ] fail

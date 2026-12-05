@@ -130,7 +130,11 @@
         "demonstrative-command": "Demonstrative Command: a larger command die, your own die on physical and leadership tests",
         "resilient-hero": "Resilient Hero: land on your Athletics modifier instead of 0 health",
         "valiant-intervention": "Valiant Intervention: the target tests at a disadvantage against your allies",
-        "resolute-stand": "Resolute Stand: extra Valiant Intervention targets, no Reactive Strikes"
+        "resolute-stand": "Resolute Stand: extra Valiant Intervention targets, no Reactive Strikes",
+        "authority": "Authority: doubles the reach and allies of your Leader talents",
+        "confident-command": "Confident Command: a larger command die, your own die on social tests",
+        "relentless-march": "Relentless March: faster allies after Decisive Command",
+        "synchronized-assault": "Synchronized Assault: name the allies who join the strike"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -695,6 +699,22 @@
         "NoteTitle": "Resolute Stand: {name} and {target}",
         "NoteSummary": "Post a note that {target} makes no Reactive Strikes against the allies until the end of its next turn.",
         "Note": "{target} makes no Reactive Strikes against {name}'s allies through the end of its next turn."
+      },
+      "RelentlessMarch": {
+        "Title": "Relentless March: {name}",
+        "Summary": "Give {targets} +{bonus} feet of movement through the end of their next turn.",
+        "EffectName": "Relentless March: +{bonus} feet of movement",
+        "Note": "{name} drives {targets} on: +{bonus} feet of movement, and Exhausted, Slowed and Surprised do not hold them back, through the end of their next turn."
+      },
+      "SynchronizedAssault": {
+        "Title": "Synchronized Assault: {name} against {target}",
+        "SummaryHit": "Pick up to {count} allies to join the strike on {target}.",
+        "SummaryMiss": "Pick {count} ally to join the strike on {target}.",
+        "PickTitle": "Synchronized Assault",
+        "PickLabel": "Who strikes {target} on their next turn?",
+        "NoOne": "No allies on the scene.",
+        "NoneChosen": "No ally was chosen.",
+        "Note": "{name} calls the strike on {target}: {allies} get the extra Strike on their next turn."
       }
     },
     "AllyTests": {
