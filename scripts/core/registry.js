@@ -123,6 +123,14 @@ export const HOOK_ADAPTERS = {
     pre: true,
     subjects: ([message, event]) => [{ actor: message?.actorSource ?? message?.speakerActor ?? null, item: message?.itemSource ?? null, message, event }],
   },
+  // A goal was completed (the system's `completeGoal`): (goal). The subject is the actor that owns the goal item. Runs on the active GM
+  // client only, because every client receives the update.
+  goalCompleted: {
+    event: SYSTEM_HOOKS.completeGoal,
+    pre: false,
+    gmOnly: true,
+    subjects: ([goal]) => (goal?.parent?.documentName === 'Actor' ? [{ actor: goal.parent, item: goal }] : []),
+  },
   // An attack was resolved against a target (core/attack-outcome.js): `{ attacker, target, outcome, item, message }`.
   // `attackResolved` runs for features of the attacker, `attackResolvedAsTarget` for features of the target
   // ("when I am missed or hit"). `ctx.item` is the item that attacked.

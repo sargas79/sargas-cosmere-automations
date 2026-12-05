@@ -21,6 +21,9 @@ roll modifiers) comes first; the automations themselves follow milestone by mile
   Edge work on.
 - Leaders give allies a command die (Decisive Command): the ally's next test card shows an *Add command die* button, and the Leader
   talents that grow the die add a button for the Leader's own die on their cards.
+- Radiants get a small wand button (*Infusions*) in the sheet header while sargas-cosmere-infusion is not active: tick the surges a
+  character is infused with, so features that ask "is this character infused with Gravitation?" have an answer. With that module active
+  its own records answer instead and the button is hidden.
 - Items are matched by `system.id`, item type, `system.power` and `system.modality`, never by name.
 
 ## Manual talents
@@ -83,6 +86,10 @@ handle them.
 - Cautious Advance (Soldier): a move that grants an action only for Brace or Gain Advantage; neither is tracked.
 - Precise Parry (Shardbearer): a reaction with its own test before the hit lands, which the module cannot catch in time.
 - Shard Training (Shardbearer): a build choice (expertises, Shardplate charges) plus extra grazes on a Shardblade Strike, resolved at the table.
+
+**Radiant**
+
+- Deepened Bond (all orders): the 100-foot range is automated; the one-focus discount on giving the spren a task is paid by hand.
 
 ## Requirements
 

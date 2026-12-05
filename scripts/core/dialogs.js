@@ -49,12 +49,12 @@ export async function askChoice({ title, label, options }) {
 
 /**
  * Asks to tick some of a list, at most `max`.
- * @param {{ title: string, label: string, options: Array<{ value: string, label: string }>, max: number }} input
+ * @param {{ title: string, label: string, options: Array<{ value: string, label: string }>, max: number, checked?: string[] }} input `checked`: values ticked when the dialog opens.
  * @returns {Promise<string[] | null>} The ticked values (cut to `max`), or null when the dialog was closed.
  */
-export async function askPick({ title, label, options, max }) {
+export async function askPick({ title, label, options, max, checked = [] }) {
   const { DialogV2 } = foundry.applications.api;
-  const boxes = options.map((o) => `<label class="checkbox"><input type="checkbox" name="pick" value="${escapeHtml(o.value)}"> ${escapeHtml(o.label)}</label>`).join('');
+  const boxes = options.map((o) => `<label class="checkbox"><input type="checkbox" name="pick" value="${escapeHtml(o.value)}"${checked.includes(o.value) ? ' checked' : ''}> ${escapeHtml(o.label)}</label>`).join('');
   const result = await DialogV2.prompt({
     window: { title },
     content: `<p>${escapeHtml(label)} (${escapeHtml(game.i18n.format('SARGAS_CA.Dialogs.UpTo', { max }))})</p><div class="sargas-ca-pick">${boxes}</div>`,

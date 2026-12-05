@@ -974,3 +974,34 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the module does not end the Brace when the character attacks or moves, nor check for cover or the shield option. Whether the attack comes from the covered side is the table's call. Wary lifts Surprised after it arrived (the card of the source may still show it for a moment) and only reduces focus lost through this module's own features, not the system's resist rolls. Formation Drills measures between tokens (ally within 10 feet of the talent's owner); allies are judged by token disposition.
 **Manual talents of this issue:** Cautious Advance (README). Combat Training, Hardy and Swift Strikes are the shared ones.
 **Result:** [ ] pass  [ ] fail
+
+## #58 Radiant core: shared bond talents (and the #57 building blocks)
+
+**Needs:** a player-owned character `radiant`, tier 2, Investiture max 4 (set it on the sheet), with Invested, Deepened Bond, Take Squire and Wound Regeneration (add them from the Handbook compendium), the Regenerate action, two surge powers (for example Gravitation and Adhesion), and goal items for the Speak the First, Second and Third Ideal set to complete (level 3); a second character `sprout` and a token for each on a scene whose units are feet; an injury item on `radiant` (a flesh wound with 1 remaining, and a permanent injury).
+**Steps:**
+1. **Invested.** The sheet shows a managed effect on `radiant` and the Investiture maximum is 2 higher (tier 2). Raise the tier to 3: it becomes 3 higher. If the Handbook item already carries a max Investiture effect, no module effect appears.
+2. **Deepened Bond.** Console: `game.modules.get('sargas-cosmere-automations').api.surges.sprenRange(game.actors.getName('radiant'))` is `100`; for `sprout` it is `30`. Set Deepened Bond to **Off** in the automation settings: `radiant` reads `30`. `api.surges.withinSpren(radiant, sprout)` is true only when the tokens are within that range.
+3. **Take Squire.** Target `sprout` and use the *Take Squire* talent: a prompt appears. Apply: a dialog lists `radiant`'s surges to share (tick one), then a note confirms. Console: `api.squire.link(sprout)` shows `radiant`'s uuid and the surge; `api.squire.of(radiant)` lists `sprout`. Undo clears it. With three squires already linked, a fourth shows a warning and asks which squire to dismiss (cancelling leaves everything as it was). Without a target: an error note on the card.
+4. **Wound Regeneration.** Use *Regenerate* with 4 Investiture: a prompt offers to heal an injury. Apply: pick the flesh wound, 2 Investiture are spent and the injury item disappears. The permanent injury costs 3 (not offered with 2 left). No prompt when there are no injuries or not enough Investiture. Death injuries are never offered.
+5. **Infusion bridge.** Without sargas-cosmere-infusion: a wand button (*Infusions*) is in the sheet header; ticking Gravitation then `api.infusion.isInfused(actor, 'grv')` is `true`. With that module active the button is gone and the answer follows its infusions (self, targets and the effects it puts on targets).
+6. **Injury helper.** `api.injuries.list(actor, { kind: 'temporary' })`, then `api.injuries.shorten(item, 1)` lowers the remaining duration and removes the injury at 0 (a player can do this for their own character; the GM for any).
+7. **Modes.** Invested and Deepened Bond default to **Auto**, Take Squire and Wound Regeneration to **Prompt**. **Off**: nothing happens.
+
+**Expect:** the prompts appear once per use; Investiture is only spent when Apply is pressed.
+**Known limits:** a squire gets no Investiture, actions or surge skills from the link (the sheet is edited by hand); the link only records the Radiant and the surges. The spoken Ideal is read from the Ideal goal items by id (pattern `speak-the-<ordinal>-ideal[-<order>]`); if none matches the squire limit falls back to 3. The Handbook ids are derived; the ID check tells if one differs.
+**Manual talents of this issue:** the spren-task discount of Deepened Bond (README).
+**Result:** [ ] pass  [ ] fail
+
+## #59 Radiant core: swearing the Ideals
+
+**Needs:** a player-owned character `radiant` with a First Ideal talent and a Second Ideal talent of one order (add them from the Handbook compendium; the order does not matter), the *Enhance* action, the goal items *Speak the First Ideal* and *Speak the Second Ideal* (from the same compendium), Investiture 3 of 5, a token on a scene.
+**Steps:**
+1. **First Ideal.** Advance the *Speak the First Ideal* goal to its last level (3). A prompt appears for the owner: Apply makes `radiant` Empowered (the status icon shows; advantage on tests). End the scene (the scene-control button) and the status goes. Undo of the prompt removes it at once. The Investiture refill each turn and any extra maximum Investiture come from the existing Empowered feature and the Handbook item; the module adds nothing for them.
+2. **Second Ideal.** Complete *Speak the Second Ideal*: the same prompt, titled for the Second Ideal. A goal that is not an Ideal (add a goal called anything else) raises nothing. Completing an Ideal whose talent the character lacks raises nothing.
+3. **Free Enhance.** With the Second Ideal goal complete and 3 Investiture, use *Enhance*: the consume dialog shows 0 Investiture to spend and a note says the Second Ideal lowered it. At 0 Investiture the dialog shows the usual cost. Before the goal is complete the cost is the usual one. If the Handbook action already costs nothing, nothing changes.
+4. **Modes.** The four Ideal entries default to **Prompt**; *Second Ideal: Enhance costs no Investiture* to **Auto**. **Off**: nothing happens.
+
+**Expect:** each prompt appears once per goal completion, on the GM client, and goes to the owner.
+**Known limits:** the goal items are matched by the pattern `speak-the-<first..fourth>-ideal` with an optional `-<order>` suffix (real ids end in the order, e.g. `-windrunner`). Paying to maintain Enhance at the end of each turn is not tracked here (sargas-cosmere-infusion asks for it, and treats it as free after the Second Ideal). Only the Enhance cost in the consume dialog is lowered, not a use that skips the dialog.
+**Manual talents of this issue:** none.
+**Result:** [ ] pass  [ ] fail

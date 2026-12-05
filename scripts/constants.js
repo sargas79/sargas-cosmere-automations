@@ -93,6 +93,8 @@ export const SYSTEM_HOOKS = Object.freeze({
   attackRoll: `${SYSTEM_ID}.attackRoll`,
   /** `(message, event)`: a chat card button was pressed. Returning false cancels the press. */
   chatMessageInteract: `${SYSTEM_ID}.chatMessageInteract`,
+  /** `(item)`: a goal item reached its last level. */
+  completeGoal: `${SYSTEM_ID}.completeGoal`,
 });
 
 /** Modules this one cooperates with. */
