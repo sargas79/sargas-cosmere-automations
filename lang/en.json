@@ -192,6 +192,12 @@
           "soulcast-defense": "Soulcast Defense: a reaction button on ranged attacks",
           "soulcast-parry": "Soulcast Parry: Soulcast Defense on melee weapon attacks"
         },
+        "ill": {
+          "disorienting-flash": "Disorienting Flash: offer Disoriented on a success",
+          "distracting-illusion": "Distracting Illusion: mark a character until an attack misses them",
+          "painful-truth": "Painful Truth: offer Slowed on a success",
+          "spiritual-illumination": "Spiritual Illumination: offer Determined and Focused to an ally"
+        },
         "trp": {
           "realmic-evasion": "Realmic Evasion: a reaction button on attacks that hit you",
           "realmic-step": "Realmic Step: pay Investiture and place your token",
@@ -225,6 +231,7 @@
         "ignore-deflect": "Wit's End: damage from the marked card skips deflect"
       },
       "surges": {
+        "distracting-illusion-target": "Distracting Illusion: the marked character's attackers have a disadvantage, no grazes",
         "living-soulcasting-kill": "Living Soulcasting: offer Dead when its damage takes a character to 0 health"
       },
       "radiant": {
@@ -1030,6 +1037,28 @@
         "NoToken": "{name} has no token on this scene.",
         "NoInvestiture": "{name} needs {cost} Investiture.",
         "Cancelled": "The step was not taken."
+      },
+      "DisorientingFlash": {
+        "Title": "{name}: Disorienting Flash on {target}",
+        "Summary": "{target} is Disoriented through their next turn."
+      },
+      "DistractingIllusion": {
+        "Title": "{name}: Distracting Illusion",
+        "Summary": "Marks the targeted character (or yourself): their attackers roll with a disadvantage and cannot graze, until a miss or the end of the scene.",
+        "Failed": "{name} could not be marked.",
+        "RollLabel": "Distracting Illusion",
+        "NoGraze": "{name} carries a Distracting Illusion: attacks cannot graze them. Apply full damage or none.",
+        "Note": "{name} cannot be grazed while the illusion lasts."
+      },
+      "PainfulTruth": {
+        "Title": "{name}: Painful Truth on {target}",
+        "Summary": "{target} is Slowed through their next turn, which opens with a choice: pay {focus} focus or run from the caster.",
+        "Note": "{target} opens their next turn by paying {focus} focus or fleeing the caster as far as a Move allows."
+      },
+      "SpiritualIllumination": {
+        "Title": "{name}: Spiritual Illumination",
+        "Summary": "The targeted ally gains Determined and Focused through their next turn.",
+        "NoTarget": "{name} needs an ally targeted."
       },
       "Realmwalker": {
         "Note": "Realmwalker: succeeds without a roll"
