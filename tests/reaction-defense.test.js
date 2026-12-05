@@ -187,3 +187,31 @@ test('declining the give-back keeps the damage', async () => {
   assert.equal(defender.system.resources.hea.value, 6);
   assert.equal(message.getFlag('sargas-cosmere-automations', 'notes.reaction-Actor_defender').key, 'SARGAS_CA.Reactions.NoteMiss');
 });
+
+/* --- A reaction that raises the defense instead of testing (Tension Parry) --- */
+
+const parry = { cost: 1, label: 'Tension Parry', defenseBonus: 2, defense: 13 };
+
+test('a raised defense that the attack no longer reaches makes it miss, with no roll, and gives damage back', async () => {
+  defender.rollSkill = async () => assert.fail('no test is rolled');
+  assert.equal(await _testing.react(message, defender, defender, parry, 14), true);
+  const stored = message.getFlag('sargas-cosmere-automations', 'reactionOutcomes.Actor_defender');
+  assert.deepEqual([stored.outcome, stored.total, stored.attackTotal], ['miss', 15, 14]);
+  assert.equal(currentInvestiture(defender), 2, 'one Investiture paid');
+  assert.equal(defender.system.resources.hea.value, 10, '6 + 4 given back');
+  assert.equal(message.getFlag('sargas-cosmere-automations', 'notes.reaction-Actor_defender').key, 'SARGAS_CA.Reactions.NoteRaisedMissRestored');
+});
+
+test('a raised defense that the attack still reaches only leaves a note, and the Investiture stays spent', async () => {
+  assert.equal(await _testing.react(message, defender, defender, parry, 15), true);
+  assert.equal(message.getFlag('sargas-cosmere-automations', 'reactionOutcomes'), undefined);
+  assert.equal(message.getFlag('sargas-cosmere-automations', 'notes.reaction-Actor_defender').key, 'SARGAS_CA.Reactions.NoteStillHits');
+  assert.equal(currentInvestiture(defender), 2);
+  assert.equal(defender.system.resources.hea.value, 6);
+});
+
+test('a raised-defense reaction needs its Investiture too', async () => {
+  defender.system.resources.inv.value = 0;
+  assert.equal(await _testing.react(message, defender, defender, parry, 14), false);
+  assert.equal(message.getFlag('sargas-cosmere-automations', 'reactionOutcomes'), undefined);
+});
