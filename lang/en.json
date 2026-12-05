@@ -1174,6 +1174,13 @@
         "AskLabel": "Investiture to spend (rounds it burns)",
         "NoInvestiture": "{name} has no Investiture to spend.",
         "Cancelled": "Nothing was set alight."
+      },
+      "SpiritualHealing": {
+        "Title": "Spiritual Healing: {name}",
+        "Summary": "Pay {cost} Investiture to give focus in place of the health on this card. Do not apply the health.",
+        "NoHealing": "The card has no healing to turn into focus.",
+        "NoInvestiture": "{name} does not have {cost} Investiture for that.",
+        "Note": "Spiritual Healing: {name} turned the healing into {amount} focus per target."
       }
     },
     "AllyTests": {

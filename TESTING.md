@@ -1221,3 +1221,18 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** only a hit that is still unresolved at card time is offered (a graze chosen later on the damage card is not); the Hardened Defense effect itself, and the rule that Physical defense benefits from one Tension surge at a time, are the infusion module's.
 **Manual talents of this issue:** Cloth Mastery and Surface Tension (README); Clothsmith, Extended Tension, Fine Control, Rigged Weaponry and Stormlight Reclamation are infusion features.
 **Result:** [ ] pass  [ ] fail
+
+## #82 Truthwatcher: bond talents and Spiritual Healing
+
+**Needs:** a player-owned `seer` with the Truthwatcher Ideals (First to Fourth, goal items from the Handbook compendium), the talent Spiritual Healing, a healing action (for example the Progression Regrowth heal or *Recover*), Investiture 5; an allied `buddy` with a token, some focus missing.
+**Steps:**
+1. **Ideals.** Complete the Second Ideal goal: a prompt offers Empowered; *Enhance* then costs no Investiture. This is the shared Ideal code of #58 and #59, so only check that the Truthwatcher ids are recognised (the goal id ends in `-truthwatcher`).
+2. **Offer.** Target `buddy` and use a healing action with `seer`: when the heal card appears, a prompt offers Spiritual Healing. With `seer`'s Investiture under 2, or for a card made by another character's item or a non-heal card, no prompt.
+3. **Apply.** Apply the prompt: 2 Investiture is paid (less what the action itself already took), `buddy` gains half the card's heal total (rounded up) as focus, never past their maximum, and a note appears on the card. Do not press Apply on the card's health. Undo gives back the focus and the Investiture and removes the note.
+4. **No target.** Use *Recover* with no target: the focus goes to `seer`.
+5. **Mode.** Default **Prompt**. **Off**: no prompt.
+
+**Expect:** Investiture is never charged twice for the same use; applying health from the card too is up to the table.
+**Known limits:** the module cannot stop the card's own health button, and it does not check that the target is willing. A healing rider added after the prompt (Applied Medicine) counts, because the total is read when you press Apply.
+**Manual talents of this issue:** Third Ideal and Fourth Ideal (README). Invested, Deepened Bond, Take Squire and Wound Regeneration are the shared bond talents checked in #59.
+**Result:** [ ] pass  [ ] fail
