@@ -14,6 +14,7 @@
 import { registerCardAction, postCard } from '../../core/condition-cards.js';
 import { applyEffect } from '../../core/effects.js';
 import { removeCondition } from '../../core/conditions.js';
+import { ignoresCondition } from '../../core/condition-ignore.js';
 import { getPhaseInfo, ownTurnPosition } from '../../core/timing.js';
 import { expiryAtNextTurnStart } from '../../rules/duration.js';
 import { baseRates, halveMovementChanges, standUpChanges, zeroMovementChanges } from '../../rules/movement.js';
@@ -65,7 +66,8 @@ export const slowed = {
   group: 'conditions',
   match: { status: 'slowed' },
   defaultMode: 'auto',
-  effects: (ctx) => [{ key: 'halve', name: t('SARGAS_CA.Conditions.Movement.Slowed'), changes: halveMovementChanges(baseRates(ctx.actor)) }],
+  // A character who ignores Slowed (Relayform) gets no halving; the status itself stays.
+  effects: (ctx) => (ignoresCondition(ctx.actor, 'slowed') ? [] : [{ key: 'halve', name: t('SARGAS_CA.Conditions.Movement.Slowed'), changes: halveMovementChanges(baseRates(ctx.actor)) }]),
 };
 
 /**

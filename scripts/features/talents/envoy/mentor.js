@@ -20,6 +20,7 @@ import { canAfford } from '../../../rules/focus.js';
 import { currentFocus, giveFocus } from '../../../core/focus.js';
 import { clearMarker, hasMarker, setMarker } from '../../../core/markers.js';
 import { registerPromptHandler } from '../../../core/prompt.js';
+import { consumeRecoveryBlock } from '../../../core/recovery-block.js';
 import { rollRecoveryDie } from '../../../core/recovery.js';
 import { run as relayRun } from '../../../core/relay.js';
 import { nextTurnEndExpiry } from '../../../core/timing.js';
@@ -97,6 +98,7 @@ export const rallyingHandler = {
       if (!target.statuses?.has('unconscious')) continue;
       await removeCondition(target, 'unconscious');
       if (Number(target.system?.resources?.hea?.value ?? 0) > 0) continue;
+      if (await consumeRecoveryBlock(target)) continue;
       const rolled = await rollRecoveryDie(target, { flavor: t('SARGAS_CA.Talents.RallyingShout.Flavor', { name: target.name, envoy: actor.name }) });
       const amount = rallyHeal(rolled?.total ?? 0, skillRank(actor, 'lea'));
       if (amount < 1) continue;

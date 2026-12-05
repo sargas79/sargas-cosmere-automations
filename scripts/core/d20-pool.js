@@ -64,7 +64,7 @@ export const poolValues = (actor, id) => normalizePool(actor?.getFlag?.(MODULE_I
 /** Does the actor have the pool's feature on and match it? @param {any} actor @param {PoolSpec} spec */
 function ownsPool(actor, spec) {
   const feature = registry.get(spec.featureId);
-  return !!feature && registry.isActive(feature) && actorHasMatch(actor, feature.match);
+  return !!feature && registry.isActive(feature) && actorHasMatch(actor, feature.match) && (spec.active ? spec.active(actor) : true);
 }
 
 /**
@@ -92,13 +92,14 @@ export async function refillPool(actor, id) {
 /**
  * Hook handlers for the feature that owns a pool: they refill it at the pool's timing. Spread into the descriptor's `hooks`.
  * @param {string} id
+ * (A pool with an `active` check only refills while the owner passes it.)
  * @returns {{ rest: Function, roundStart: Function, turnStart: Function }}
  */
 export function poolHooks(id) {
   /** @param {{ event: 'rest' | 'roundStart' | 'turnStart', restType?: string }} what */
   const handler = (what) => (/** @type {any} */ ctx) => {
     const spec = pools.get(id);
-    if (!spec || !refillsOn(spec.refill, { ...what, restType: what.event === 'rest' ? ctx.restType : undefined })) return;
+    if (!spec || (spec.active && !spec.active(ctx.actor)) || !refillsOn(spec.refill, { ...what, restType: what.event === 'rest' ? ctx.restType : undefined })) return;
     void refillPool(ctx.actor, id).catch((err) => error(`Could not refill the d20 pool "${id}"`, err));
   };
   return { rest: handler({ event: 'rest' }), roundStart: handler({ event: 'roundStart' }), turnStart: handler({ event: 'turnStart' }) };

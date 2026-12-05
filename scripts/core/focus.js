@@ -5,6 +5,7 @@
  */
 import { PATHS } from '../rules/paths.js';
 import { afterGaining, afterLosing, afterSpending, reducedLoss } from '../rules/focus.js';
+import { consumeRecoveryBlock } from './recovery-block.js';
 import { run as relayRun } from './relay.js';
 
 /** The actor's current focus. @param {any} actor */
@@ -109,13 +110,14 @@ export function focusBonusFor(source, target, amount) {
  * @param {any} target
  * @param {number} amount
  * @param {{ source?: any }} [options]
- * @returns {Promise<{ gained: number, bonus: number }>} What the target actually gained.
+ * @returns {Promise<{ gained: number, bonus: number }>} What the target actually gained (nothing when Decaying Touch blocked the recovery).
  */
 export async function giveFocus(target, amount, { source = null } = {}) {
   const bonus = focusBonusFor(source, target, amount);
   const max = target?.system?.resources?.foc?.max?.value ?? target?.system?.resources?.foc?.max;
   const { next, gained } = afterGaining(currentFocus(target), max, amount + bonus);
   if (gained === 0) return { gained: 0, bonus };
+  if (await consumeRecoveryBlock(target)) return { gained: 0, bonus: 0 };
   const result = await relayRun('updateActor', { actorUuid: target.uuid, changes: { [PATHS.resourceValue('foc')]: next } });
   return { gained: result.ok ? gained : 0, bonus };
 }

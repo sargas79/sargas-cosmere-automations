@@ -1293,3 +1293,35 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** without sargas-cosmere-infusion nothing carries the Living Adhesion effect, so nothing happens.
 **Manual talents of this issue:** Superior Bond (README). The other talents are infusion features of the other module.
 **Result:** [ ] pass  [ ] fail
+
+## #90 Singer forms
+
+**Needs:** a player-owned `singer` with the talents Change Form, Forms of Finesse, Forms of Resolve, Forms of Wisdom, Forms of Destruction, Forms of Expansion and Forms of Mystery (and the form actions they grant, from the Handbook compendium), focus 4, Investiture 3, a token; a hostile `foe` with a token. Change forms by using the form's action (the system stores the active one in `flags.cosmere-rpg.mode.singer-form`).
+**Steps:**
+1. **Artform.** In Artform roll a Crafting test: the roll shows advantage with *Forms of Finesse* in its note. Roll a Persuasion test: the dialog has a switch *Artform: this is an entertaining test*, off by default; switching it on gives advantage. In Nimbleform the dialog has neither.
+2. **Workform.** Give `singer` Exhausted [2] and roll a test: the penalty is -2 in other forms and gone in Workform (the status stays on the sheet). Leave the form: the penalty is back.
+3. **Relayform, Slowed.** Give `singer` Slowed (or Prone): in Relayform the movement rates are normal and the module's *Slowed* effect is gone; out of the form the halved rates return. Changing form updates it within a moment.
+4. **Relayform, focus.** In Relayform open an Agility, Stealth or Thievery roll: the dialog has *Relayform: spend 1 focus for advantage*, off by default. Switch it on and roll: advantage, then a prompt asks to pay 1 focus (Apply takes it, Undo gives it back; mode Auto pays at once). With 0 focus the switch is not offered. Other skills and attacks never show it.
+5. **Mediationform.** Use *Aid*: the consume dialog shows focus 0 with a note. In another form it costs 1.
+6. **Stormform.** Use *Unleash Lightning* on `foe` and hit: a prompt offers Disoriented until the end of `foe`'s next turn (Undo removes it). A miss, another attack, or another form gives no prompt.
+7. **Nightform.** Change into Nightform with no d20s stored: two d20s are rolled in a whispered message and stored (`flags.sargas-cosmere-automations.d20Pools.nightform`). A test card of `foe` or an ally then shows *Replace d20 (Nightform, singer)*; pressing it works as for Alter Fortune (#83). The button is not shown on the singer's own cards, and not in another form. A long rest while in Nightform rolls a new pair.
+8. **Decayform.** In Decayform target `foe` and use *Decaying Touch*: a prompt asks to pay (1 focus or 1 Investiture; a choice when both are possible). Apply: the payment is taken and `foe` carries a block. `foe`'s next Recover (or focus given by a talent such as Galvanize, or Rallying Shout) restores nothing and a chat line says so; the block is then gone, and it also ends with the scene. Undo lifts it and refunds.
+9. **Modes.** Forms of Finesse, Resolve and Wisdom default to **Auto**; Forms of Destruction, Expansion and Mystery to **Prompt**. **Off** switches the matching part off (Workform then pays the Exhausted penalty again).
+
+**Expect:** the module only adds what the form's own effects do not: attribute, focus and deflect bonuses come from the Handbook items and are not doubled.
+**Known limits:** Unleash Lightning's damage dice and its 1 focus or 1 Investiture cost are whatever the Handbook action carries (the larger dice at higher Discipline ranks are not added by the module); the action ids `unleash-lightning` and `decaying-touch` are guesses until the Handbook ID check (Automation settings) confirms them. Decaying Touch is paid by the module's prompt, so check the Handbook action does not also charge it. Whether the touched character is within reach is not measured. The block is only seen by Recover, focus given by talents and Rallying Shout; a healing card applied by hand is not stopped. Nightform's pool rolls again each time the form is taken with no numbers left (the Handbook says each session) and after a long rest in the form. Whether the singer senses the roller and the reaction itself are the table's call.
+**Manual talents of this issue:** Change Form, Warform, Scholarform, Direform, Envoyform, Sporadic Premonitions (README).
+**Result:** [ ] pass  [ ] fail
+
+## #91 Singer: Ambitious Mind
+
+**Needs:** a player-owned `singer` with the talent Ambitious Mind (Handbook compendium).
+**Steps:**
+1. **Defense.** Open the sheet: Cognitive defense is 2 higher and an effect named *Ambitious Mind* is on the character (none if the Handbook item already carries the bonus itself, in which case the defense still rises by 2 only once).
+2. **Remove.** Delete the talent: the effect goes and the defense returns.
+3. **Mode.** Default **Auto**. **Off**: no effect.
+
+**Expect:** Cognitive defense +2, once.
+**Known limits:** the Discipline test after a Complication with a Voidspren bonded is made by hand.
+**Manual talents of this issue:** the Voidspren test (README).
+**Result:** [ ] pass  [ ] fail

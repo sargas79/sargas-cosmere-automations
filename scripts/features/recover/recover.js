@@ -18,6 +18,7 @@
  */
 import { MODULE_ID } from '../../constants.js';
 import { askRecoverSplit } from '../../apps/recover-dialog.js';
+import { consumeRecoveryBlock } from '../../core/recovery-block.js';
 import { run as relayRun } from '../../core/relay.js';
 import { matchFor } from '../../data/handbook-ids.js';
 import { escapeHtml } from '../../rules/stances.js';
@@ -78,6 +79,12 @@ export async function runRecover({ actor, message, total, mode }, deps = {}) {
   const apply = deps.apply ?? applySplit;
   const announce = deps.announce ?? ((/** @type {any} */ a, /** @type {string} */ text) => ChatMessage.create({ speaker: ChatMessage.getSpeaker({ actor: a }), content: `<p>${escapeHtml(text)}</p>` }));
   const mark = deps.mark ?? ((/** @type {any} */ m, /** @type {unknown} */ value) => relayRun('setFlag', { uuid: m.uuid, scope: MODULE_ID, key: FLAG, value }));
+
+  // Decaying Touch: this recovery restores nothing, and the card is spent.
+  if (await consumeRecoveryBlock(actor)) {
+    await mark(message, { applied: true, health: 0, focus: 0, total });
+    return { health: 0, focus: 0 };
+  }
 
   const limits = resourceLimits(actor);
   const split = { total, healthMissing: limits.healthMissing, focusMissing: limits.focusMissing };

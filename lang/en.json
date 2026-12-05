@@ -176,6 +176,13 @@
         "edgedancers-grace": "Edgedancer's Grace: Dodge costs no focus while you have Investiture",
         "elsecallers-perspicacity": "Elsecaller's Perspicacity: advantage on Deduction and reaction tests while you have Investiture",
         "cohesive-teamwork": "Cohesive Teamwork: give an ally an advantage after Gain Advantage, and keep from being knocked Prone",
+        "ambitious-mind": "Ambitious Mind: Cognitive defense +2",
+        "forms-of-finesse": "Forms of Finesse: Artform has advantage on Crafting and entertaining tests",
+        "forms-of-resolve": "Forms of Resolve: Workform ignores Exhausted",
+        "forms-of-wisdom": "Forms of Wisdom: Aid costs no focus in Mediationform",
+        "forms-of-destruction": "Forms of Destruction: offer Disoriented after Unleash Lightning hits",
+        "forms-of-expansion": "Forms of Expansion: Relayform ignores Slowed, 1 focus for advantage on Agility, Stealth and Thievery",
+        "forms-of-mystery": "Forms of Mystery: Nightform d20 pool, Decaying Touch blocks a recovery",
         "spiritual-cohesion": "Spiritual Cohesion: rally allies with Determined, and raise their Cognitive and Spiritual defense when they use it",
         "chs": {
           "sinkhole": "Sinkhole: offer Immobilized on a success"
@@ -1309,6 +1316,9 @@
       "NoFocus": "{name} needs {cost} focus to add a command die.",
       "Failed": "Could not add the command die. See the console for details.",
       "Note": "{label}: +{rolled} ({die}) added to the d20 roll."
+    },
+    "Singer": {
+      "RecoveryBlocked": "{name} is under Decaying Touch: this recovery restores nothing."
     },
     "D20Pool": {
       "RollFlavor": "{label}: d20s set aside for {name}",
