@@ -179,6 +179,9 @@
         "chs": {
           "sinkhole": "Sinkhole: offer Immobilized on a success"
         },
+        "tsn": {
+          "tension-parry": "Tension Parry: a reaction button that raises Physical defense by 2 against one attack"
+        },
         "abr": {
           "slick-combatant": "Slick Combatant: an extra die on a melee hit while infused with Abrasion",
           "slippery-target": "Slippery Target: Reactive Strikes against you have a disadvantage, no grazes while infused"
@@ -1101,6 +1104,10 @@
       "Sinkhole": {
         "Title": "{name}: Sinkhole on {target}",
         "Summary": "{target} sinks into the ground and becomes Immobilized until freed."
+      },
+      "TensionParry": {
+        "Button": "Tension Parry",
+        "Tooltip": "Costs 1 Investiture; Physical defense goes up by {bonus} against this attack."
       },
       "Realmwalker": {
         "Note": "Realmwalker: succeeds without a roll"

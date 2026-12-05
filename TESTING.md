@@ -1206,3 +1206,18 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** freeing the target is played at the table (remove Immobilized by hand); the area and the surge size are not checked.
 **Manual talents of this issue:** Flowing Earth, Memories of Stone, Stone Spear, True Stoneshaping and Unbound Cohesion (README); Through the Stone and Tunneling are infusion features.
 **Result:** [ ] pass  [ ] fail
+
+## #80 Tension surge talents
+
+**Needs:** a player-owned `stone` with the Tension power and the Tension Parry talent, Investiture 3; a second player-owned `buddy` within 5 feet of `stone`; a hostile `foe` that attacks them (melee or ranged weapon attack, so the card has targets and damage). Use sargas-cosmere-infusion too if you want the real Hardened Defense effect.
+**Steps:**
+1. **Button.** Have `foe` attack `stone` and hit: the attack card gets a *Tension Parry* button for `stone`'s player. Have `foe` hit `buddy` (within 5 feet of `stone`) instead: `stone`'s player gets a button for `buddy`. A card where every target was missed, or a reacting character with no Investiture, shows none.
+2. **Press, still hits.** Press it when the attack total is at least 2 over the target's Physical defense: 1 Investiture is paid and a note says the attack still reaches the raised defense. Nothing else changes.
+3. **Press, now misses.** Press it when the total is 0 or 1 over the defense: the card shows the attack as a miss for that target (note and announcement), and damage already applied after the card is offered back.
+4. **Other defenses.** Use an attack against Cognitive or Spiritual defense (for example Disorienting Flash from a Lightweaver): no button.
+5. **Mode.** Default **Prompt**. **Off**: no button.
+
+**Expect:** no roll is made; the button works once per target per card.
+**Known limits:** only a hit that is still unresolved at card time is offered (a graze chosen later on the damage card is not); the Hardened Defense effect itself, and the rule that Physical defense benefits from one Tension surge at a time, are the infusion module's.
+**Manual talents of this issue:** Cloth Mastery and Surface Tension (README); Clothsmith, Extended Tension, Fine Control, Rigged Weaponry and Stormlight Reclamation are infusion features.
+**Result:** [ ] pass  [ ] fail
