@@ -156,7 +156,9 @@
         "resuscitation": "Resuscitation: Field Medicine on the Unconscious",
         "feinting-strike": "Feinting Strike: the target loses focus, and a reaction on a hit",
         "signature-weapon": "Signature Weapon: wider Opportunity range with your chosen weapon type",
-        "wits-end": "Wit's End: extra dice, damage skips deflect, no graze"
+        "wits-end": "Wit's End: extra dice, damage skips deflect, no graze",
+        "meteoric-leap": "Meteoric Leap: doubled damage dice, Prone on smaller targets, advantage in Shardplate",
+        "shattering-blow": "Shattering Blow: focus to take a charge off the target's armor"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -855,6 +857,22 @@
         "SummaryDeflect": "The damage already has its extra dice. Let it skip deflect.",
         "Deflect": "This damage skips deflect. Only full damage applies.",
         "HasFocus": "The attack is meant for a target with no focus, but {targets} still has some."
+      },
+      "MeteoricLeap": {
+        "Label": "Meteoric Leap",
+        "RollLabel": "Meteoric Leap in Shardplate",
+        "Title": "Meteoric Leap: {name}",
+        "Summary": "Roll the damage dice a second time and add them.",
+        "NoDice": "This damage has no dice to double.",
+        "ProneTitle": "Meteoric Leap: {name} on {target}",
+        "ProneSummary": "{target} has a lower Strength score: knock it Prone."
+      },
+      "ShatteringBlow": {
+        "Title": "Shattering Blow: {name} on {target}",
+        "Summary": "Pay {cost} focus to hit {target} with extra force: its armor loses a charge and it may be shoved back.",
+        "NoFocus": "{name} cannot pay {cost} focus.",
+        "NoteCharge": "{target}'s armor lost a charge. If {target} lost health, it is pushed {feet} feet; hitting a large object costs {dice}d6 impact damage.",
+        "NoteNoCharge": "{target}'s armor has no charge to lose. If {target} lost health, it is pushed {feet} feet; hitting a large object costs {dice}d6 impact damage."
       }
     },
     "AllyTests": {

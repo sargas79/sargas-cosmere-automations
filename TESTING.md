@@ -943,3 +943,17 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Known limits:** the lost reaction is a chat note only. Skipping deflect works on the press of Apply Damage from a marked card (it remembers that press for a minute); if the damage dialog is cancelled, the next damage that character takes within that minute also skips deflect. The system has no per-card deflect switch, so the module gives back the amount deflect removed. Moving up to half the movement rate before Wit's End is not tracked. The Handbook ids of these talents are derived; the ID check tells if one differs.
 **Manual talents of this issue:** none.
 **Result:** [ ] pass  [ ] fail
+
+## #55 Warrior: Shardbearer specialty
+
+**Needs:** a player-owned character `shardbearer` with Meteoric Leap, Shattering Blow and Mighty (add them from the Handbook compendium), Strength 6, tier 2, 6 focus, an equipped armor item whose name contains "Shardplate" (any armor will do, just rename it); a hostile `guard` with Strength 4 and an equipped armor item that tracks charges (set its charges to 2 of 3, or use a half-plate with charges), a second `brute` with Strength 7, tokens in a started combat.
+**Steps:**
+1. **Meteoric Leap.** Target both `guard` and `brute` and use *Meteoric Leap*. In the roll dialog the roll note shows an advantage from the talent while the Shardplate-named armor is equipped; unequip it and the advantage is gone. On a hit a prompt offers to double the damage dice: Apply adds a second set of the same dice to the damage card (the formula and total change and a note says so; only once per card). A second prompt per hit target with a lower Strength score offers Prone: `guard` can be knocked Prone, `brute` cannot. Undo of the Prone prompt removes the status again.
+2. **Shattering Blow.** Make a melee Strike with a two-handed weapon (or unarmed, or with one hand free) at `guard` and hit: a prompt offers 2 focus for extra force. Apply: focus drops by 2, `guard`'s armor charges drop by 1 and a note on the attack card gives the push distance (5 feet, plus 5 for each Strength point above 5, so 10 feet at Strength 6) and the impact damage for a large obstacle. Undo gives the focus and the charge back. With a one-handed weapon and a shield (no hand free), a ranged attack, a graze, or fewer than 2 focus no prompt appears. Against armor without charges the focus is still paid and the note says there was nothing to remove.
+3. **Mighty** (shared): its extra damage is added to hits, as in the Agent issues.
+4. **Modes.** Both default to **Prompt**; **Off**: nothing happens.
+
+**Expect:** each prompt appears once per card (and per target); the focus is only paid when Apply is pressed.
+**Known limits:** the leap and the push are not moved on the canvas, the note only gives the numbers. Shardplate is recognised by the armor's name. Charges are read from the armor's own `charges` resource; the armor must be equipped. The doubled dice add the same number of dice the card already rolled (a rider, so the card's tooltip shows them as part of the total). The Handbook ids of these talents are derived; the ID check tells if one differs.
+**Manual talents of this issue:** Precise Parry, Shard Training (README). Mighty is the shared one.
+**Result:** [ ] pass  [ ] fail

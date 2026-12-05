@@ -78,6 +78,11 @@ handle them.
 - Prized Acquisition (Artifabrian): a gemstone and a crafting expertise, both story and build choices.
 - Ongoing Care (Surgeon): treatment during a rest, resolved at the table.
 
+**Warrior**
+
+- Precise Parry (Shardbearer): a reaction with its own test before the hit lands, which the module cannot catch in time.
+- Shard Training (Shardbearer): a build choice (expertises, Shardplate charges) plus extra grazes on a Shardblade Strike, resolved at the table.
+
 ## Requirements
 
 - Foundry VTT v13 (13.346 or newer)
