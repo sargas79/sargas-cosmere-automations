@@ -63,6 +63,10 @@ handle them.
 - Imposing Posture (Champion): resisting influence is not an event the module can see, so the Disoriented rider is applied by hand.
 - Through the Fray (Officer): grants an ally an extra action, and action economy is not tracked.
 - Well Supplied (Officer): requisitioning supplies is narrative, and the expertise is a build choice.
+- Grand Deception (Politico): a narrative ruse the GM judges for plausibility.
+- Rumormonger (Politico): a situational social bonus, and the expertise is a build choice.
+- Set at Odds (Politico): hostility between targets is a narrative result.
+- Baleful (Politico): shared with the Agent path, see above.
 
 ## Requirements
 

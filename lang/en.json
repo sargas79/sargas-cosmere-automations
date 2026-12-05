@@ -134,7 +134,10 @@
         "authority": "Authority: doubles the reach and allies of your Leader talents",
         "confident-command": "Confident Command: a larger command die, your own die on social tests",
         "relentless-march": "Relentless March: faster allies after Decisive Command",
-        "synchronized-assault": "Synchronized Assault: name the allies who join the strike"
+        "synchronized-assault": "Synchronized Assault: name the allies who join the strike",
+        "cutthroat-tactics": "Cutthroat Tactics: focus when an ally raises the stakes instead of your die",
+        "shrewd-command": "Shrewd Command: a larger command die, your own die on cunning tests",
+        "tactical-ploy": "Tactical Ploy: the target loses a reaction and tests a mind check at a disadvantage"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -144,7 +147,8 @@
         "bond-ally": "Protective Bond: the guarded ally's defense bonus"
       },
       "leader": {
-        "valiant-disadvantage": "Valiant Intervention: the marked enemy's disadvantage"
+        "valiant-disadvantage": "Valiant Intervention: the marked enemy's disadvantage",
+        "tactical-ploy-disadvantage": "Tactical Ploy: the marked enemy's disadvantage"
       }
     },
     "Relay": {
@@ -715,6 +719,16 @@
         "NoOne": "No allies on the scene.",
         "NoneChosen": "No ally was chosen.",
         "Note": "{name} calls the strike on {target}: {allies} get the extra Strike on their next turn."
+      },
+      "CutthroatTactics": {
+        "Title": "Cutthroat Tactics: {name}",
+        "Summary": "{ally} raised the stakes and rolled a complication: recover 1 focus."
+      },
+      "TacticalPloy": {
+        "Title": "Tactical Ploy: {name} against {target}",
+        "Summary": "Mark {target}: no reaction, and its next cognitive or spiritual test is at a disadvantage.",
+        "Note": "{name}'s ploy unsettles {target}: it loses a reaction.",
+        "RollLabel": "Tactical Ploy"
       }
     },
     "AllyTests": {
