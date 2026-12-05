@@ -13,6 +13,7 @@ import { applyCostMods } from '../scripts/rules/consumption.js';
 import { runRecover } from '../scripts/features/recover/recover.js';
 import { exhausted } from '../scripts/features/conditions/exhausted.js';
 import { slowed } from '../scripts/features/conditions/movement.js';
+import { ambitiousMind } from '../scripts/features/ancestry/singer/ambitious-mind.js';
 import { formsOfDestruction, formsOfExpansion, formsOfFinesse, formsOfMystery, formsOfResolve, formsOfWisdom, lightningHandler, relayFocusHandler, touchHandler } from '../scripts/features/ancestry/singer/forms.js';
 import { MODULE_ID } from '../scripts/constants.js';
 import { resolved, setupDustbringer, teardownDustbringer } from './helpers/dustbringer.js';
@@ -35,9 +36,9 @@ const action = (id) => ({ type: 'action', name: id, system: { id }, effects: [],
 
 beforeEach(() => {
   clearFeatures();
-  ({ dust, enemy, prompts, answers } = setupDustbringer([exhausted, slowed, formsOfFinesse, formsOfResolve, formsOfWisdom, formsOfDestruction, formsOfExpansion, formsOfMystery]));
+  ({ dust, enemy, prompts, answers } = setupDustbringer([exhausted, slowed, formsOfFinesse, formsOfResolve, formsOfWisdom, formsOfDestruction, formsOfExpansion, formsOfMystery, ambitiousMind]));
   dust.items.length = 0;
-  for (const id of ['forms-of-finesse', 'forms-of-resolve', 'forms-of-wisdom', 'forms-of-destruction', 'forms-of-expansion', 'forms-of-mystery']) dust.items.push(talent(id));
+  for (const id of ['forms-of-finesse', 'forms-of-resolve', 'forms-of-wisdom', 'forms-of-destruction', 'forms-of-expansion', 'forms-of-mystery', 'ambitious-mind']) dust.items.push(talent(id));
   dust.system.movement = { walk: { rate: { derived: 30 } } };
 });
 afterEach(() => {
@@ -249,4 +250,13 @@ test('a blocked Recover restores nothing and spends the card', async () => {
   assert.equal(marked[0].applied, true);
   assert.equal(isRecoveryBlocked(dust), false);
   assert.ok((await runRecover(input, deps)).health > 0, 'the next one works');
+});
+
+/* --- Ambitious Mind --- */
+
+test('Ambitious Mind adds Cognitive defense +2, unless the Handbook item already has it', () => {
+  const [spec] = ambitiousMind.effects({ actor: dust, matched: dust.items.filter((i) => i.system.id === 'ambitious-mind') });
+  assert.deepEqual(spec.changes.map((c) => [c.key, c.value]), [['system.defenses.cog.bonus', '2']]);
+  const item = { ...talent('ambitious-mind'), effects: [{ transfer: true, changes: [{ key: 'system.defenses.cog.bonus', mode: 2, value: '2' }] }] };
+  assert.deepEqual(ambitiousMind.effects({ actor: dust, matched: [item] }), []);
 });

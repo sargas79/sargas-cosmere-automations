@@ -135,6 +135,7 @@ handle them.
 - Direform (Forms of Destruction): trading a Reactive Strike for a Grapple is the player's call.
 - Envoyform (Forms of Expansion): the languages and the advantage on reading intentions are applied at the table.
 - Sporadic Premonitions (Nightform): glimpses are the GM's to give. The prerolled d20 pool itself is automated.
+- Ambitious Mind: the Discipline test after a Complication while a Voidspren is bonded is made by hand.
 
 ## Requirements
 

@@ -1313,3 +1313,15 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Manual talents of this issue:** Change Form, Warform, Scholarform, Direform, Envoyform, Sporadic Premonitions (README).
 **Result:** [ ] pass  [ ] fail
 
+## #91 Singer: Ambitious Mind
+
+**Needs:** a player-owned `singer` with the talent Ambitious Mind (Handbook compendium).
+**Steps:**
+1. **Defense.** Open the sheet: Cognitive defense is 2 higher and an effect named *Ambitious Mind* is on the character (none if the Handbook item already carries the bonus itself, in which case the defense still rises by 2 only once).
+2. **Remove.** Delete the talent: the effect goes and the defense returns.
+3. **Mode.** Default **Auto**. **Off**: no effect.
+
+**Expect:** Cognitive defense +2, once.
+**Known limits:** the Discipline test after a Complication with a Voidspren bonded is made by hand.
+**Manual talents of this issue:** the Voidspren test (README).
+**Result:** [ ] pass  [ ] fail
