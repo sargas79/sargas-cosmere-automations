@@ -13,7 +13,7 @@
  * The talents have the same id in every order, so each is implemented once.
  */
 import { askChoice, askPick } from '../../../core/dialogs.js';
-import { currentInvestiture, refundInvestiture, spendInvestiture } from '../../../core/investiture.js';
+import { chargeUnlessConsumed, currentInvestiture, refundInvestiture, useRecord } from '../../../core/investiture.js';
 import { listInjuries, removeInjury } from '../../../core/injuries.js';
 import { registerPromptHandler } from '../../../core/prompt.js';
 import { run as relayRun } from '../../../core/relay.js';
@@ -155,7 +155,7 @@ export function healableInjuries(actor) {
 
 /** Prompt handler of `talent.wound-regeneration.heal`. */
 export const woundHandler = {
-  async apply({ actor }) {
+  async apply({ actor, data }) {
     const options = healableInjuries(actor);
     if (options.length === 0) throw new Error(t('SARGAS_CA.Talents.WoundRegeneration.Nothing'));
     const picked = await askChoice({
@@ -165,12 +165,13 @@ export const woundHandler = {
     });
     const choice = options.find(({ injury }) => injury.uuid === picked);
     if (!choice) throw new Error(t('SARGAS_CA.Talents.WoundRegeneration.Cancelled'));
-    if (!(await spendInvestiture(actor, choice.cost))) throw new Error(t('SARGAS_CA.Talents.WoundRegeneration.NoInvestiture', { name: actor.name, cost: choice.cost }));
+    const paid = await chargeUnlessConsumed(actor, null, data?.use, choice.cost);
+    if (!paid.ok) throw new Error(t('SARGAS_CA.Talents.WoundRegeneration.NoInvestiture', { name: actor.name, cost: choice.cost }));
     if (!(await removeInjury(choice.injury.item))) {
-      await refundInvestiture(actor, choice.cost);
+      await refundInvestiture(actor, paid.charged);
       throw new Error(t('SARGAS_CA.Talents.WoundRegeneration.Failed'));
     }
-    return { cost: choice.cost, name: choice.injury.name };
+    return { cost: choice.cost, charged: paid.charged, name: choice.injury.name };
   },
 };
 
@@ -190,7 +191,7 @@ export const woundRegeneration = {
         title: t('SARGAS_CA.Talents.WoundRegeneration.Title', { name: ctx.actor.name }),
         summary: t('SARGAS_CA.Talents.WoundRegeneration.Summary', WOUND_COST),
         handler: 'talent.wound-regeneration.heal',
-        data: {},
+        data: { use: useRecord(ctx.item, ctx.options) },
       });
     },
   },

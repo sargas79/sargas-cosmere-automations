@@ -1035,6 +1035,18 @@
     "AllyTests": {
       "Failed": "That action failed. See the console for details."
     },
+    "Reactions": {
+      "ForAlly": "{label} ({name})",
+      "Tooltip": "Costs {cost} Investiture; the test is against {dc}.",
+      "NoInvestiture": "{name} does not have {cost} Investiture for that.",
+      "UndoTitle": "Give the damage back?",
+      "UndoText": "{name} took damage from this attack after it was rolled. Restore {amount} health?",
+      "NoteMiss": "{label}: {defender} rolled {total} against {attackTotal}. The attack misses {target}.",
+      "NoteGraze": "{label}: {defender} rolled {total} against {attackTotal}. The attack only grazes {target}; apply graze damage.",
+      "NoteMissRestored": "{label}: {defender} rolled {total} against {attackTotal}. The attack misses {target}; {amount} health given back.",
+      "NoteGrazeRestored": "{label}: {defender} rolled {total} against {attackTotal}. The attack only grazes {target}; {amount} health given back, apply graze damage.",
+      "Failed": "That reaction failed. See the console for details."
+    },
     "Surges": {
       "abr": "Abrasion",
       "adh": "Adhesion",

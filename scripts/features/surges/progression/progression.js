@@ -18,7 +18,7 @@
 import { raiseDice } from '../../../core/die-floor.js';
 import { askChoice } from '../../../core/dialogs.js';
 import { applyCondition } from '../../../core/conditions.js';
-import { currentInvestiture, refundInvestiture, spendInvestiture } from '../../../core/investiture.js';
+import { chargeUnlessConsumed, currentInvestiture, refundInvestiture, useRecord } from '../../../core/investiture.js';
 import { listInjuries, removeInjury } from '../../../core/injuries.js';
 import { registerPromptHandler } from '../../../core/prompt.js';
 import { run as relayRun } from '../../../core/relay.js';
@@ -42,10 +42,11 @@ const touchTarget = (actor) => targetedActors().find((other) => other.uuid !== a
 
 /** Prompt handler of `talent.prg.from-the-brink.revive`. */
 export const brinkHandler = {
-  async apply({ actor }) {
+  async apply({ actor, data }) {
     const target = touchTarget(actor);
     if (target.uuid === actor.uuid) throw new Error(t('SARGAS_CA.Talents.FromTheBrink.NeedTarget'));
-    if (!(await spendInvestiture(actor, BRINK_COST))) throw new Error(t('SARGAS_CA.Talents.FromTheBrink.NoInvestiture', { name: actor.name, cost: BRINK_COST }));
+    const paid = await chargeUnlessConsumed(actor, null, data?.use, BRINK_COST);
+    if (!paid.ok) throw new Error(t('SARGAS_CA.Talents.FromTheBrink.NoInvestiture', { name: actor.name, cost: BRINK_COST }));
     const marks = DEATH_STATUSES.filter((status) => target.statuses?.has(status));
     const healthBefore = Number(target.system?.resources?.hea?.value ?? 0);
     for (const status of marks) await relayRun('toggleStatus', { actorUuid: target.uuid, statusId: status, active: false });
@@ -53,10 +54,10 @@ export const brinkHandler = {
     const unconscious = await applyCondition(target, REVIVED_STATUS);
     const health = await relayRun('updateActor', { actorUuid: target.uuid, changes: { [PATHS.resourceValue('hea')]: 0 } });
     if (!unconscious.ok || !health.ok) {
-      await refundInvestiture(actor, BRINK_COST);
+      await refundInvestiture(actor, paid.charged);
       throw new Error(t('SARGAS_CA.Talents.FromTheBrink.Failed', { name: target.name }));
     }
-    return { targetUuid: target.uuid, marks, healthBefore, wasUnconscious };
+    return { targetUuid: target.uuid, marks, healthBefore, wasUnconscious, charged: paid.charged };
   },
   async undo({ actor, undoData }) {
     const target = undoData?.targetUuid ? await fromUuid(undoData.targetUuid) : null;
@@ -65,7 +66,7 @@ export const brinkHandler = {
       if (!undoData.wasUnconscious) await relayRun('toggleStatus', { actorUuid: target.uuid, statusId: REVIVED_STATUS, active: false });
       await relayRun('updateActor', { actorUuid: target.uuid, changes: { [PATHS.resourceValue('hea')]: undoData.healthBefore ?? 0 } });
     }
-    await refundInvestiture(actor, BRINK_COST);
+    if (undoData?.charged > 0) await refundInvestiture(actor, undoData.charged);
   },
 };
 
@@ -84,7 +85,7 @@ export const fromTheBrink = {
         title: t('SARGAS_CA.Talents.FromTheBrink.Title', { name: ctx.actor.name }),
         summary: t('SARGAS_CA.Talents.FromTheBrink.Summary', { cost: BRINK_COST }),
         handler: 'talent.prg.from-the-brink.revive',
-        data: {},
+        data: { use: useRecord(ctx.item, ctx.options) },
       });
     },
   },
@@ -103,7 +104,7 @@ export function regrowable(payer, patient) {
 
 /** Prompt handler of `talent.prg.injury-regrowth.heal`. */
 export const injuryRegrowthHandler = {
-  async apply({ actor }) {
+  async apply({ actor, data }) {
     const patient = touchTarget(actor);
     const options = regrowable(actor, patient);
     if (options.length === 0) throw new Error(t('SARGAS_CA.Talents.InjuryRegrowth.Nothing', { name: patient.name }));
@@ -114,12 +115,13 @@ export const injuryRegrowthHandler = {
     });
     const choice = options.find(({ injury }) => injury.uuid === picked);
     if (!choice) throw new Error(t('SARGAS_CA.Talents.InjuryRegrowth.Cancelled'));
-    if (!(await spendInvestiture(actor, choice.cost))) throw new Error(t('SARGAS_CA.Talents.InjuryRegrowth.NoInvestiture', { name: actor.name, cost: choice.cost }));
+    const paid = await chargeUnlessConsumed(actor, null, data?.use, choice.cost);
+    if (!paid.ok) throw new Error(t('SARGAS_CA.Talents.InjuryRegrowth.NoInvestiture', { name: actor.name, cost: choice.cost }));
     if (!(await removeInjury(choice.injury.item))) {
-      await refundInvestiture(actor, choice.cost);
+      await refundInvestiture(actor, paid.charged);
       throw new Error(t('SARGAS_CA.Talents.InjuryRegrowth.Failed'));
     }
-    return { cost: choice.cost, name: choice.injury.name };
+    return { cost: choice.cost, charged: paid.charged, name: choice.injury.name };
   },
 };
 
@@ -138,7 +140,7 @@ export const injuryRegrowth = {
         title: t('SARGAS_CA.Talents.InjuryRegrowth.Title', { name: ctx.actor.name }),
         summary: t('SARGAS_CA.Talents.InjuryRegrowth.Summary', WOUND_COST),
         handler: 'talent.prg.injury-regrowth.heal',
-        data: {},
+        data: { use: useRecord(ctx.item, ctx.options) },
       });
     },
   },

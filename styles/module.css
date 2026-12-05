@@ -115,6 +115,7 @@
 
 /* Buttons other characters' talents add to a roll card */
 .sargas-ca-ally-actions,
+.sargas-ca-reaction-actions,
 .sargas-ca-command-actions {
   display: flex;
   flex-wrap: wrap;
@@ -123,6 +124,7 @@
 }
 
 .sargas-ca-ally-actions button,
+.sargas-ca-reaction-actions button,
 .sargas-ca-command-actions button {
   flex: 1 1 auto;
   width: auto;
