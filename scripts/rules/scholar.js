@@ -138,7 +138,7 @@ export function healingExtra({ appliedMedicine, swiftHealer, loreRanks, medicine
 }
 
 /** Does a damage card hold a healing roll? @param {Array<{ damageType?: string }> | null | undefined} rolls */
-export const isHealingCard = (rolls) => Array.from(rolls ?? []).some((roll) => roll?.damageType === 'healing');
+export const isHealingCard = (rolls) => Array.from(rolls ?? []).some((roll) => roll?.damageType === 'heal');
 
 /**
  * Is this item a Regrowth heal (the Progression surge)? The infusion module covers those, so the healing riders step aside.

@@ -76,6 +76,7 @@ handle them.
 - Inventive Design (Artifabrian): a crafting talent, resolved at the table.
 - Overcharge (Artifabrian): fabrial attacks are not modelled.
 - Prized Acquisition (Artifabrian): a gemstone and a crafting expertise, both story and build choices.
+- Ongoing Care (Surgeon): treatment during a rest, resolved at the table.
 
 ## Requirements
 

@@ -148,7 +148,12 @@
         "keen-insight": "Keen Insight: the target gets a disadvantage after Gain Advantage",
         "know-your-moment": "Know Your Moment: defenses +2 from round start to your turn",
         "strategize": "Strategize: hand the Gain Advantage to an ally",
-        "turning-point": "Turning Point: advantage after a slow turn, focus and scene use"
+        "turning-point": "Turning Point: advantage after a slow turn, focus and scene use",
+        "anatomical-insight": "Anatomical Insight: Exhausted on an unarmed hit for focus",
+        "applied-medicine": "Applied Medicine: healing adds Lore ranks",
+        "swift-healer": "Swift Healer: healing adds Medicine ranks",
+        "field-medicine": "Field Medicine: heal with the recovery die after the test",
+        "resuscitation": "Resuscitation: Field Medicine on the Unconscious"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -793,6 +798,35 @@
         "NoteTitle": "Turning Point: {name}",
         "NoteSummary": "The test hit {target}'s side. Post a note about the extra action for the allies.",
         "Note": "{name} finds the turning point: they and the allies they can influence get an extra action on their next turns."
+      },
+      "AppliedMedicine": {
+        "Label": "Applied Medicine",
+        "Title": "Applied Medicine: {name}",
+        "Summary": "Add {amount} (Lore ranks) to this healing."
+      },
+      "SwiftHealer": {
+        "Label": "Swift Healer",
+        "Title": "Swift Healer: {name}",
+        "Summary": "Add {amount} (Medicine ranks) to this healing."
+      },
+      "FieldMedicine": {
+        "Flavor": "{medic} treats {name}: recovery die",
+        "NoDie": "{name} has no recovery die.",
+        "RollLabel": "Treating yourself",
+        "Title": "Field Medicine: {name} treats {patient}",
+        "SummarySuccess": "The test of {total} meets DC {dc}. Heal {patient} with their recovery die plus {ranks} Medicine ranks.",
+        "SummaryFailure": "The test of {total} misses DC {dc}. Heal {patient} with their recovery die only."
+      },
+      "Resuscitation": {
+        "CostLabel": "Resuscitation",
+        "Title": "Resuscitation: {name} and {patient}",
+        "Summary": "The test beat the raised DC. Lift Unconscious from {patient}."
+      },
+      "AnatomicalInsight": {
+        "Title": "Anatomical Insight: {name} against {target}",
+        "Summary": "Make {target} Exhausted with a penalty of {penalty} for {cost} focus.",
+        "NoRanks": "{name} has no Medicine ranks to work with.",
+        "NoFocus": "{name} cannot pay {cost} focus."
       }
     },
     "AllyTests": {
