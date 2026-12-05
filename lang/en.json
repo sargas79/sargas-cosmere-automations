@@ -119,10 +119,19 @@
         "fatal-thrust": "Fatal Thrust: two advantages with a Discreet weapon, extra damage dice",
         "shadowing": "Shadowing: Stealth advantage, the quarry senses you worse",
         "startling-blow": "Startling Blow: Surprised on a hit or graze",
-        "swift-strikes": "Swift Strikes: a second Strike for focus"
+        "swift-strikes": "Swift Strikes: a second Strike for focus",
+        "animal-bond": "Animal Bond: defenses +1 while the companion is within 10 feet",
+        "protective-bond": "Protective Bond: the companion guards an ally and the bonus moves",
+        "feral-connection": "Feral Connection: stronger companion, Survival on its tests",
+        "hunters-edge": "Hunter's Edge: the companion has advantage against your quarry",
+        "pack-hunting": "Pack Hunting: Survival ranks on an ally's attack against your quarry"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
+      },
+      "hunter": {
+        "companion-track": "Animal Bond: the companion's Track sets your quarry",
+        "bond-ally": "Protective Bond: the guarded ally's defense bonus"
       }
     },
     "Relay": {
@@ -609,6 +618,38 @@
         "NoUse": "{name} already made a Swift Strike with this weapon this turn.",
         "NoFocus": "{name} needs {cost} focus for Swift Strikes.",
         "Failed": "Swift Strikes failed. See the console for details."
+      },
+      "AnimalBond": {
+        "EffectName": "Animal Bond: defenses",
+        "NeedTarget": "Target the character to track first.",
+        "TrackTitle": "Track: {name}'s companion picks a quarry",
+        "TrackSummary": "Make {target} the quarry?"
+      },
+      "ProtectiveBond": {
+        "Title": "Protective Bond: {name}",
+        "Summary": "Send the companion to guard an ally within {range} feet, or end the assignment.",
+        "NoCompanion": "{name} has no companion linked. Use the Companion button on the sheet first.",
+        "End": "End the assignment (now guarding {name})",
+        "NoOne": "No ally is within {range} feet.",
+        "PickTitle": "Protective Bond",
+        "PickLabel": "Ally to guard",
+        "Cancelled": "Cancelled.",
+        "EffectName": "Animal Bond (guarded): defenses"
+      },
+      "FeralConnection": {
+        "EffectName": "Feral Connection: health and defenses",
+        "RollLabel": "Feral Connection"
+      },
+      "HuntersEdge": {
+        "RollLabel": "Hunter's Edge"
+      },
+      "PackHunting": {
+        "Attack": "Pack Hunting: +{ranks} to {name}'s attack ({cost} focus)",
+        "Damage": "Pack Hunting: +{ranks} to {name}'s damage ({cost} focus)",
+        "Label": "Pack Hunting ({name})",
+        "Used": "Pack Hunting was already used on this card.",
+        "NoRanks": "{name} has no Survival ranks to add.",
+        "NoFocus": "{name} needs {cost} focus for Pack Hunting."
       }
     },
     "AllyTests": {

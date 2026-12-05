@@ -58,7 +58,7 @@ Hooks.once('init', () => {
 Hooks.once('setup', () => {
   // Every feature handler gets `ctx.prompt(...)` already bound to its feature and actor.
   registry.setContextBinder((ctx) => {
-    ctx.prompt = (/** @type {object} */ options) => prompt({ ...options, featureId: ctx.feature.id, actor: ctx.actor });
+    ctx.prompt = (/** @type {object} */ options) => prompt({ actor: ctx.actor, ...options, featureId: ctx.feature.id });
   });
 
   const descriptors = [...FEATURES];

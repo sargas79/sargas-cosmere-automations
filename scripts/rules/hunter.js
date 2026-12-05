@@ -160,3 +160,34 @@ export const lostMoreThanHalf = (value, max) => typeof value === 'number' && typ
  * @param {number | null | undefined} range
  */
 export const steadierRange = (range) => (typeof range === 'number' && range > 0 ? range + Math.floor(range / 2) : null);
+
+/** Animal Bond: each defense rises by this much. */
+export const BOND_DEFENSE = 1;
+
+/** Feral Connection: the companion's maximum health rises by this much per tier. */
+export const FERAL_HEALTH_PER_TIER = 5;
+
+/** Feral Connection: each of the companion's defenses rises by this much. */
+export const FERAL_DEFENSE = 2;
+
+/** Animal Bond's three defenses. */
+export const DEFENSE_GROUPS = Object.freeze(['phy', 'cog', 'spi']);
+
+/**
+ * The extra maximum health Feral Connection gives the companion.
+ * @param {number} tier
+ */
+export const feralHealth = (tier) => FERAL_HEALTH_PER_TIER * Math.max(0, Math.trunc(Number(tier)) || 0);
+
+/**
+ * Does the Hunter keep the Animal Bond defense bonus? Yes while the companion is close, unless it was sent to guard an ally and
+ * is standing with that ally.
+ * @param {{ companionNear: boolean, assigned: boolean, guardNear: boolean }} state
+ */
+export const hunterKeepsBond = ({ companionNear, assigned, guardNear }) => companionNear && !(assigned && guardNear);
+
+/**
+ * Does the guarded ally get the bonus? Only while the companion is standing with them.
+ * @param {{ assigned: boolean, guardNear: boolean }} state
+ */
+export const allyGetsBond = ({ assigned, guardNear }) => assigned && guardNear;

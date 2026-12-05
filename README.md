@@ -16,6 +16,9 @@ roll modifiers) comes first; the automations themselves follow milestone by mile
 - Every automation is a small descriptor with a default mode: **Auto**, **Prompt** or **Off**.
   The GM changes the mode per feature in *Game Settings > Configure Settings > Sargas Cosmere Automations > Automation settings*.
 - **Prompt** (the default for most features) posts a chat card with *Apply* and *Skip* buttons before anything changes.
+- Hunters get two small sheet buttons: a crosshair (*Quarry*) to pick or end the quarry from the targeted token, and a paw
+  (*Companion*, with Animal Bond) to link the animal companion that Animal Bond, Protective Bond, Feral Connection and Hunter's
+  Edge work on.
 - Items are matched by `system.id`, item type, `system.power` and `system.modality`, never by name.
 
 ## Manual talents
@@ -50,6 +53,8 @@ handle them.
 - Unrelenting Salvo (Archer): lifts a limit on how often a ranged weapon may Strike, which the module does not track.
 - Killing Edge (Assassin): expertises and expert traits are character-building; check on the sheet that the weapon shows the traits.
 - Sidestep (Assassin): an extra reaction that may only be used to Dodge, and action economy is not tracked.
+- Deadly Trap (Tracker): placing and triggering traps is run by the GM at the table.
+- Experienced Trapper (Tracker): foraging and tool-making upgrades, and the trap upgrades that follow Deadly Trap.
 
 ## Requirements
 
