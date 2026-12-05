@@ -244,6 +244,7 @@
       },
       "surges": {
         "distracting-illusion-target": "Distracting Illusion: the marked character's attackers have a disadvantage, no grazes",
+        "living-adhesion-target": "Living Adhesion: attacks against a character stuck by the infusion have an advantage",
         "living-soulcasting-kill": "Living Soulcasting: offer Dead when its damage takes a character to 0 health"
       },
       "radiant": {
@@ -1156,6 +1157,9 @@
         "Summary": "If the attack came partway through a Move, add {dice} damage (once per round; the GM may spend a complication to topple the character).",
         "Label": "Slick Combatant",
         "Already": "{name} already used Slick Combatant this round."
+      },
+      "LivingAdhesion": {
+        "RollLabel": "Living Adhesion"
       },
       "SlipperyTarget": {
         "RollLabel": "Slippery Target",
