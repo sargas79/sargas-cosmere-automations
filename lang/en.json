@@ -697,6 +697,16 @@
       "hea": "health",
       "foc": "focus",
       "inv": "Investiture"
+    },
+    "CommandDie": {
+      "Add": "Add command die ({die} from {name})",
+      "Label": "Command die ({name})",
+      "Own": "Add your command die ({die}, {cost} focus)",
+      "OwnLabel": "Command die ({name})",
+      "Stakes": "Raised the stakes instead of {name}'s die",
+      "NoFocus": "{name} needs {cost} focus to add a command die.",
+      "Failed": "Could not add the command die. See the console for details.",
+      "Note": "{label}: +{rolled} ({die}) added to the d20 roll."
     }
   }
 }

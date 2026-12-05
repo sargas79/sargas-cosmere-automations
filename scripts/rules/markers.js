@@ -3,19 +3,25 @@
  * Actor markers as pure functions. No Foundry globals.
  *
  * A marker is a relationship the holder has toward another actor, such as "knows this one's motivation". The list of one
- * kind lives in an actor flag: `[{ target, scope, expires? }]`. `scope` says when it ends: `scene` (the scene ends) or
- * `duration` (an expiry from rules/duration.js is reached).
+ * kind lives in an actor flag: `[{ target, scope, expires?, data? }]`. `scope` says when it ends: `scene` (the scene ends) or
+ * `duration` (an expiry from rules/duration.js is reached). `data` is a small plain object a feature may attach (the size of a
+ * command die, for example).
  */
 import { hasExpired } from './duration.js';
 
-/** @typedef {{ target: string, scope: 'scene' | 'duration', expires?: import('./duration.js').Expiry | null }} Marker */
+/** @typedef {{ target: string, scope: 'scene' | 'duration', expires?: import('./duration.js').Expiry | null, data?: Record<string, string | number | boolean> }} Marker */
 
 /** @param {unknown} raw @returns {Marker[]} */
 export function normalizeMarkers(raw) {
   if (!Array.isArray(raw)) return [];
   return raw
     .filter((m) => m && typeof m.target === 'string' && (m.scope === 'scene' || m.scope === 'duration'))
-    .map((m) => /** @type {Marker} */ (m.expires ? { target: m.target, scope: m.scope, expires: m.expires } : { target: m.target, scope: m.scope }));
+    .map((m) => {
+      const marker = /** @type {Marker} */ ({ target: m.target, scope: m.scope });
+      if (m.expires) marker.expires = m.expires;
+      if (m.data && typeof m.data === 'object' && !Array.isArray(m.data)) marker.data = m.data;
+      return marker;
+    });
 }
 
 /** @param {unknown} raw @param {string} target */

@@ -114,14 +114,16 @@
 }
 
 /* Buttons other characters' talents add to a roll card */
-.sargas-ca-ally-actions {
+.sargas-ca-ally-actions,
+.sargas-ca-command-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.25rem;
   margin-top: 0.35rem;
 }
 
-.sargas-ca-ally-actions button {
+.sargas-ca-ally-actions button,
+.sargas-ca-command-actions button {
   flex: 1 1 auto;
   width: auto;
   line-height: 1.4;
