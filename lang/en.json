@@ -143,7 +143,12 @@
         "mind-and-body": "Mind and Body: Erudition gains a skill and physical skills",
         "emotional-intelligence": "Emotional Intelligence: Erudition gains a skill and spiritual skills",
         "deep-contemplation": "Deep Contemplation: check the number of reassigned picks",
-        "overwhelm-with-detail": "Overwhelm With Detail: swap in the Lore modifier for focus"
+        "overwhelm-with-detail": "Overwhelm With Detail: swap in the Lore modifier for focus",
+        "contingency": "Contingency: spend focus to remove an ally's plot die complication",
+        "keen-insight": "Keen Insight: the target gets a disadvantage after Gain Advantage",
+        "know-your-moment": "Know Your Moment: defenses +2 from round start to your turn",
+        "strategize": "Strategize: hand the Gain Advantage to an ally",
+        "turning-point": "Turning Point: advantage after a slow turn, focus and scene use"
       },
       "envoy": {
         "guided-advantage": "Guiding Oration: the marked ally's advantage"
@@ -155,6 +160,9 @@
       "leader": {
         "valiant-disadvantage": "Valiant Intervention: the marked enemy's disadvantage",
         "tactical-ploy-disadvantage": "Tactical Ploy: the marked enemy's disadvantage"
+      },
+      "scholar": {
+        "keen-insight-disadvantage": "Keen Insight: the marked enemy's disadvantage"
       }
     },
     "Relay": {
@@ -751,6 +759,40 @@
         "Title": "Overwhelm With Detail: {name}",
         "Summary": "The Lore modifier is better for this test. Pay {cost} focus to add {bonus} to the total.",
         "NoFocus": "{name} cannot pay {cost} focus."
+      },
+      "Contingency": {
+        "Button": "Remove the complication ({cost} focus)",
+        "Confirm": "Pay {cost} focus and turn the complication on {ally}'s plot die into a blank result?",
+        "NoFocus": "{name} cannot pay {cost} focus."
+      },
+      "KeenInsight": {
+        "Title": "Keen Insight: {name} on {target}",
+        "Summary": "Mark {target}: its next test is at a disadvantage. Skip this card if it resists.",
+        "RollLabel": "Keen Insight"
+      },
+      "KnowYourMoment": {
+        "EffectName": "Know Your Moment: defenses +2"
+      },
+      "Strategize": {
+        "Title": "Strategize: {name} on {target}",
+        "Summary": "Give this Gain Advantage to an ally instead of keeping it. {cost} focus more keeps {target} from reacting against that ally.",
+        "NoOne": "No ally is on the scene to give the advantage to.",
+        "PickTitle": "Strategize",
+        "PickLabel": "Who gets the advantage against {target}?",
+        "Cancelled": "No ally was chosen.",
+        "ExtraTitle": "Strategize: stop reactions",
+        "ExtraText": "Spend {cost} focus so {target} cannot react against {ally}?",
+        "Note": "{name}: {target} cannot react against {ally} through the end of {name}'s next turn."
+      },
+      "TurningPoint": {
+        "RollLabel": "Turning Point",
+        "PayTitle": "Turning Point: {name}",
+        "PaySummary": "Pay {cost} focus and use up the once-per-scene use.",
+        "Used": "{name} already used Turning Point this scene.",
+        "NoFocus": "{name} cannot pay {cost} focus.",
+        "NoteTitle": "Turning Point: {name}",
+        "NoteSummary": "The test hit {target}'s side. Post a note about the extra action for the allies.",
+        "Note": "{name} finds the turning point: they and the allies they can influence get an extra action on their next turns."
       }
     },
     "AllyTests": {
