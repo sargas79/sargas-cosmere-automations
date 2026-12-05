@@ -46,6 +46,9 @@ export const isSensingTest = (skillId) => skillId === 'prc';
 /** Stealth skill id. */
 export const STEALTH = 'stl';
 
+/** The marker kind a Hunter holds on themself while Steady Aim lasts. */
+export const STEADY_AIM = 'steady-aim';
+
 /** Cold Eyes: the focus recovered. */
 export const COLD_EYES_FOCUS = 1;
 
@@ -148,11 +151,3 @@ export const lostMoreThanHalf = (value, max) => typeof value === 'number' && typ
  * @param {number | null | undefined} range
  */
 export const steadierRange = (range) => (typeof range === 'number' && range > 0 ? range + Math.floor(range / 2) : null);
-
-/**
- * A turn-end expiry for "until the end of your turn" (the turn that is running, or the next one when it is not yet or no
- * longer the character's own).
- * @param {{ round: number, ownTurn: 'before' | 'during' | 'after' }} start
- * @returns {{ kind: 'turnEnd', round: number }}
- */
-export const expiryAtThisTurnEnd = ({ round, ownTurn }) => ({ kind: 'turnEnd', round: ownTurn === 'after' ? round + 1 : round });

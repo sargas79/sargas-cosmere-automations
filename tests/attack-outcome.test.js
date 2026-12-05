@@ -164,6 +164,12 @@ test('talents that aim at Cognitive or Spiritual defense are listed by id', () =
   assert.ok(Object.keys(TALENT_DEFENSES).length >= 4);
 });
 
+test('the Hunter talents that test Cognitive defense are listed, and the ranged shot stays Physical', () => {
+  for (const id of ['sharp-eye', 'fatal-thrust', 'startling-blow']) assert.equal(defenseTypeFor(undefined, id), 'cog', id);
+  assert.equal(defenseTypeFor(undefined, 'tagging-shot'), 'phy');
+  assert.equal(isListedTestItem('sharp-eye'), true, 'a test without damage still counts');
+});
+
 test('a plain test is measured against the defense of its attribute group', () => {
   assert.deepEqual(ATTRIBUTE_GROUPS, { str: 'phy', spd: 'phy', int: 'cog', wil: 'cog', awa: 'spi', pre: 'spi' });
   assert.equal(defenseForTest(undefined, undefined, 'int'), 'cog');

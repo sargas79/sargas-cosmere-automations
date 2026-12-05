@@ -750,3 +750,20 @@ Also exercises the shared building blocks of #28: the uses tracker and the plot-
 **Expect:** the advantage shows only while the quarry is among your targets.
 **Known limits:** "tests to find or study" is read as Perception, Survival, Insight and Deduction tests plus Gain Advantage; other skills never get it. The talent's own item may not offer a *Use* button; the sheet button always works. The Handbook says choosing takes a minute of preparation: that is not enforced.
 **Result:** [ ] pass  [ ] fail
+
+## #40 Hunter: Archer specialty
+
+**Needs:** a player-owned character `hunter` at level 6 (tier 2) with Seek Quarry, Tagging Shot, Backstep, Combat Training, Sharp Eye, Steady Aim and Hardy (add them from the Handbook compendium), Perception 3, a longbow (ranged, equipped, range set) and a sword (melee), at least 5 focus; an NPC `wolf` with a token, all in a started combat.
+**Steps:**
+1. **Tagging Shot.** Target `wolf` and use *Tagging Shot* (the action may need a manual Strike). On a hit or a graze, a card (applied automatically) makes `wolf` the quarry (`api.quarry.get`). A miss does nothing. Undo removes it.
+2. **Backstep.** Make a Strike with the longbow at `wolf`: a prompt offers the Disengage for 2 focus (once per attack, whatever the result). Apply: focus drops by 2 and a chat note says `hunter` slips back. A sword attack offers nothing; with under 2 focus nothing is offered. Undo gives the focus back.
+3. **Combat Training.** Miss with a weapon attack, then switch the damage card to *Graze* and apply it to `wolf`: a card says this graze costs no focus. In **Auto** it only records the use (nothing in the system charges focus for a graze, so there is nothing to refund) and a second graze the same round gets no card; in **Prompt** the card offers to give 1 focus back, which you press if you paid it by hand. The use returns at the next round. Undo gives it back.
+4. **Sharp Eye.** Use *Sharp Eye* with `wolf` targeted (a Perception test against Cognitive defense). On a hit a prompt asks what to learn: lowest attribute, lowest defense, or whether health, focus or Investiture is under half. Apply: a dialog asks the choice and the answer is whispered to you only (the sheet's numbers should agree). A miss offers nothing.
+5. **Steady Aim.** Use *Steady Aim*: a prompt starts it, a chat note lists the equipped ranged weapons with ranges half again as long (30/60 becomes 45/90), and it ends with the turn (end the turn: it is over). With it running, a ranged hit offers +3 damage (the Perception ranks) once per card; Apply adds it to the damage card with a note. A melee hit or a miss offers nothing, and neither does a hit after the turn ended.
+6. **Hardy.** Shared with the Agent path: maximum health rises by 6 at level 6 (see #29).
+7. **Modes.** Set Tagging Shot and Steady Aim to **Auto**/**Off** and check they follow.
+
+**Expect:** each talent reacts to its own action or to weapon attacks only.
+**Known limits:** weapon ranges are not changed on the weapon: only a chat note shows the new ones. Movement from Tagging Shot is left to the player. "Ranged" is read from the weapon's attack type. Sharp Eye is matched by its action id (`sharp-eye`) and tests Cognitive defense through the module's talent list; the hit/miss of the Perception test depends on that.
+**Manual talents of this issue:** Exploit Weakness, Unrelenting Salvo (README). Hardy was done with the Agent path.
+**Result:** [ ] pass  [ ] fail

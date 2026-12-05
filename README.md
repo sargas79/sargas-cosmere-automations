@@ -44,6 +44,11 @@ handle them.
 - Foresight (Mentor): grants an extra reaction, and action economy is not tracked.
 - Withering Retort (Diplomat): it has to be used before an attack is rolled against the character, which the module cannot catch reliably. Use Steadfast Challenge as a reaction by hand and raise deflect for that attack yourself.
 
+**Hunter**
+
+- Exploit Weakness (Archer): a cheaper Gain Advantage against the quarry, and action economy is not tracked.
+- Unrelenting Salvo (Archer): lifts a limit on how often a ranged weapon may Strike, which the module does not track.
+
 ## Requirements
 
 - Foundry VTT v13 (13.346 or newer)

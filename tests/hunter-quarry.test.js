@@ -1,6 +1,7 @@
 import { test, beforeEach, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
-import { expiryAtThisTurnEnd, isQuarryTest, quarryAdvantage } from '../scripts/rules/hunter.js';
+import { isQuarryTest, quarryAdvantage } from '../scripts/rules/hunter.js';
+import { expiryAtThisTurnEnd } from '../scripts/rules/duration.js';
 import { clearFeatures } from '../scripts/core/feature-store.js';
 import { registry } from '../scripts/core/registry.js';
 import { _testing, clearQuarry, getQuarry, isQuarry, quarryHolders, setQuarry } from '../scripts/core/quarry.js';
